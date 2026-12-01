@@ -1,0 +1,46 @@
+{
+  "name": "Motor 155cc SOHC 4V VVA",
+  "layout": "piston",
+  "architecture": "inline",
+  "cylinders_or_rotors": 1,
+  "bore_mm": 58.0,
+  "stroke_mm": 58.7,
+  "chamber_cc": 14.6,
+  "compression_ratio": 11.622606989861048,
+  "idle_rpm": 1400.0,
+  "banks": [
+    {
+      "id": "b0",
+      "angle_deg": 12.0,
+      "bore_mm": 58.0,
+      "cyls": 1,
+      "rod_journal_offset_deg": null
+    }
+  ],
+  "firing_order": [
+    0
+  ],
+  "crank_plane": "even_fire",
+  "rotary": null,
+  "radial": null,
+  "overrides": null,
+  "friction_scale": null,
+  "auto_derived": {
+    "displacement_cc": 155.0900620519713,
+    "throw_mm": 29.35,
+    "chamber_volume_cc": 14.600000000000001,
+    "total_inertia_kg_m2": 0.028307981335553647,
+    "estimated_hp": 22.67915271622032,
+    "power_to_weight_hp_per_ton": 109.5611242329484,
+    "rod_journal_angles_deg": [
+      0.0
+    ],
+    "cam_lobe_angles_deg": [
+      104.5
+    ],
+    "ignition_wire_angles_deg": [
+      12.0
+    ]
+  },
+  "parts_dir": "parts/"
+}

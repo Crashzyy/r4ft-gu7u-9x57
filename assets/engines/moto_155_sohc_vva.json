@@ -1,0 +1,139 @@
+{
+  "name": "Motor 155cc SOHC 4V VVA",
+  "layout": "piston",
+  "stroke_mm": 58.7,
+  "chamber_cc": 14.6,
+  "redline_rpm": 10500.0,
+  "idle_rpm": 1400.0,
+  "banks": [
+    {
+      "id": "b0",
+      "angle_deg": 12.0,
+      "bore_mm": 58.0,
+      "cyls": 1,
+      "rod_journal_offset_deg": null
+    }
+  ],
+  "firing_order": [0],
+  "crank_plane": "even_fire",
+  "rotary": null,
+  "radial": null,
+  "valvetrain": {
+    "architecture": "sohc4_v",
+    "mode": "vtec_vva",
+    "vtec_rpm": 7400.0,
+    "link_intake_exhaust": false,
+    "intake_duration_deg": 244.0,
+    "intake_lift_mm": 8.4,
+    "intake_base_radius_mm": 13.5,
+    "exhaust_duration_deg": 238.0,
+    "exhaust_lift_mm": 8.0,
+    "exhaust_base_radius_mm": 13.5,
+    "lsa_deg": 106.5,
+    "dual_vvt_enabled": false,
+    "intake_cam_advance_deg": 0.0,
+    "exhaust_cam_retard_deg": 0.0,
+    "spark_advance_base_deg": 10.0,
+    "spark_advance_max_deg": 36.0,
+    "block_temperature_c": 90.0,
+    "heat_transfer_coefficient": 175.0
+  },
+  "induction": {
+    "type": "na",
+    "turbo_boost_psi": 0.0,
+    "turbo_ar": 0.45,
+    "sc_boost_psi": 0.0,
+    "sc_type": "centrifugal",
+    "intercooler": false,
+    "plenum_shape": "single_plane",
+    "runner_len_mm": 145.0,
+    "runner_arch": { "x": -0.20, "y": 0.65, "z": 0.0 }
+  },
+  "turbo_pos": { "x": 0.90, "y": -0.10, "z": -0.40 },
+  "intake_nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Filter Airbox",
+      "x": -1.55,
+      "y": 0.72,
+      "z": 0.30,
+      "diameter_mm": 52.0
+    },
+    {
+      "id": "in_b1",
+      "type": "bend",
+      "label": "Pipa Intake",
+      "x": -0.82,
+      "y": 0.88,
+      "z": 0.12,
+      "diameter_mm": 44.0
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "Throttle Body",
+      "x": -0.10,
+      "y": 0.82,
+      "z": 0.0,
+      "diameter_mm": 38.0
+    }
+  ],
+  "exhaust_topology": "single_merge",
+  "header_style": "equal",
+  "header_arch": { "x": 0.52, "y": -0.34, "z": 0.24 },
+  "exhaust_material": "stainless",
+  "exhaust_nodes": [
+    {
+      "id": "ex_col",
+      "type": "collector",
+      "label": "Header Collector",
+      "x": 0.78,
+      "y": -0.44,
+      "z": 0.0,
+      "diameter_mm": 34.0
+    },
+    {
+      "id": "ex_b1",
+      "type": "bend",
+      "label": "Midpipe",
+      "x": 1.48,
+      "y": -0.34,
+      "z": 0.22,
+      "diameter_mm": 38.0
+    },
+    {
+      "id": "ex_muf",
+      "type": "muffler",
+      "label": "Slip-On Muffler",
+      "x": 2.15,
+      "y": -0.14,
+      "z": 0.28,
+      "diameter_mm": 42.0,
+      "muffler_style": "chambered",
+      "damping_db": 11.0
+    },
+    {
+      "id": "ex_tip",
+      "type": "tip",
+      "label": "Ujung Knalpot",
+      "x": 2.62,
+      "y": -0.04,
+      "z": 0.28,
+      "diameter_mm": 48.0
+    }
+  ],
+  "vehicle": {
+    "type": "motor",
+    "mass_kg": 137.0,
+    "rider_kg": 70.0,
+    "drive": "chain",
+    "trans_type": "manual",
+    "front_sprocket": 14,
+    "rear_sprocket": 48,
+    "wheel_in": 17.0,
+    "diff_ratio": 3.43,
+    "gears": [2.833, 1.875, 1.429, 1.143, 0.957, 0.840]
+  },
+  "overrides": null
+}

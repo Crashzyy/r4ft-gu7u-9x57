@@ -1,0 +1,140 @@
+{
+  "name": "Motor 250cc Single DOHC 4V",
+  "layout": "piston",
+  "stroke_mm": 55.0,
+  "chamber_cc": 24.0,
+  "redline_rpm": 11500.0,
+  "idle_rpm": 1450.0,
+  "banks": [
+    {
+      "id": "b0",
+      "angle_deg": 10.0,
+      "bore_mm": 76.0,
+      "cyls": 1,
+      "rod_journal_offset_deg": null
+    }
+  ],
+  "firing_order": [0],
+  "crank_plane": "even_fire",
+  "rotary": null,
+  "radial": null,
+  "valvetrain": {
+    "architecture": "dohc4_v",
+    "mode": "standard",
+    "vtec_rpm": 7500.0,
+    "link_intake_exhaust": false,
+    "intake_duration_deg": 252.0,
+    "intake_lift_mm": 8.8,
+    "intake_base_radius_mm": 14.0,
+    "exhaust_duration_deg": 248.0,
+    "exhaust_lift_mm": 8.4,
+    "exhaust_base_radius_mm": 14.0,
+    "lsa_deg": 106.5,
+    "dual_vvt_enabled": false,
+    "intake_cam_advance_deg": 0.0,
+    "exhaust_cam_retard_deg": 0.0,
+    "spark_advance_base_deg": 11.0,
+    "spark_advance_max_deg": 37.0,
+    "block_temperature_c": 91.0,
+    "heat_transfer_coefficient": 180.0
+  },
+  "induction": {
+    "type": "na",
+    "turbo_boost_psi": 0.0,
+    "turbo_ar": 0.48,
+    "sc_boost_psi": 0.0,
+    "sc_type": "centrifugal",
+    "intercooler": false,
+    "plenum_shape": "single_plane",
+    "runner_len_mm": 160.0,
+    "runner_arch": { "x": -0.22, "y": 0.68, "z": 0.0 }
+  },
+  "turbo_pos": { "x": 0.92, "y": -0.10, "z": -0.42 },
+  "intake_nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Filter Udara",
+      "x": -1.68,
+      "y": 0.72,
+      "z": 0.36,
+      "diameter_mm": 58.0
+    },
+    {
+      "id": "in_b1",
+      "type": "bend",
+      "label": "Pipa Intake",
+      "x": -0.92,
+      "y": 0.92,
+      "z": 0.16,
+      "diameter_mm": 50.0
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "Plenum",
+      "x": -0.10,
+      "y": 0.84,
+      "z": 0.0,
+      "diameter_mm": 44.0
+    }
+  ],
+  "exhaust_topology": "single_merge",
+  "header_style": "equal",
+  "header_arch": { "x": 0.55, "y": -0.36, "z": 0.28 },
+  "exhaust_material": "stainless",
+  "exhaust_nodes": [
+    {
+      "id": "ex_col",
+      "type": "collector",
+      "label": "Collector",
+      "x": 0.82,
+      "y": -0.45,
+      "z": 0.0,
+      "diameter_mm": 40.0
+    },
+    {
+      "id": "ex_b1",
+      "type": "bend",
+      "label": "Midpipe",
+      "x": 1.54,
+      "y": -0.35,
+      "z": 0.25,
+      "diameter_mm": 44.0
+    },
+    {
+      "id": "ex_muf",
+      "type": "muffler",
+      "label": "Slip-On Muffler",
+      "x": 2.24,
+      "y": -0.12,
+      "z": 0.30,
+      "diameter_mm": 48.0,
+      "muffler_style": "straight",
+      "damping_db": 9.0
+    },
+    {
+      "id": "ex_tip",
+      "type": "tip",
+      "label": "Ujung Knalpot",
+      "x": 2.70,
+      "y": -0.02,
+      "z": 0.30,
+      "diameter_mm": 52.0
+    }
+  ],
+  "vehicle": {
+    "type": "motor",
+    "mass_kg": 148.0,
+    "rider_kg": 70.0,
+    "drive": "chain",
+    "trans_type": "quickshifter",
+    "front_sprocket": 14,
+    "rear_sprocket": 42,
+    "wheel_in": 17.0,
+    "diff_ratio": 3.0,
+    "gears": [2.750, 1.938, 1.500, 1.217, 1.000, 0.857]
+  },
+  "friction_scale": 1.16,
+  "overrides": null
+}

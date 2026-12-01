@@ -1,0 +1,147 @@
+{
+  "name": "Mobil V8 4.0L Flat-Plane Twin-Turbo DCT",
+  "layout": "piston",
+  "stroke_mm": 73.5,
+  "chamber_cc": 58.7,
+  "redline_rpm": 8500.0,
+  "idle_rpm": 850.0,
+  "banks": [
+    {
+      "id": "b0",
+      "angle_deg": -45.0,
+      "bore_mm": 93.0,
+      "cyls": 4,
+      "rod_journal_offset_deg": null
+    },
+    {
+      "id": "b1",
+      "angle_deg": 45.0,
+      "bore_mm": 93.0,
+      "cyls": 4,
+      "rod_journal_offset_deg": null
+    }
+  ],
+  "firing_order": [0, 7, 2, 5, 3, 4, 1, 6],
+  "crank_plane": "flat_plane",
+  "rotary": null,
+  "radial": null,
+  "valvetrain": {
+    "architecture": "dohc4_v",
+    "mode": "standard",
+    "vtec_rpm": 6200.0,
+    "link_intake_exhaust": false,
+    "intake_duration_deg": 246.0,
+    "intake_lift_mm": 10.6,
+    "intake_base_radius_mm": 16.0,
+    "exhaust_duration_deg": 258.0,
+    "exhaust_lift_mm": 10.9,
+    "exhaust_base_radius_mm": 16.0,
+    "lsa_deg": 113.0,
+    "dual_vvt_enabled": true,
+    "intake_cam_advance_deg": 5.0,
+    "exhaust_cam_retard_deg": 4.0,
+    "spark_advance_base_deg": 12.0,
+    "spark_advance_max_deg": 32.0,
+    "block_temperature_c": 95.0,
+    "heat_transfer_coefficient": 200.0
+  },
+  "induction": {
+    "type": "twin_turbo",
+    "turbo_boost_psi": 19.5,
+    "turbo_ar": 0.68,
+    "sc_boost_psi": 0.0,
+    "sc_type": "centrifugal",
+    "intercooler": true,
+    "plenum_shape": "single_plane",
+    "runner_len_mm": 215.0,
+    "runner_arch": { "x": -0.22, "y": 0.66, "z": 0.0 }
+  },
+  "turbo_pos": { "x": 0.96, "y": -0.06, "z": -0.48 },
+  "intake_nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Twin Air Filter",
+      "x": 0.25,
+      "y": 0.42,
+      "z": -1.35,
+      "diameter_mm": 78.0
+    },
+    {
+      "id": "in_ic",
+      "type": "intercooler",
+      "label": "Twin Intercooler",
+      "x": -1.25,
+      "y": 0.08,
+      "z": 0.58,
+      "diameter_mm": 70.0
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "Carbon Plenum",
+      "x": -0.12,
+      "y": 0.88,
+      "z": 0.0,
+      "diameter_mm": 74.0
+    }
+  ],
+  "exhaust_topology": "x_pipe",
+  "header_style": "equal",
+  "header_arch": { "x": 0.55, "y": -0.46, "z": 0.38 },
+  "exhaust_material": "titanium",
+  "exhaust_nodes": [
+    {
+      "id": "ex_col",
+      "type": "collector",
+      "label": "Twin Turbine Collector",
+      "x": 0.86,
+      "y": -0.42,
+      "z": 0.0,
+      "diameter_mm": 70.0
+    },
+    {
+      "id": "ex_cat",
+      "type": "cat",
+      "label": "200-Cell Sport Cat",
+      "x": 1.62,
+      "y": -0.44,
+      "z": 0.0,
+      "diameter_mm": 74.0,
+      "damping_db": 3.5
+    },
+    {
+      "id": "ex_muf",
+      "type": "muffler",
+      "label": "Titanium X-Pipe Muffler",
+      "x": 2.52,
+      "y": -0.32,
+      "z": 0.0,
+      "diameter_mm": 74.0,
+      "muffler_style": "straight",
+      "damping_db": 8.5
+    },
+    {
+      "id": "ex_tip",
+      "type": "tip",
+      "label": "Titanium Tip",
+      "x": 3.18,
+      "y": -0.32,
+      "z": 0.0,
+      "diameter_mm": 94.0
+    }
+  ],
+  "vehicle": {
+    "type": "mobil",
+    "mass_kg": 1520.0,
+    "rider_kg": 75.0,
+    "drive": "awd",
+    "trans_type": "dct",
+    "front_sprocket": 16,
+    "rear_sprocket": 42,
+    "wheel_in": 20.0,
+    "diff_ratio": 3.55,
+    "gears": [3.33, 2.38, 1.80, 1.41, 1.13, 0.92, 0.75]
+  },
+  "overrides": null
+}

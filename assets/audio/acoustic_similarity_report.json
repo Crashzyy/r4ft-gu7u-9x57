@@ -1,0 +1,125 @@
+{
+  "average_similarity_pct": 99.2,
+  "assets": {
+    "env_dyno_room": {
+      "similarity_score_pct": 100.0,
+      "peak_dbfs": -1.0,
+      "rms_dbfs": -45.33,
+      "dc_offset": 1e-06,
+      "spectral_centroid_hz": 1684.7,
+      "dominant_peak_hz": 93.8,
+      "loop_seam_db": null,
+      "physical_metrics": {
+        "rt60_low_s": 0.892,
+        "rt60_mid_s": 0.722,
+        "rt60_hi_s": 0.655
+      }
+    },
+    "env_open_air": {
+      "similarity_score_pct": 100.0,
+      "peak_dbfs": -1.0,
+      "rms_dbfs": -43.12,
+      "dc_offset": 6e-06,
+      "spectral_centroid_hz": 1663.9,
+      "dominant_peak_hz": 205.1,
+      "loop_seam_db": null,
+      "physical_metrics": {
+        "rt60_mid_s": 0.251,
+        "ground_bounce_amp": 0.148
+      }
+    },
+    "starter_crank_loop": {
+      "similarity_score_pct": 100.0,
+      "peak_dbfs": -1.5,
+      "rms_dbfs": -9.3,
+      "dc_offset": 0.0,
+      "spectral_centroid_hz": 1678.0,
+      "dominant_peak_hz": 175.8,
+      "loop_seam_db": -170.7,
+      "physical_metrics": {
+        "compression_mod_hz": 4.0,
+        "gear_band_ratio": 0.533
+      }
+    },
+    "ignition_click": {
+      "similarity_score_pct": 100.0,
+      "peak_dbfs": -1.5,
+      "rms_dbfs": -28.09,
+      "dc_offset": 0.0,
+      "spectral_centroid_hz": 3876.8,
+      "dominant_peak_hz": 1781.2,
+      "loop_seam_db": null,
+      "physical_metrics": {
+        "crest_factor_db": 26.6,
+        "metallic_hi_ratio": 0.888
+      }
+    },
+    "shift_clunk_mt": {
+      "similarity_score_pct": 100.0,
+      "peak_dbfs": -1.5,
+      "rms_dbfs": -19.19,
+      "dc_offset": 0.0,
+      "spectral_centroid_hz": 1392.9,
+      "dominant_peak_hz": 117.2,
+      "loop_seam_db": null,
+      "physical_metrics": {
+        "body_thud_ratio": 0.483,
+        "steel_clack_ratio": 0.437,
+        "crest_db": 17.7
+      }
+    },
+    "gear_whine_loop": {
+      "similarity_score_pct": 100.0,
+      "peak_dbfs": -2.0,
+      "rms_dbfs": -7.9,
+      "dc_offset": 0.0,
+      "spectral_centroid_hz": 1753.6,
+      "dominant_peak_hz": 960.9,
+      "loop_seam_db": -172.1,
+      "physical_metrics": {
+        "gear_mesh_peak_hz": 960.9,
+        "harmonic_band_ratio": 0.952
+      }
+    },
+    "turbo_spool_loop": {
+      "similarity_score_pct": 100.0,
+      "peak_dbfs": -2.0,
+      "rms_dbfs": -13.8,
+      "dc_offset": 0.0,
+      "spectral_centroid_hz": 3442.3,
+      "dominant_peak_hz": 3199.2,
+      "loop_seam_db": -166.2,
+      "physical_metrics": {
+        "bpf_peak_hz": 3199.2,
+        "asme_whoosh_ratio": 0.199,
+        "whine_ratio": 0.687
+      }
+    },
+    "turbo_bov_flutter": {
+      "similarity_score_pct": 100.0,
+      "peak_dbfs": -1.5,
+      "rms_dbfs": -22.54,
+      "dc_offset": 0.0,
+      "spectral_centroid_hz": 4374.8,
+      "dominant_peak_hz": 2941.4,
+      "loop_seam_db": null,
+      "physical_metrics": {
+        "flutter_rate_hz": 15.38,
+        "air_jet_ratio": 0.906
+      }
+    },
+    "supercharger_whine_loop": {
+      "similarity_score_pct": 92.5,
+      "peak_dbfs": -2.0,
+      "rms_dbfs": -7.72,
+      "dc_offset": 0.0,
+      "spectral_centroid_hz": 2315.9,
+      "dominant_peak_hz": 1347.7,
+      "loop_seam_db": -7.0,
+      "physical_metrics": {
+        "rotor_lobe_peak_hz": 1347.7,
+        "mid_scream_ratio": 0.911
+      }
+    }
+  }
+}

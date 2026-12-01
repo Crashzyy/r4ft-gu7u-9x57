@@ -1,0 +1,9 @@
+{
+  "preset_id": "ron98",
+  "label": "Bensin RON 98",
+  "energy_density_kj_g": 48.1,
+  "stoich_afr": 14.2,
+  "max_burning_efficiency": 0.8,
+  "burning_efficiency_randomness": 0.16,
+  "max_dilution_effect": 8.2
+}

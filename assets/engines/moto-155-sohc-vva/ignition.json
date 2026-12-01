@@ -1,0 +1,9 @@
+{
+  "redline_rpm": 10500.0,
+  "limiter_duration_s": 0.065,
+  "idle_timing_btdc": 10.0,
+  "spark_advance_base_deg": 10.0,
+  "spark_advance_max_deg": 36.0,
+  "governor_mode": "idle_stabilizer",
+  "per_cyl_blowby_var": 0.001
+}

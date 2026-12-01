@@ -1,0 +1,58 @@
+{
+  "name": "Motor 1000cc I4 Superbike DOHC",
+  "layout": "piston",
+  "architecture": "inline",
+  "cylinders_or_rotors": 4,
+  "bore_mm": 81.0,
+  "stroke_mm": 48.5,
+  "chamber_cc": 20.5,
+  "compression_ratio": 13.19123763304668,
+  "idle_rpm": 1350.0,
+  "banks": [
+    {
+      "id": "b0",
+      "angle_deg": 15.0,
+      "bore_mm": 81.0,
+      "cyls": 4,
+      "rod_journal_offset_deg": null
+    }
+  ],
+  "firing_order": [
+    0,
+    1,
+    3,
+    2
+  ],
+  "crank_plane": "even_fire",
+  "rotary": null,
+  "radial": null,
+  "overrides": null,
+  "friction_scale": null,
+  "auto_derived": {
+    "displacement_cc": 999.6814859098278,
+    "throw_mm": 24.25,
+    "chamber_volume_cc": 20.5,
+    "total_inertia_kg_m2": 0.01893786982503804,
+    "estimated_hp": 272.9342970826592,
+    "power_to_weight_hp_per_ton": 1070.330576794742,
+    "rod_journal_angles_deg": [
+      0.0,
+      180.0,
+      180.0,
+      0.0
+    ],
+    "cam_lobe_angles_deg": [
+      111.0,
+      201.0,
+      21.0,
+      291.0
+    ],
+    "ignition_wire_angles_deg": [
+      15.0,
+      195.0,
+      555.0,
+      375.0
+    ]
+  },
+  "parts_dir": "parts/"
+}

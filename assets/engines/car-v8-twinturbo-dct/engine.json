@@ -1,0 +1,81 @@
+{
+  "name": "Mobil V8 4.0L Flat-Plane Twin-Turbo DCT",
+  "layout": "piston",
+  "architecture": "v",
+  "cylinders_or_rotors": 8,
+  "bore_mm": 93.0,
+  "stroke_mm": 73.5,
+  "chamber_cc": 58.7,
+  "compression_ratio": 9.505601202197665,
+  "idle_rpm": 850.0,
+  "banks": [
+    {
+      "id": "b0",
+      "angle_deg": -45.0,
+      "bore_mm": 93.0,
+      "cyls": 4,
+      "rod_journal_offset_deg": null
+    },
+    {
+      "id": "b1",
+      "angle_deg": 45.0,
+      "bore_mm": 93.0,
+      "cyls": 4,
+      "rod_journal_offset_deg": null
+    }
+  ],
+  "firing_order": [
+    0,
+    7,
+    2,
+    5,
+    3,
+    4,
+    1,
+    6
+  ],
+  "crank_plane": "flat_plane",
+  "rotary": null,
+  "radial": null,
+  "overrides": null,
+  "friction_scale": null,
+  "auto_derived": {
+    "displacement_cc": 3994.230324552024,
+    "throw_mm": 36.75,
+    "chamber_volume_cc": 58.7,
+    "total_inertia_kg_m2": 0.1673734039800916,
+    "estimated_hp": 835.8315961787083,
+    "power_to_weight_hp_per_ton": 524.0323487013845,
+    "rod_journal_angles_deg": [
+      0.0,
+      180.0,
+      180.0,
+      0.0,
+      0.0,
+      180.0,
+      180.0,
+      0.0
+    ],
+    "cam_lobe_angles_deg": [
+      270.5,
+      180.5,
+      0.5,
+      90.5,
+      135.5,
+      45.5,
+      225.5,
+      315.5
+    ],
+    "ignition_wire_angles_deg": [
+      315.0,
+      135.0,
+      495.0,
+      675.0,
+      45.0,
+      585.0,
+      225.0,
+      405.0
+    ]
+  },
+  "parts_dir": "parts/"
+}

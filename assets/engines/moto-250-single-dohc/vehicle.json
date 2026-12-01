@@ -1,0 +1,21 @@
+{
+  "type": "motor",
+  "mass_kg": 60.0,
+  "rider_kg": 35.0,
+  "drive": "chain",
+  "trans_type": "quickshifter",
+  "front_sprocket": 10,
+  "rear_sprocket": 24,
+  "wheel_in": 17.0,
+  "diff_ratio": 2.4,
+  "gears": [
+    2.75,
+    1.938,
+    1.5,
+    1.217,
+    1.0,
+    0.857
+  ],
+  "flex_stiffness_nm_rad": null,
+  "flex_damping": null
+}

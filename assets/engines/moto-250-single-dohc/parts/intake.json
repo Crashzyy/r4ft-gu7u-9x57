@@ -1,0 +1,59 @@
+{
+  "induction_type": "twincharged",
+  "boost_psi": 45.0,
+  "turbo_ar": 1.3,
+  "sc_boost_psi": 26.5,
+  "sc_type": "twin_screw",
+  "intercooler": false,
+  "plenum_shape": "itb_plenum",
+  "auto_plenum_length_cm": 26.306602163949638,
+  "runner_length_mm": 155.0,
+  "runner_diameter_mm": 48.5,
+  "carb_flow_cfm": 1500.0,
+  "molecular_afr": 1.5,
+  "runner_arch": {
+    "x": -0.22,
+    "y": 0.68,
+    "z": 0.0
+  },
+  "turbo_pos": {
+    "x": 0.92,
+    "y": -0.1,
+    "z": -0.42
+  },
+  "nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Filter Udara",
+      "x": -1.68,
+      "y": 0.72,
+      "z": 0.36,
+      "diameter_mm": 58.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "in_b1",
+      "type": "bend",
+      "label": "Pipa Intake",
+      "x": -0.92,
+      "y": 0.92,
+      "z": 0.16,
+      "diameter_mm": 50.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "Plenum",
+      "x": -0.1,
+      "y": 0.84,
+      "z": 0.0,
+      "diameter_mm": 44.0,
+      "muffler_style": null,
+      "damping_db": null
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "induction_type": "twin_turbo",
+  "boost_psi": 19.5,
+  "turbo_ar": 0.68,
+  "sc_boost_psi": 0.0,
+  "sc_type": "centrifugal",
+  "intercooler": true,
+  "plenum_shape": "single_plane",
+  "auto_plenum_length_cm": 106.80156683710734,
+  "runner_length_mm": 215.0,
+  "runner_arch": {
+    "x": -0.22,
+    "y": 0.66,
+    "z": 0.0
+  },
+  "turbo_pos": {
+    "x": 0.96,
+    "y": -0.06,
+    "z": -0.48
+  },
+  "nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Twin Air Filter",
+      "x": 1.8099140943959355,
+      "y": 0.056239591753110274,
+      "z": -0.5856216805055738,
+      "diameter_mm": 78.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "in_ic",
+      "type": "intercooler",
+      "label": "Twin Intercooler",
+      "x": -1.25,
+      "y": 0.08,
+      "z": 0.58,
+      "diameter_mm": 70.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "Carbon Plenum",
+      "x": -0.12,
+      "y": 0.88,
+      "z": 0.0,
+      "diameter_mm": 74.0,
+      "muffler_style": null,
+      "damping_db": null
+    }
+  ]
+}

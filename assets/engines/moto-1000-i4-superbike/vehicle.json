@@ -1,0 +1,21 @@
+{
+  "type": "motor",
+  "mass_kg": 185.0,
+  "rider_kg": 70.0,
+  "drive": "cvt",
+  "trans_type": "cvt",
+  "front_sprocket": 16,
+  "rear_sprocket": 43,
+  "wheel_in": 17.0,
+  "diff_ratio": 2.6875,
+  "gears": [
+    2.58,
+    2.0,
+    1.66,
+    1.44,
+    1.29,
+    1.17
+  ],
+  "flex_stiffness_nm_rad": null,
+  "flex_damping": null
+}

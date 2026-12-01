@@ -1,0 +1,36 @@
+{
+  "synthesis": "PURE_1D_FVM_MONOPOLE",
+  "topology": "single_merge",
+  "header_style": "equal",
+  "header_arch": {
+    "x": 0.55,
+    "y": -0.36,
+    "z": 0.28
+  },
+  "material": "stainless",
+  "auto_total_length_mm": 595.3553560689617,
+  "nodes": [
+    {
+      "id": "ex_col",
+      "type": "collector",
+      "label": "Collector",
+      "x": 0.82,
+      "y": -0.45,
+      "z": 0.0,
+      "diameter_mm": 41.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "ex_muf",
+      "type": "muffler",
+      "label": "Slip-On Muffler",
+      "x": 2.24,
+      "y": -0.12,
+      "z": 0.3,
+      "diameter_mm": 48.0,
+      "muffler_style": "straight",
+      "damping_db": 9.0
+    }
+  ]
+}

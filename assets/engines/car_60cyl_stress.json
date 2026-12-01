@@ -1,0 +1,186 @@
+{
+  "name": "Mesin Eksperimental 60-Silinder W60 30.0L",
+  "layout": "piston",
+  "stroke_mm": 86.0,
+  "chamber_cc": 50.0,
+  "redline_rpm": 6500.0,
+  "idle_rpm": 650.0,
+  "banks": [
+    {
+      "id": "b0",
+      "angle_deg": -75.0,
+      "bore_mm": 86.0,
+      "cyls": 10,
+      "rod_journal_offset_deg": null
+    },
+    {
+      "id": "b1",
+      "angle_deg": -45.0,
+      "bore_mm": 86.0,
+      "cyls": 10,
+      "rod_journal_offset_deg": null
+    },
+    {
+      "id": "b2",
+      "angle_deg": -15.0,
+      "bore_mm": 86.0,
+      "cyls": 10,
+      "rod_journal_offset_deg": null
+    },
+    {
+      "id": "b3",
+      "angle_deg": 15.0,
+      "bore_mm": 86.0,
+      "cyls": 10,
+      "rod_journal_offset_deg": null
+    },
+    {
+      "id": "b4",
+      "angle_deg": 45.0,
+      "bore_mm": 86.0,
+      "cyls": 10,
+      "rod_journal_offset_deg": null
+    },
+    {
+      "id": "b5",
+      "angle_deg": 75.0,
+      "bore_mm": 86.0,
+      "cyls": 10,
+      "rod_journal_offset_deg": null
+    }
+  ],
+  "firing_order": [
+    0, 30, 10, 40, 20, 50,
+    6, 36, 16, 46, 26, 56,
+    4, 34, 14, 44, 24, 54,
+    8, 38, 18, 48, 28, 58,
+    2, 32, 12, 42, 22, 52,
+    9, 39, 19, 49, 29, 59,
+    3, 33, 13, 43, 23, 53,
+    5, 35, 15, 45, 25, 55,
+    1, 31, 11, 41, 21, 51,
+    7, 37, 17, 47, 27, 57
+  ],
+  "crank_plane": "even_fire",
+  "rotary": null,
+  "radial": null,
+  "valvetrain": {
+    "architecture": "dohc4_v",
+    "mode": "standard",
+    "vtec_rpm": 5000.0,
+    "link_intake_exhaust": false,
+    "intake_duration_deg": 244.0,
+    "intake_lift_mm": 10.2,
+    "intake_base_radius_mm": 16.0,
+    "exhaust_duration_deg": 240.0,
+    "exhaust_lift_mm": 9.8,
+    "exhaust_base_radius_mm": 16.0,
+    "lsa_deg": 110.0,
+    "dual_vvt_enabled": false,
+    "intake_cam_advance_deg": 0.0,
+    "exhaust_cam_retard_deg": 0.0,
+    "spark_advance_base_deg": 12.0,
+    "spark_advance_max_deg": 33.0,
+    "block_temperature_c": 94.0,
+    "heat_transfer_coefficient": 195.0
+  },
+  "induction": {
+    "type": "na",
+    "turbo_boost_psi": 0.0,
+    "turbo_ar": 0.85,
+    "sc_boost_psi": 0.0,
+    "sc_type": "centrifugal",
+    "intercooler": false,
+    "plenum_shape": "single_plane",
+    "runner_len_mm": 240.0,
+    "runner_arch": { "x": -0.24, "y": 0.72, "z": 0.0 }
+  },
+  "turbo_pos": { "x": 1.05, "y": -0.06, "z": -0.52 },
+  "intake_nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Mega Airbox Filter",
+      "x": -1.85,
+      "y": 0.82,
+      "z": 0.50,
+      "diameter_mm": 120.0
+    },
+    {
+      "id": "in_b1",
+      "type": "bend",
+      "label": "Primary Intake Trunk",
+      "x": -1.02,
+      "y": 1.04,
+      "z": 0.20,
+      "diameter_mm": 114.0
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "W60 Plenum",
+      "x": -0.10,
+      "y": 0.92,
+      "z": 0.0,
+      "diameter_mm": 110.0
+    }
+  ],
+  "exhaust_topology": "x_pipe",
+  "header_style": "equal",
+  "header_arch": { "x": 0.62, "y": -0.48, "z": 0.42 },
+  "exhaust_material": "inconel",
+  "exhaust_nodes": [
+    {
+      "id": "ex_col",
+      "type": "collector",
+      "label": "Multi-Bank Collector",
+      "x": 0.92,
+      "y": -0.44,
+      "z": 0.0,
+      "diameter_mm": 96.0
+    },
+    {
+      "id": "ex_cat",
+      "type": "cat",
+      "label": "High-Flow Cat",
+      "x": 1.72,
+      "y": -0.46,
+      "z": 0.0,
+      "diameter_mm": 102.0,
+      "damping_db": 4.0
+    },
+    {
+      "id": "ex_muf",
+      "type": "muffler",
+      "label": "Inconel Muffler",
+      "x": 2.65,
+      "y": -0.34,
+      "z": 0.0,
+      "diameter_mm": 102.0,
+      "muffler_style": "straight",
+      "damping_db": 10.0
+    },
+    {
+      "id": "ex_tip",
+      "type": "tip",
+      "label": "Dual Megaphone Tip",
+      "x": 3.32,
+      "y": -0.34,
+      "z": 0.0,
+      "diameter_mm": 120.0
+    }
+  ],
+  "vehicle": {
+    "type": "mobil",
+    "mass_kg": 3200.0,
+    "rider_kg": 75.0,
+    "drive": "awd",
+    "trans_type": "sequential",
+    "front_sprocket": 16,
+    "rear_sprocket": 42,
+    "wheel_in": 21.0,
+    "diff_ratio": 3.15,
+    "gears": [2.85, 2.02, 1.52, 1.18, 0.94, 0.78]
+  },
+  "overrides": null
+}

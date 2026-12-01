@@ -1,0 +1,18 @@
+{
+  "name": "FLAT AMBER",
+  "bg": "#0D0A06",
+  "surface": "#16120C",
+  "surface_2": "#211B12",
+  "surface_hover": "#2D2418",
+  "border": "#D99B52",
+  "border_soft": "#3D2E1B",
+  "fg": "#F7E6C4",
+  "fg_dim": "#9E8358",
+  "needle": "#FF5722",
+  "accent": "#FFD54F",
+  "orange": "#FF9800",
+  "green": "#AED581",
+  "red": "#FF5722",
+  "pink": "#EB7AB0",
+  "border_radius": 0.0
+}

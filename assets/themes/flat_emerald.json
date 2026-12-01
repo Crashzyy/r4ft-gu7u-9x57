@@ -1,0 +1,18 @@
+{
+  "name": "FLAT EMERALD",
+  "bg": "#070E0A",
+  "surface": "#0F1712",
+  "surface_2": "#16231B",
+  "surface_hover": "#1F3025",
+  "border": "#58B88A",
+  "border_soft": "#1D382A",
+  "fg": "#D9F5E6",
+  "fg_dim": "#5E8F75",
+  "needle": "#EF5350",
+  "accent": "#4DD0E1",
+  "orange": "#FFCA28",
+  "green": "#58B88A",
+  "red": "#EF5350",
+  "pink": "#EB7AB0",
+  "border_radius": 0.0
+}

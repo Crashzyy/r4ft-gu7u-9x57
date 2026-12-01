@@ -1,0 +1,138 @@
+{
+  "name": "Mobil Rotary 1.3L 2-Rotor Peripheral Port",
+  "layout": "rotary",
+  "stroke_mm": 60.0,
+  "chamber_cc": 72.0,
+  "redline_rpm": 9500.0,
+  "idle_rpm": 1250.0,
+  "banks": [],
+  "firing_order": [0, 1],
+  "crank_plane": "rotary2to3",
+  "rotary": {
+    "rotor_count": 2,
+    "eccentricity_mm": 15.0,
+    "generating_radius_mm": 105.0,
+    "rotor_width_mm": 80.0,
+    "porting": "peripheral_port"
+  },
+  "radial": null,
+  "valvetrain": {
+    "architecture": "rotary_port",
+    "mode": "standard",
+    "vtec_rpm": 7000.0,
+    "link_intake_exhaust": true,
+    "intake_duration_deg": 292.0,
+    "intake_lift_mm": 12.0,
+    "intake_base_radius_mm": 16.0,
+    "exhaust_duration_deg": 288.0,
+    "exhaust_lift_mm": 12.0,
+    "exhaust_base_radius_mm": 16.0,
+    "lsa_deg": 102.0,
+    "dual_vvt_enabled": false,
+    "intake_cam_advance_deg": 0.0,
+    "exhaust_cam_retard_deg": 0.0,
+    "spark_advance_base_deg": 14.0,
+    "spark_advance_max_deg": 32.0,
+    "block_temperature_c": 96.0,
+    "heat_transfer_coefficient": 210.0
+  },
+  "induction": {
+    "type": "na",
+    "turbo_boost_psi": 0.0,
+    "turbo_ar": 0.68,
+    "sc_boost_psi": 0.0,
+    "sc_type": "centrifugal",
+    "intercooler": false,
+    "plenum_shape": "itb",
+    "runner_len_mm": 170.0,
+    "runner_arch": { "x": -0.22, "y": 0.70, "z": 0.0 }
+  },
+  "turbo_pos": { "x": 0.94, "y": -0.08, "z": -0.45 },
+  "intake_nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Open Trumpet Filter",
+      "x": -1.68,
+      "y": 0.78,
+      "z": 0.35,
+      "diameter_mm": 72.0
+    },
+    {
+      "id": "in_b1",
+      "type": "bend",
+      "label": "Peripheral Intake",
+      "x": -0.92,
+      "y": 0.94,
+      "z": 0.14,
+      "diameter_mm": 64.0
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "ITB Throttle Body",
+      "x": -0.10,
+      "y": 0.84,
+      "z": 0.0,
+      "diameter_mm": 60.0
+    }
+  ],
+  "exhaust_topology": "true_dual",
+  "header_style": "equal",
+  "header_arch": { "x": 0.55, "y": -0.44, "z": 0.32 },
+  "exhaust_material": "stainless",
+  "exhaust_nodes": [
+    {
+      "id": "ex_col",
+      "type": "collector",
+      "label": "Header Collector",
+      "x": 0.86,
+      "y": -0.42,
+      "z": 0.0,
+      "diameter_mm": 60.0
+    },
+    {
+      "id": "ex_res",
+      "type": "resonator",
+      "label": "Straight Resonator",
+      "x": 1.62,
+      "y": -0.42,
+      "z": 0.0,
+      "diameter_mm": 64.0,
+      "damping_db": 4.5
+    },
+    {
+      "id": "ex_muf",
+      "type": "muffler",
+      "label": "Straight-Through Muffler",
+      "x": 2.52,
+      "y": -0.32,
+      "z": 0.0,
+      "diameter_mm": 64.0,
+      "muffler_style": "straight",
+      "damping_db": 7.0
+    },
+    {
+      "id": "ex_tip",
+      "type": "tip",
+      "label": "Ujung Knalpot",
+      "x": 3.18,
+      "y": -0.32,
+      "z": 0.0,
+      "diameter_mm": 86.0
+    }
+  ],
+  "vehicle": {
+    "type": "mobil",
+    "mass_kg": 1120.0,
+    "rider_kg": 75.0,
+    "drive": "rwd",
+    "trans_type": "manual",
+    "front_sprocket": 16,
+    "rear_sprocket": 42,
+    "wheel_in": 17.0,
+    "diff_ratio": 4.30,
+    "gears": [3.483, 2.015, 1.391, 1.000, 0.719]
+  },
+  "overrides": null
+}

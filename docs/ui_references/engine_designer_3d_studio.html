@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engine Designer — Kostumisasi Mesin Mobil &amp; Motor 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #161920;
+      --bg-panel: #1D212A;
+      --bg-card: #242934;
+      --bg-input: #171B22;
+      --border: #2E3442;
+      --border-soft: #394052;
+      --text-main: #E5E9F0;
+      --text-sub: #9AA3B4;
+      --text-muted: #6C7589;
+      --sky: #6EB5E5;
+      --sky-bg: #1F3140;
+      --amber: #D99B52;
+      --amber-bg: #362A1D;
+      --mint: #58B88A;
+      --mint-bg: #1D342A;
+      --coral: #D96B6B;
+      --coral-bg: #382224;
+      --purple: #A78BFA;
+      --purple-bg: #2C2540;
+      --font-ui: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; width: 100%; background: var(--bg-app); color: var(--text-main); font-family: var(--font-ui); overflow: hidden; -webkit-font-smoothing: antialiased; }
+
+    /* TOP BAR */
+    .topbar {
+      height: 54px; background: var(--bg-panel); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 16px; gap: 10px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      width: 30px; height: 30px; border-radius: 7px; background: var(--sky-bg); border: 1px solid var(--sky); color: var(--sky);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0;
+    }
+    .app-title { font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+    .preset-select {
+      background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 6px;
+      color: var(--text-main); font-family: var(--font-ui); font-size: 12px; font-weight: 500;
+      padding: 6px 9px; outline: none; cursor: pointer; max-width: 245px;
+    }
+    .quick-stats { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .stat-pill {
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px;
+      padding: 5px 9px; font-size: 11.5px; display: flex; align-items: center; gap: 5px; white-space: nowrap;
+    }
+    .stat-pill .lbl { color: var(--text-muted); font-size: 10.5px; }
+    .stat-pill .val { font-family: var(--font-mono); font-weight: 600; color: var(--text-main); font-variant-numeric: tabular-nums; }
+    .stat-pill .val.mint { color: var(--mint); }
+    .stat-pill .val.sky { color: var(--sky); }
+    .stat-pill .val.amber { color: var(--amber); }
+
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .btn {
+      font-family: var(--font-ui); font-size: 12px; font-weight: 600;
+      padding: 6px 11px; border-radius: 6px; border: 1px solid var(--border-soft);
+      background: var(--bg-card); color: var(--text-main); cursor: pointer; white-space: nowrap;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .btn:hover { background: #2D3342; border-color: var(--text-sub); }
+    .btn-mint { background: var(--mint); border-color: var(--mint); color: #0F1C16; }
+    .btn-mint:hover { background: #6AC89B; }
+    .btn-sky { background: var(--sky-bg); border-color: var(--sky); color: var(--sky); }
+    .btn-amber { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
+    .btn-coral { background: var(--coral-bg); border-color: var(--coral); color: var(--coral); }
+    .btn-sm { padding: 4px 8px; font-size: 11px; }
+
+    /* WORKSPACE */
+    .workspace { display: grid; grid-template-columns: 214px 1fr 405px; height: calc(100vh - 54px); width: 100%; }
+
+    /* LEFT SIDEBAR (EXACT STYLE) */
+    .sidebar {
+      background: var(--bg-panel); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 14px 10px; overflow-y: auto; gap: 12px;
+    }
+    .nav-section-lbl { font-size: 10.5px; font-weight: 600; color: var(--text-muted); padding: 0 8px 8px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .nav-list { display: flex; flex-direction: column; gap: 5px; }
+    .nav-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 9px 10px; border-radius: 7px; border: 1px solid transparent;
+      background: transparent; color: var(--text-sub); font-family: var(--font-ui); font-size: 12.5px; font-weight: 500;
+      cursor: pointer; text-align: left; transition: background 0.12s; white-space: nowrap;
+    }
+    .nav-btn:hover { background: var(--bg-card); color: var(--text-main); }
+    .nav-btn.active { background: var(--sky-bg); border-color: var(--sky); color: var(--text-main); font-weight: 600; }
+    .nav-badge {
+      font-family: var(--font-mono); font-size: 10px; padding: 2px 6px; border-radius: 4px;
+      background: var(--bg-input); color: var(--text-sub); white-space: nowrap; flex-shrink: 0;
+    }
+    .nav-btn.active .nav-badge { color: var(--sky); }
+
+    .mode-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 7px; padding: 3px;
+      margin-top: 10px;
+    }
+    .mode-opt {
+      font-family: var(--font-ui); font-size: 11px; font-weight: 600; padding: 6px 4px;
+      border-radius: 5px; border: none; background: transparent; color: var(--text-sub); cursor: pointer;
+    }
+    .mode-opt.active-pemula { background: var(--mint-bg); color: var(--mint); border: 1px solid var(--mint); }
+    .mode-opt.active-tuner { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); }
+
+    .auto-summary-card {
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px;
+      padding: 11px; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px;
+    }
+    .auto-summary-title { font-size: 10.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 2px; display: flex; justify-content: space-between; }
+    .sum-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .sum-row .k { color: var(--text-sub); font-size: 11px; }
+    .sum-row .v { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--text-main); white-space: nowrap; }
+
+    /* CENTER VIEWPORT */
+    .viewport { background: var(--bg-app); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+    .vp-bar {
+      height: 44px; background: var(--bg-panel); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 12px; gap: 8px;
+    }
+    .view-pills { display: flex; gap: 6px; }
+    .pill-btn {
+      font-family: var(--font-ui); font-size: 11.5px; font-weight: 600;
+      padding: 5px 11px; border-radius: 6px; border: 1px solid var(--border-soft);
+      background: var(--bg-input); color: var(--text-sub); cursor: pointer; white-space: nowrap;
+    }
+    .pill-btn.active { background: var(--sky-bg); border-color: var(--sky); color: var(--sky); }
+    .cam-pills { display: flex; gap: 4px; align-items: center; }
+    .cam-pill {
+      font-family: var(--font-ui); font-size: 11px; font-weight: 600;
+      padding: 4px 8px; border-radius: 5px; border: 1px solid var(--border);
+      background: var(--bg-input); color: var(--text-sub); cursor: pointer; white-space: nowrap;
+    }
+    .cam-pill.active { background: var(--bg-card); border-color: var(--sky); color: var(--sky); }
+
+    .canvas-wrap { flex: 1; position: relative; overflow: hidden; }
+    #mainCanvas { width: 100%; height: 100%; display: block; touch-action: none; }
+
+    .canvas-top-hint {
+      position: absolute; top: 10px; left: 12px;
+      background: rgba(29, 33, 42, 0.92); border: 1px solid var(--border); border-radius: 6px;
+      padding: 5px 10px; font-size: 11px; color: var(--text-sub); pointer-events: none;
+      display: flex; align-items: center; gap: 7px; white-space: nowrap;
+    }
+    .dot-sky { width: 7px; height: 7px; border-radius: 50%; background: var(--sky); }
+    .dot-amber { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+
+    .pipe-dim-pill {
+      position: absolute; bottom: 10px; left: 12px; right: 12px;
+      background: rgba(29, 33, 42, 0.92); border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 11px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-sub);
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none; gap: 8px; overflow: hidden; white-space: nowrap;
+    }
+    .pipe-dim-pill strong { color: var(--text-main); }
+
+    .vp-footer {
+      height: 44px; background: var(--bg-panel); border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 12px; gap: 8px;
+    }
+    .footer-group { display: flex; align-items: center; gap: 7px; }
+
+    /* RIGHT INSPECTOR (BEGINNER-FRIENDLY) */
+    .inspector { background: var(--bg-panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
+    .insp-header { padding: 13px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .insp-title { font-size: 14.5px; font-weight: 700; color: var(--text-main); }
+    .insp-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
+    .insp-file-tag {
+      font-family: var(--font-mono); font-size: 10px; padding: 3px 7px; border-radius: 4px;
+      background: var(--bg-input); border: 1px solid var(--border); color: var(--sky); white-space: nowrap; flex-shrink: 0;
+    }
+    .insp-body { flex: 1; overflow-y: auto; padding: 14px 16px 26px; display: flex; flex-direction: column; gap: 12px; }
+
+    .guide-banner {
+      background: var(--sky-bg); border: 1px solid rgba(110,181,229,0.45); border-radius: 7px;
+      padding: 9px 11px; font-size: 11.5px; color: #D7ECFA; line-height: 1.45;
+    }
+    .guide-banner strong { color: #FFFFFF; }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 13px; display: flex; flex-direction: column; gap: 10px; }
+    .card-title { font-size: 12px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-badge { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; background: var(--bg-input); color: var(--text-sub); }
+    .card-badge.adv { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(217,155,82,0.4); }
+
+    .tradeoff-box {
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 7px;
+      padding: 10px 11px; display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; line-height: 1.45;
+    }
+    .pro-item { color: var(--mint); display: flex; gap: 6px; }
+    .con-item { color: var(--coral); display: flex; gap: 6px; }
+    .sfx-item { color: var(--sky); display: flex; gap: 6px; }
+    .pro-item span.txt, .con-item span.txt, .sfx-item span.txt { color: var(--text-sub); }
+
+    .preset-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .preset-card {
+      background: var(--bg-input); border: 1px solid var(--border-soft); border-radius: 7px;
+      padding: 9px 10px; text-align: left; cursor: pointer; transition: all 0.12s;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .preset-card:hover { border-color: var(--text-sub); }
+    .preset-card .pc-t { font-size: 12px; font-weight: 700; color: var(--text-main); }
+    .preset-card .pc-d { font-size: 10.5px; color: var(--text-muted); line-height: 1.3; }
+    .preset-card.active-sky { background: var(--sky-bg); border-color: var(--sky); }
+    .preset-card.active-sky .pc-t { color: var(--sky); }
+    .preset-card.active-mint { background: var(--mint-bg); border-color: var(--mint); }
+    .preset-card.active-mint .pc-t { color: var(--mint); }
+    .preset-card.active-amber { background: var(--amber-bg); border-color: var(--amber); }
+    .preset-card.active-amber .pc-t { color: var(--amber); }
+    .preset-card.active-purple { background: var(--purple-bg); border-color: var(--purple); }
+    .preset-card.active-purple .pc-t { color: var(--purple); }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .field-lbl { font-size: 12px; font-weight: 500; color: var(--text-main); }
+    .field-help { font-size: 10.5px; color: var(--text-muted); }
+    .num-group { display: flex; align-items: center; gap: 5px; }
+    .num-in {
+      background: var(--bg-input); border: 1px solid var(--border-soft); border-radius: 5px;
+      color: var(--text-main); font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+      padding: 4px 7px; width: 72px; text-align: right; outline: none;
+    }
+    .num-in:focus { border-color: var(--sky); }
+    .unit { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); min-width: 28px; }
+
+    input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 5px; background: var(--border-soft); border-radius: 3px; outline: none; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--sky); cursor: pointer; border: 2px solid var(--bg-card); }
+
+    .choice-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .choice-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .choice-btn {
+      padding: 8px 6px; border-radius: 6px; border: 1px solid var(--border-soft);
+      background: var(--bg-input); color: var(--text-sub); font-family: var(--font-ui); font-size: 11.5px; font-weight: 600;
+      cursor: pointer; text-align: center; transition: all 0.12s;
+    }
+    .choice-btn:hover { color: var(--text-main); border-color: var(--text-sub); }
+    .choice-btn.active-sky { background: var(--sky-bg); border-color: var(--sky); color: var(--sky); }
+    .choice-btn.active-amber { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
+    .choice-btn.active-mint { background: var(--mint-bg); border-color: var(--mint); color: var(--mint); }
+    .choice-btn.active-coral { background: var(--coral-bg); border-color: var(--coral); color: var(--coral); }
+    .choice-btn.active-purple { background: var(--purple-bg); border-color: var(--purple); color: var(--purple); }
+
+    .node-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px;
+      padding: 7px 10px; font-size: 12px; cursor: pointer;
+    }
+    .node-row.sel-sky { border-color: var(--sky); background: #1C2935; }
+    .node-row.sel-amber { border-color: var(--amber); background: #2D251C; }
+
+    .chip-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* BUNDLE MODAL */
+    .modal-bg { position: fixed; inset: 0; background: rgba(12, 14, 18, 0.80); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: min(840px, 95vw); height: min(600px, 88vh); background: var(--bg-panel); border: 1px solid var(--border-soft); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-head { padding: 13px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .modal-grid { flex: 1; display: grid; grid-template-columns: 235px 1fr; overflow: hidden; }
+    .bundle-tree { background: var(--bg-input); border-right: 1px solid var(--border); padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .tree-btn {
+      font-family: var(--font-mono); font-size: 11.5px; text-align: left; padding: 7px 9px;
+      border-radius: 5px; border: 1px solid transparent; background: transparent; color: var(--text-sub); cursor: pointer;
+    }
+    .tree-btn:hover { background: var(--bg-card); color: var(--text-main); }
+    .tree-btn.active { background: var(--sky-bg); border-color: var(--sky); color: var(--sky); font-weight: 600; }
+    .code-area { width: 100%; height: 100%; background: #12151C; border: none; color: #8DE0B4; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.55; padding: 14px; resize: none; outline: none; }
+    .modal-foot { padding: 11px 18px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--mint); color: #0E1B15; font-size: 12px; font-weight: 700; padding: 9px 16px; border-radius: 6px; display: none; z-index: 200; }
+    .toast.show { display: block; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-panel); }
+    ::-webkit-scrollbar-thumb { background: var(--border-soft); border-radius: 3px; }
+
+    @media (max-width: 1140px) {
+      .workspace { grid-template-columns: 192px 1fr 355px; }
+      .quick-stats { display: none; }
+    }
+    @media (max-width: 840px) {
+      html, body { overflow: auto; }
+      .workspace { grid-template-columns: 1fr; grid-template-rows: auto 340px auto; height: auto; }
+      .sidebar { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .nav-list { flex-direction: row; }
+      .auto-summary-card, .nav-section-lbl, .mode-switch { display: none; }
+      .inspector { border-left: none; border-top: 1px solid var(--border); }
+      .modal-grid { grid-template-columns: 1fr; grid-template-rows: 140px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-left">
+      <div class="logo">E</div>
+      <span class="app-title">Engine Designer</span>
+      <select id="presetSelect" class="preset-select" aria-label="Pilih Mesin Dasar">
+        <option value="ej25">4-Cyl Boxer UEL (Subaru EJ25)</option>
+        <option value="i4_vtec">4-Cyl Inline DOHC VTEC (2.0L)</option>
+        <option value="moto_150">1-Cyl 150cc SOHC VVA (Motor)</option>
+        <option value="moto_250">1-Cyl 250cc Enduro (Motor)</option>
+        <option value="rotary_13b">Rotary 2-Rotor (Mazda 13B)</option>
+      </select>
+    </div>
+
+    <div class="quick-stats">
+      <div class="stat-pill"><span class="lbl">Kapasitas</span><span id="topDisp" class="val sky">2457 cc</span></div>
+      <div class="stat-pill"><span class="lbl">Est. Tenaga</span><span id="topHp" class="val mint">268 HP</span></div>
+      <div class="stat-pill"><span class="lbl">Karakter Idle</span><span id="topIdle" class="val amber">Rumble Boxer</span></div>
+    </div>
+
+    <div class="top-actions">
+      <button id="btnOpenBundle" class="btn btn-sky">Save Bundle</button>
+      <button id="btnReset" class="btn">Reset</button>
+      <button id="btnSaveRun" class="btn btn-mint">Simpan &amp; Tes</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div>
+        <div class="nav-section-lbl">Bagian Mesin</div>
+        <nav class="nav-list">
+          <button class="nav-btn active" data-tab="basics"><span>1. Mesin Dasar</span><span id="navCyls" class="nav-badge">4 Cyl</span></button>
+          <button class="nav-btn" data-tab="intake"><span>2. Intake &amp; BBM</span><span id="navBoost" class="nav-badge">Turbo</span></button>
+          <button class="nav-btn" data-tab="exhaust"><span>3. Knalpot 3D</span><span id="navExh" class="nav-badge">UEL</span></button>
+          <button class="nav-btn" data-tab="cam"><span>4. Head &amp; Cam</span><span id="navCam" class="nav-badge">DOHC</span></button>
+          <button class="nav-btn" data-tab="idle"><span>5. Idle &amp; Suara</span><span id="navIdle" class="nav-badge">Rumble</span></button>
+          <button class="nav-btn" data-tab="drive"><span>6. Kendaraan</span><span id="navVeh" class="nav-badge">Mobil</span></button>
+        </nav>
+
+        <div class="mode-switch" role="group" aria-label="Mode Antarmuka">
+          <button id="btnModePemula" type="button" class="mode-opt active-pemula">Pemula</button>
+          <button id="btnModeTuner" type="button" class="mode-opt">Tuner</button>
+        </div>
+      </div>
+
+      <div class="auto-summary-card">
+        <div class="auto-summary-title"><span>Otomatis Terhitung</span><span style="color:var(--sky);">Auto</span></div>
+        <div class="sum-row"><span class="k">Ruang Bakar</span><span id="sumChamber" class="v">64.7 cc</span></div>
+        <div class="sum-row"><span class="k">Panjang Plenum</span><span id="sumPlenumL" class="v">66 cm</span></div>
+        <div class="sum-row"><span class="k">Panjang Exhaust</span><span id="sumExhLen" class="v">1420 mm</span></div>
+        <div class="sum-row"><span class="k">Inersia Total</span><span id="sumInertia" class="v">0.12 kg·m²</span></div>
+        <div class="sum-row"><span class="k">Power / Berat</span><span id="sumPwr" class="v">209 HP/t</span></div>
+      </div>
+    </aside>
+
+    <!-- CENTER 3D / 2D VIEWPORT -->
+    <section class="viewport">
+      <div class="vp-bar">
+        <div class="view-pills">
+          <button id="btnMode3D" class="pill-btn active">Tampilan 3D Pipa</button>
+          <button id="btnMode2D" class="pill-btn">Potongan 2D Mesin</button>
+        </div>
+        <div id="camPills" class="cam-pills">
+          <button class="cam-pill active" data-cam="iso">3D Iso</button>
+          <button class="cam-pill" data-cam="front">Depan</button>
+          <button class="cam-pill" data-cam="side">Samping</button>
+          <button class="cam-pill" data-cam="top">Atas</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <div id="canvasHint" class="canvas-top-hint">
+          <span class="dot-sky"></span><span>Intake</span>
+          <span class="dot-amber"></span><span>Knalpot</span>
+          <span style="color:var(--border-soft);">|</span>
+          <span>Tarik titik pipa atau geser area kosong untuk putar 3D</span>
+        </div>
+
+        <canvas id="mainCanvas"></canvas>
+
+        <div id="pipeDimPill" class="pipe-dim-pill">
+          <span>EXHAUST: <strong id="dimExhTxt">1420 mm · Ø60mm</strong></span>
+          <span>INTAKE: <strong id="dimInTxt">Plenum 1.3L · Runner 305mm</strong></span>
+        </div>
+      </div>
+
+      <div class="vp-footer">
+        <div class="footer-group">
+          <button id="btnPause" class="btn btn-sm">Jeda Animasi</button>
+          <button id="btnLabels" class="btn btn-sm">Label: Nyala</button>
+        </div>
+        <div class="footer-group">
+          <span style="font-size:11px;color:var(--text-sub);">Kecepatan Putaran</span>
+          <input id="previewSpeed" type="range" min="0.2" max="2.5" step="0.1" value="1.0" style="width:95px" />
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT INSPECTOR -->
+    <aside class="inspector">
+      <div class="insp-header">
+        <div>
+          <div id="inspTitle" class="insp-title">Mesin Dasar</div>
+          <div id="inspSub" class="insp-sub">Pilih arsitektur, kapasitas, dan kompresi — sisanya dihitung otomatis</div>
+        </div>
+        <span id="inspFileTag" class="insp-file-tag">engine.json</span>
+      </div>
+      <div id="inspBody" class="insp-body"></div>
+    </aside>
+  </main>
+
+  <!-- MODULAR SAVE BUNDLE MODAL -->
+  <div id="bundleModal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div style="font-weight:700;font-size:14px;">Struktur Save Bundle Mesin</div>
+          <div id="modalPath" style="font-family:var(--font-mono);font-size:11px;color:var(--sky);margin-top:2px;">assets/engines/subaru_ej25_boxer/</div>
+        </div>
+        <button id="btnCloseModal" class="btn btn-sm">Tutup</button>
+      </div>
+      <div class="modal-grid">
+        <div id="bundleTree" class="bundle-tree"></div>
+        <textarea id="bundleCode" class="code-area" readonly spellcheck="false"></textarea>
+      </div>
+      <div class="modal-foot">
+        <span style="font-size:11px;color:var(--text-muted);">1 folder per mesin — aman disalin/dibagikan tanpa merusak mesin lain.</span>
+        <button id="btnCopyBundle" class="btn btn-sm btn-sky">Salin File Aktif</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Tersimpan</div>
+
+  <script>
+    const FUEL_LIB = {
+      ron92: { name: 'Bensin RON 92', energy: 46.4, afr: 14.7, eff: 0.76, desc: 'Harian ekonomis, pembakaran standar' },
+      ron98: { name: 'Bensin RON 98', energy: 48.1, afr: 14.2, eff: 0.80, desc: 'Kompresi tinggi & turbo, respons halus' },
+      e85:   { name: 'E85 Ethanol',   energy: 32.8, afr: 9.8,  eff: 0.86, desc: 'Tahan boost tinggi, tenaga ekstra' },
+      meth:  { name: 'Methanol Race', energy: 22.7, afr: 6.4,  eff: 0.89, desc: 'Balap drag/sirkuit, pendinginan tinggi' },
+      nitro: { name: 'Nitromethane',  energy: 11.3, afr: 1.7,  eff: 0.93, desc: 'Ledakan brutal, idle kasar bertenaga' }
+    };
+
+    const IDLE_PROFILES = {
+      smooth: { name: 'Halus Standar', desc: 'Stabil seperti injeksi pabrik', lsa: 115, dilution: 7.0, rand: 0.14, blowby: 0.001, limiterMs: 70 },
+      rumble: { name: 'Rumble Boxer',  desc: 'Berdenyut dalam khas UEL',      lsa: 113, dilution: 9.2, rand: 0.28, blowby: 0.002, limiterMs: 80 },
+      choppy: { name: 'Pincang / Choppy', desc: 'Cam balap, overlap besar',   lsa: 106, dilution: 13.5, rand: 0.45, blowby: 0.003, limiterMs: 55 },
+      brap:   { name: 'Brap Rotary',   desc: 'Porting agresif khas 13B',      lsa: 104, dilution: 12.0, rand: 0.36, blowby: 0.0025, limiterMs: 42 }
+    };
+
+    function createIntakeNodes(indType) {
+      if (indType === 'turbo' || indType === 'twin_turbo') {
+        return [
+          { id: 'in_flt', type: 'filter', label: 'Filter Udara', x: 0.25, y: 0.42, z: -1.35, diameter_mm: 72 },
+          { id: 'in_ic', type: 'intercooler', label: 'Intercooler', x: -1.25, y: 0.08, z: 0.58, diameter_mm: 64 },
+          { id: 'in_pln', type: 'plenum', label: 'Plenum', x: -0.12, y: 0.88, z: 0.0, diameter_mm: 68 }
+        ];
+      }
+      if (indType === 'supercharger') {
+        return [
+          { id: 'in_flt', type: 'filter', label: 'Filter Udara', x: -1.65, y: 1.08, z: 0.30, diameter_mm: 78 },
+          { id: 'in_sc', type: 'supercharger', label: 'Supercharger', x: -0.58, y: 1.08, z: 0.0, diameter_mm: 74 },
+          { id: 'in_pln', type: 'plenum', label: 'Plenum', x: -0.08, y: 0.82, z: 0.0, diameter_mm: 74 }
+        ];
+      }
+      return [
+        { id: 'in_flt', type: 'filter', label: 'Filter Udara', x: -1.75, y: 0.72, z: 0.45, diameter_mm: 68 },
+        { id: 'in_b1', type: 'bend', label: 'Pipa Intake', x: -0.98, y: 0.96, z: 0.18, diameter_mm: 64 },
+        { id: 'in_pln', type: 'plenum', label: 'Plenum', x: -0.10, y: 0.85, z: 0.0, diameter_mm: 62 }
+      ];
+    }
+
+    function createExhaustNodes(style) {
+      if (style === 'moto') {
+        return [
+          { id: 'ex_col', type: 'collector', label: 'Collector', x: 0.82, y: -0.45, z: 0.0, diameter_mm: 46 },
+          { id: 'ex_b1', type: 'bend', label: 'Midpipe', x: 1.55, y: -0.35, z: 0.25, diameter_mm: 48 },
+          { id: 'ex_muf', type: 'muffler', label: 'Muffler', x: 2.25, y: -0.12, z: 0.32, diameter_mm: 50, damping_db: 10 },
+          { id: 'ex_tip', type: 'tip', label: 'Ujung Knalpot', x: 2.72, y: -0.02, z: 0.32, diameter_mm: 54 }
+        ];
+      }
+      return [
+        { id: 'ex_col', type: 'collector', label: 'Collector', x: 0.86, y: -0.42, z: 0.0, diameter_mm: 60 },
+        { id: 'ex_cat', type: 'cat', label: 'Catalytic', x: 1.62, y: -0.44, z: 0.0, diameter_mm: 63, damping_db: 4 },
+        { id: 'ex_muf', type: 'muffler', label: 'Muffler', x: 2.52, y: -0.32, z: 0.0, diameter_mm: 63, damping_db: 12 },
+        { id: 'ex_tip', type: 'tip', label: 'Ujung Knalpot', x: 3.18, y: -0.32, z: 0.0, diameter_mm: 78 }
+      ];
+    }
+
+    function createPreset(key) {
+      if (key === 'i4_vtec') {
+        return {
+          slug: 'honda_i4_2000_vtec', name: '4-Cyl Inline VTEC 2.0L', arch: 'inline', cyls: 4, bank_angle: 0,
+          bore_mm: 87, stroke_mm: 84, rod_mm: 153, comp_ratio: 11.5, redline_rpm: 9000, flywheel_kg: 5.4,
+          banks: [{ angle_deg: 0, bore_mm: 87, cyls: 4 }],
+          induction: { type: 'na', boost_psi: 0, plenum_vol_l: 1.8, plenum_dia_mm: 58, runner_len_mm: 245, runner_dia_mm: 43, carb_cfm: 850, afr: 13.8, idle_plate_pct: 1.0, plenum_shape: 'single_plane', runner_arch: { x: -0.22, y: 0.68, z: 0 } },
+          fuel_id: 'ron98', turbo_pos: { x: 0.96, y: -0.06, z: -0.48 },
+          intake_nodes: createIntakeNodes('na'),
+          exhaust_topology: 'single_merge', header_style: 'equal', header_arch: { x: 0.55, y: -0.44, z: 0.34 }, exhaust_material: 'stainless',
+          exhaust_nodes: createExhaustNodes('car'),
+          cam: { valvetrain: 'DOHC_4V_VVT', pattern: 'split', vtec_rpm: 5800, in_dur: 246, ex_dur: 240, lift_mm: 12.2, lsa: 110, flow_atten: 1.1 },
+          idle: { profile: 'smooth', dilution: 8.2, rand: 0.16, blowby: 0.001, limiter_ms: 55, timing_idle: 16, governor: 'idle_stabilizer' },
+          vehicle: { type: 'mobil', mass_kg: 1250, rider_kg: 75, drive: 'rwd', trans_type: 'manual', front_sprocket: 16, rear_sprocket: 42, wheel_in: 17, diff_ratio: 4.1, gears: [3.13, 2.05, 1.48, 1.16, 0.97, 0.81] }
+        };
+      }
+      if (key === 'moto_150') {
+        return {
+          slug: 'motor_150cc_sohc_vva', name: 'Motor 150cc SOHC VVA', arch: 'inline', cyls: 1, bank_angle: 12,
+          bore_mm: 58, stroke_mm: 58.7, rod_mm: 102, comp_ratio: 11.6, redline_rpm: 10500, flywheel_kg: 1.35,
+          banks: [{ angle_deg: 12, bore_mm: 58, cyls: 1 }],
+          induction: { type: 'na', boost_psi: 0, plenum_vol_l: 0.45, plenum_dia_mm: 32, runner_len_mm: 135, runner_dia_mm: 28, carb_cfm: 145, afr: 14.1, idle_plate_pct: 1.3, plenum_shape: 'single_plane', runner_arch: { x: -0.20, y: 0.66, z: 0 } },
+          fuel_id: 'ron92', turbo_pos: { x: 0.92, y: -0.10, z: -0.42 },
+          intake_nodes: createIntakeNodes('na'),
+          exhaust_topology: 'single_merge', header_style: 'equal', header_arch: { x: 0.52, y: -0.36, z: 0.28 }, exhaust_material: 'stainless',
+          exhaust_nodes: createExhaustNodes('moto'),
+          cam: { valvetrain: 'SOHC_4V_VVA', pattern: 'single', vtec_rpm: 7400, in_dur: 224, ex_dur: 224, lift_mm: 8.2, lsa: 109, flow_atten: 1.0 },
+          idle: { profile: 'smooth', dilution: 7.5, rand: 0.22, blowby: 0.001, limiter_ms: 45, timing_idle: 14, governor: 'idle_stabilizer' },
+          vehicle: { type: 'motor', mass_kg: 137, rider_kg: 70, drive: 'chain', trans_type: 'manual', front_sprocket: 14, rear_sprocket: 45, wheel_in: 17, diff_ratio: 3.21, gears: [2.83, 1.88, 1.36, 1.14, 0.96, 0.84] }
+        };
+      }
+      if (key === 'moto_250') {
+        return {
+          slug: 'motor_250cc_enduro', name: 'Motor 250cc Enduro', arch: 'inline', cyls: 1, bank_angle: 10,
+          bore_mm: 74, stroke_mm: 58, rod_mm: 108, comp_ratio: 10.2, redline_rpm: 9800, flywheel_kg: 2.1,
+          banks: [{ angle_deg: 10, bore_mm: 74, cyls: 1 }],
+          induction: { type: 'na', boost_psi: 0, plenum_vol_l: 0.75, plenum_dia_mm: 38, runner_len_mm: 165, runner_dia_mm: 34, carb_cfm: 210, afr: 13.9, idle_plate_pct: 1.4, plenum_shape: 'single_plane', runner_arch: { x: -0.20, y: 0.66, z: 0 } },
+          fuel_id: 'ron92', turbo_pos: { x: 0.92, y: -0.10, z: -0.42 },
+          intake_nodes: createIntakeNodes('na'),
+          exhaust_topology: 'single_merge', header_style: 'equal', header_arch: { x: 0.54, y: -0.38, z: 0.28 }, exhaust_material: 'stainless',
+          exhaust_nodes: createExhaustNodes('moto'),
+          cam: { valvetrain: 'SOHC_2V', pattern: 'split', vtec_rpm: 0, in_dur: 230, ex_dur: 226, lift_mm: 8.8, lsa: 110, flow_atten: 1.0 },
+          idle: { profile: 'rumble', dilution: 8.4, rand: 0.26, blowby: 0.0015, limiter_ms: 55, timing_idle: 15, governor: 'idle_stabilizer' },
+          vehicle: { type: 'motor', mass_kg: 151, rider_kg: 70, drive: 'chain', trans_type: 'manual', front_sprocket: 14, rear_sprocket: 43, wheel_in: 18, diff_ratio: 3.07, gears: [2.64, 1.79, 1.32, 1.04, 0.87] }
+        };
+      }
+      if (key === 'rotary_13b') {
+        return {
+          slug: 'mazda_13b_rotary_2rotor', name: 'Mazda 13B Rotary 2-Rotor', arch: 'rotary', cyls: 2, bank_angle: 0,
+          bore_mm: 105, stroke_mm: 15, rod_mm: 80, comp_ratio: 10.0, redline_rpm: 9500, flywheel_kg: 4.6,
+          banks: [{ angle_deg: 0, bore_mm: 105, cyls: 2 }],
+          induction: { type: 'na', boost_psi: 0, plenum_vol_l: 1.4, plenum_dia_mm: 55, runner_len_mm: 240, runner_dia_mm: 44, carb_cfm: 920, afr: 13.2, idle_plate_pct: 1.5, plenum_shape: 'single_plane', runner_arch: { x: -0.22, y: 0.68, z: 0 } },
+          fuel_id: 'ron98', turbo_pos: { x: 0.96, y: -0.06, z: -0.48 },
+          intake_nodes: createIntakeNodes('na'),
+          exhaust_topology: 'single_merge', header_style: 'equal', header_arch: { x: 0.56, y: -0.42, z: 0.32 }, exhaust_material: 'titanium',
+          exhaust_nodes: createExhaustNodes('car'),
+          cam: { valvetrain: 'ROTARY_PORT', pattern: 'single', vtec_rpm: 0, in_dur: 268, ex_dur: 274, lift_mm: 11.0, lsa: 104, flow_atten: 1.15 },
+          idle: { profile: 'brap', dilution: 12.0, rand: 0.36, blowby: 0.0025, limiter_ms: 42, timing_idle: 12, governor: 'idle_stabilizer' },
+          vehicle: { type: 'mobil', mass_kg: 1280, rider_kg: 75, drive: 'rwd', trans_type: 'manual', front_sprocket: 16, rear_sprocket: 42, wheel_in: 17, diff_ratio: 4.1, gears: [3.48, 2.02, 1.39, 1.00, 0.72] }
+        };
+      }
+      // Default: Subaru EJ25 Boxer UEL Turbo
+      return {
+        slug: 'subaru_ej25_boxer', name: 'Subaru EJ25 Boxer UEL', arch: 'boxer', cyls: 4, bank_angle: 180,
+        bore_mm: 99.5, stroke_mm: 79, rod_mm: 130.6, comp_ratio: 10.5, redline_rpm: 7000, flywheel_kg: 6.8,
+        banks: [{ angle_deg: 90, bore_mm: 99.5, cyls: 2 }, { angle_deg: -90, bore_mm: 99.5, cyls: 2 }],
+        induction: { type: 'turbo', boost_psi: 14, plenum_vol_l: 1.325, plenum_dia_mm: 50.5, runner_len_mm: 305, runner_dia_mm: 38.5, carb_cfm: 800, afr: 14.2, idle_plate_pct: 1.2, plenum_shape: 'single_plane', runner_arch: { x: -0.22, y: 0.66, z: 0 } },
+        fuel_id: 'ron98', turbo_pos: { x: 0.96, y: -0.06, z: -0.48 },
+        intake_nodes: createIntakeNodes('turbo'),
+        exhaust_topology: 'single_merge', header_style: 'uel', header_arch: { x: 0.58, y: -0.48, z: 0.35 }, exhaust_material: 'stainless',
+        exhaust_nodes: createExhaustNodes('car'),
+        cam: { valvetrain: 'DOHC_4V_VVT', pattern: 'split', vtec_rpm: 4800, in_dur: 232, ex_dur: 236, lift_mm: 9.8, lsa: 114, flow_atten: 1.0 },
+        idle: { profile: 'rumble', dilution: 9.2, rand: 0.28, blowby: 0.002, limiter_ms: 80, timing_idle: 18, governor: 'idle_stabilizer' },
+        vehicle: { type: 'mobil', mass_kg: 1320, rider_kg: 75, drive: 'awd', trans_type: 'manual', front_sprocket: 16, rear_sprocket: 42, wheel_in: 17, diff_ratio: 3.9, gears: [3.64, 2.38, 1.76, 1.35, 0.97, 0.76] }
+      };
+    }
+
+    let currentPreset = 'ej25';
+    let state = createPreset(currentPreset);
+    let activeTab = 'basics';
+    let uiMode = 'pemula'; // 'pemula' | 'tuner'
+    let viewportMode = '3d';
+    let selectedNode = { side: 'exhaust', id: 'ex_muf' };
+    let activeBundleFile = 'engine.json';
+
+    const cam = { yaw: -0.52, pitch: 0.38, dist: 8.2, targetX: 0.45, targetY: 0.08, targetZ: 0.0 };
+    let pointer = { mode: null, axisLock: null, node: null, lastX: 0, lastY: 0 };
+    let lastHits = [], lastGizmoHits = [];
+    let crankDeg = 0, pulsePhase = 0, isPaused = false, showLabels = true, previewSpeed = 1.0;
+
+    function num(v, fb = 0) { const n = parseFloat(v); return Number.isFinite(n) ? n : fb; }
+    function hasTurbo() { return ['turbo', 'twin_turbo'].includes(state.induction.type); }
+    function isDualExhaust() { return ['true_dual', 'h_pipe', 'x_pipe'].includes(state.exhaust_topology); }
+
+    function syncBanksFromArch() {
+      const c = Math.max(1, Math.round(state.cyls));
+      if (state.arch === 'boxer') {
+        const half = Math.max(1, Math.ceil(c / 2));
+        state.banks = [{ angle_deg: 90, bore_mm: state.bore_mm, cyls: half }, { angle_deg: -90, bore_mm: state.bore_mm, cyls: half }];
+      } else if (state.arch === 'v') {
+        const half = Math.max(1, Math.ceil(c / 2));
+        const a = Math.max(30, state.bank_angle || 90) / 2;
+        state.banks = [{ angle_deg: -a, bore_mm: state.bore_mm, cyls: half }, { angle_deg: a, bore_mm: state.bore_mm, cyls: half }];
+      } else {
+        state.banks = [{ angle_deg: state.vehicle.type === 'motor' ? 12 : 0, bore_mm: state.bore_mm, cyls: c }];
+      }
+    }
+
+    function calcPipeLen(nodes, unitMm = 400) {
+      let len = 0;
+      for (let i = 0; i < nodes.length - 1; i++) {
+        len += Math.hypot(nodes[i + 1].x - nodes[i].x, nodes[i + 1].y - nodes[i].y, nodes[i + 1].z - nodes[i].z) * unitMm;
+      }
+      return len;
+    }
+
+    function computeStats() {
+      let dispCc = 0;
+      if (state.arch === 'rotary') {
+        dispCc = state.cyls * 654 * (state.bore_mm / 105) * (state.stroke_mm / 15);
+      } else {
+        dispCc = state.cyls * (Math.PI / 4) * Math.pow(state.bore_mm / 10, 2) * (state.stroke_mm / 10);
+      }
+      const singleSwept = dispCc / Math.max(1, state.cyls);
+      const chamberCc = Math.max(4, singleSwept / Math.max(1.2, state.comp_ratio - 1));
+      const plenumAreaCm2 = Math.PI * Math.pow((state.induction.plenum_dia_mm / 10) / 2, 2);
+      const plenumLenCm = (state.induction.plenum_vol_l * 1000) / Math.max(1, plenumAreaCm2);
+      const inertia = 0.5 * state.flywheel_kg * Math.pow(0.14, 2) + 0.025 * (state.cyls / 4);
+
+      const fp = FUEL_LIB[state.fuel_id] || FUEL_LIB.ron98;
+      const boostMult = state.induction.type === 'na' ? 1.0 : (1 + (state.induction.boost_psi / 14.7) * 0.68);
+      const fuelMult = (fp.eff / 0.78) * (fp.afr < 10 ? 1.12 : 1.0);
+      const estHp = Math.round(Math.max(5, (dispCc / 1000) * (state.redline_rpm / 72) * (state.comp_ratio / 10.2) * boostMult * fuelMult));
+      const totalKg = Math.max(80, state.vehicle.mass_kg + (state.vehicle.type === 'motor' ? state.vehicle.rider_kg : 75));
+      const hpPerTon = Math.round((estHp / totalKg) * 1000);
+      const exhLen = state.exhaust_topology === 'none' ? 0 : calcPipeLen(state.exhaust_nodes, 400);
+
+      const idleLabel = IDLE_PROFILES[state.idle.profile]?.name || 'Custom';
+      return { dispCc, chamberCc, plenumLenCm, inertia, estHp, hpPerTon, exhLen, idleLabel };
+    }
+
+    function buildBundle() {
+      const s = computeStats();
+      const fp = FUEL_LIB[state.fuel_id] || FUEL_LIB.ron98;
+      return {
+        'engine.json': {
+          name: state.name, architecture: state.arch, cylinders_or_rotors: state.cyls,
+          bore_mm: state.bore_mm, stroke_mm: state.stroke_mm, rod_length_mm: state.rod_mm,
+          compression_ratio: state.comp_ratio, flywheel_mass_kg: state.flywheel_kg,
+          auto_derived: {
+            displacement_cc: Number(s.dispCc.toFixed(1)),
+            throw_mm: Number((state.stroke_mm / 2).toFixed(2)),
+            chamber_volume_cc: Number(s.chamberCc.toFixed(2)),
+            total_inertia_kg_m2: Number(s.inertia.toFixed(4))
+          },
+          parts_dir: 'parts/'
+        },
+        'parts/head.json': {
+          valvetrain_type: state.cam.valvetrain,
+          chamber_volume_cc: Number(s.chamberCc.toFixed(2)),
+          flow_attenuation: state.cam.flow_atten
+        },
+        'parts/camshaft.json': {
+          cam_pattern: state.cam.pattern,
+          intake_duration_deg: state.cam.in_dur,
+          exhaust_duration_deg: state.cam.pattern === 'single' ? state.cam.in_dur : state.cam.ex_dur,
+          lift_mm: state.cam.lift_mm,
+          lobe_separation_deg: state.cam.lsa,
+          vva_vtec_rpm: state.cam.vtec_rpm
+        },
+        'parts/intake.json': {
+          induction_type: state.induction.type,
+          boost_psi: state.induction.boost_psi,
+          plenum_shape: state.induction.plenum_shape,
+          plenum_volume_l: state.induction.plenum_vol_l,
+          plenum_diameter_mm: state.induction.plenum_dia_mm,
+          auto_plenum_length_cm: Number(s.plenumLenCm.toFixed(1)),
+          runner_length_mm: state.induction.runner_len_mm,
+          runner_diameter_mm: state.induction.runner_dia_mm,
+          carb_flow_cfm: state.induction.carb_cfm,
+          molecular_afr: state.induction.afr,
+          idle_throttle_plate_pct: state.induction.idle_plate_pct
+        },
+        'parts/fuel.json': {
+          preset_id: state.fuel_id, label: fp.name,
+          energy_density_kj_g: fp.energy, stoich_afr: fp.afr, max_burning_efficiency: fp.eff,
+          burning_efficiency_randomness: state.idle.rand,
+          max_dilution_effect: state.idle.dilution
+        },
+        'parts/exhaust.json': {
+          synthesis: 'PURE_1D_FVM_MONOPOLE',
+          topology: state.exhaust_topology,
+          header_style: state.header_style,
+          material: state.exhaust_material,
+          auto_total_length_mm: Math.round(s.exhLen),
+          nodes: state.exhaust_nodes
+        },
+        'ignition.json': {
+          redline_rpm: state.redline_rpm,
+          limiter_duration_s: Number((state.idle.limiter_ms / 1000).toFixed(3)),
+          idle_timing_btdc: state.idle.timing_idle,
+          governor_mode: state.idle.governor,
+          per_cyl_blowby_var: state.idle.blowby
+        },
+        'vehicle.json': state.vehicle
+      };
+    }
+
+    function updateReadouts() {
+      const s = computeStats();
+      document.getElementById('topDisp').textContent = `${Math.round(s.dispCc)} cc`;
+      document.getElementById('topHp').textContent = `${s.estHp} HP`;
+      document.getElementById('topIdle').textContent = s.idleLabel;
+
+      document.getElementById('navCyls').textContent = state.arch === 'rotary' ? `${state.cyls} Rot` : `${state.cyls} Cyl`;
+      const bMap = { na: 'NA', turbo: 'Turbo', twin_turbo: 'Bi-T', supercharger: 'SC' };
+      document.getElementById('navBoost').textContent = bMap[state.induction.type] || 'NA';
+      document.getElementById('navExh').textContent = state.header_style === 'uel' ? 'UEL' : (state.exhaust_topology === 'x_pipe' ? 'X-Pipe' : state.exhaust_topology === 'none' ? 'Copot' : '1D EL');
+      document.getElementById('navCam').textContent = state.cam.valvetrain.startsWith('DOHC') ? 'DOHC' : (state.arch === 'rotary' ? 'Port' : 'SOHC');
+      document.getElementById('navIdle').textContent = state.idle.profile === 'choppy' ? 'Choppy' : state.idle.profile === 'brap' ? 'Brap' : state.idle.profile === 'rumble' ? 'Rumble' : 'Halus';
+      document.getElementById('navVeh').textContent = state.vehicle.type === 'motor' ? 'Motor' : 'Mobil';
+
+      document.getElementById('sumChamber').textContent = `${s.chamberCc.toFixed(1)} cc`;
+      document.getElementById('sumPlenumL').textContent = `${s.plenumLenCm.toFixed(0)} cm`;
+      document.getElementById('sumExhLen').textContent = `${Math.round(s.exhLen)} mm`;
+      document.getElementById('sumInertia').textContent = `${s.inertia.toFixed(2)} kg·m²`;
+      document.getElementById('sumPwr').textContent = `${s.hpPerTon} HP/t`;
+
+      const avgDia = state.exhaust_nodes[1]?.diameter_mm || 54;
+      document.getElementById('dimExhTxt').textContent = `${Math.round(s.exhLen)} mm · Ø${avgDia}mm`;
+      document.getElementById('dimInTxt').textContent = `Plenum ${state.induction.plenum_vol_l}L · Runner ${state.induction.runner_len_mm}mm`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2100);
+    }
+
+    function makeSlider(label, help, val, unit, min, max, step, onChange) {
+      const wrap = document.createElement('div'); wrap.className = 'field';
+      const head = document.createElement('div'); head.className = 'field-head';
+      head.innerHTML = `<div><div class="field-lbl">${label}</div>${help ? `<div class="field-help">${help}</div>` : ''}</div>`;
+      const ng = document.createElement('div'); ng.className = 'num-group';
+      const inp = document.createElement('input'); inp.type = 'number'; inp.step = 'any'; inp.className = 'num-in'; inp.value = val;
+      const u = document.createElement('span'); u.className = 'unit'; u.textContent = unit;
+      ng.append(inp, u); head.appendChild(ng);
+
+      const sl = document.createElement('input'); sl.type = 'range'; sl.min = min; sl.max = max; sl.step = step;
+      sl.value = Math.min(max, Math.max(min, num(val, min)));
+      sl.addEventListener('input', () => { const v = parseFloat(sl.value); inp.value = v; onChange(v); updateReadouts(); });
+      inp.addEventListener('input', () => { const v = parseFloat(inp.value); if (!Number.isFinite(v)) return; sl.value = Math.min(max, Math.max(min, v)); onChange(v); updateReadouts(); });
+      wrap.append(head, sl);
+      return wrap;
+    }
+
+    function renderInspector() {
+      const body = document.getElementById('inspBody');
+      const title = document.getElementById('inspTitle');
+      const sub = document.getElementById('inspSub');
+      const ftag = document.getElementById('inspFileTag');
+      body.innerHTML = '';
+
+      if (activeTab === 'basics') {
+        title.textContent = '1. Mesin Dasar';
+        sub.textContent = 'Pilih bentuk mesin & ukuran utama — ruang bakar dan inersia dihitung otomatis';
+        ftag.textContent = 'engine.json';
+
+        if (uiMode === 'pemula') {
+          const g = document.createElement('div'); g.className = 'guide-banner';
+          g.innerHTML = `<strong>Tips Pemula:</strong> Cukup pilih <strong>Bentuk Mesin</strong>, geser <strong>Bore/Stroke</strong>, dan <strong>Kompresi</strong>. Angka teknis seperti <em>throw</em>, <em>deck height</em>, dan <em>chamber cc</em> otomatis dihitung di panel kiri bawah.`;
+          body.appendChild(g);
+        }
+
+        const archCard = document.createElement('div'); archCard.className = 'card';
+        archCard.innerHTML = `<div class="card-title"><span>Bentuk &amp; Jumlah Silinder</span></div>`;
+        const ag = document.createElement('div'); ag.className = 'preset-card-grid';
+        [
+          { id: 'inline', t: 'Inline (Segaris)', d: 'Halus, umum di motor & mobil' },
+          { id: 'boxer',  t: 'Boxer (Flat 180°)', d: 'Pusat gravitasi rendah, rumble' },
+          { id: 'v',      t: 'V-Engine', d: 'Kompak & bertenaga (V2–V8)' },
+          { id: 'rotary', t: 'Rotary Wankel', d: 'Tanpa piston, putaran tinggi' }
+        ].forEach(it => {
+          const b = document.createElement('button');
+          b.className = `preset-card ${state.arch === it.id ? 'active-sky' : ''}`;
+          b.innerHTML = `<span class="pc-t">${it.t}</span><span class="pc-d">${it.d}</span>`;
+          b.addEventListener('click', () => {
+            state.arch = it.id;
+            if (it.id === 'rotary') { state.cyls = 2; state.bore_mm = 105; state.stroke_mm = 15; state.cam.valvetrain = 'ROTARY_PORT'; }
+            else if (it.id === 'boxer' && state.cyls % 2 !== 0) state.cyls = 4;
+            syncBanksFromArch(); updateReadouts(); renderInspector();
+          });
+          ag.appendChild(b);
+        });
+        archCard.appendChild(ag);
+
+        const cylRow = document.createElement('div'); cylRow.className = 'choice-grid-3';
+        const cylOpts = state.arch === 'rotary' ? [1, 2, 3] : (state.arch === 'boxer' || state.arch === 'v' ? [2, 4, 6] : [1, 2, 4]);
+        cylOpts.forEach(c => {
+          const b = document.createElement('button');
+          b.className = `choice-btn ${state.cyls === c ? 'active-mint' : ''}`;
+          b.textContent = state.arch === 'rotary' ? `${c} Rotor` : `${c} Silinder`;
+          b.addEventListener('click', () => { state.cyls = c; syncBanksFromArch(); updateReadouts(); renderInspector(); });
+          cylRow.appendChild(b);
+        });
+        archCard.appendChild(cylRow);
+        body.appendChild(archCard);
+
+        const dimCard = document.createElement('div'); dimCard.className = 'card';
+        dimCard.innerHTML = `<div class="card-title"><span>Ukuran Utama</span><span class="card-badge">Auto-Derived Aktif</span></div>`;
+        dimCard.append(
+          makeSlider(state.arch === 'rotary' ? 'Radius Housing' : 'Diameter Piston (Bore)', 'Makin besar = cc naik & nafas atas lega', state.bore_mm, 'mm', 50, 110, 0.5, v => { state.bore_mm = v; syncBanksFromArch(); }),
+          makeSlider(state.arch === 'rotary' ? 'Eccentricity' : 'Langkah Piston (Stroke)', 'Panjang = torsi bawah kuat; pendek = RPM tinggi', state.stroke_mm, 'mm', state.arch === 'rotary' ? 10 : 42, state.arch === 'rotary' ? 22 : 105, 0.5, v => state.stroke_mm = v),
+          makeSlider('Rasio Kompresi', 'Otomatis menghitung volume ruang bakar (cc)', state.comp_ratio, ':1', 8.0, 14.0, 0.1, v => state.comp_ratio = v),
+          makeSlider('Batas Putaran (Redline)', 'Batas aman putaran mesin', state.redline_rpm, 'RPM', 4500, 15000, 100, v => state.redline_rpm = v)
+        );
+        body.appendChild(dimCard);
+
+        if (uiMode === 'tuner') {
+          const adv = document.createElement('div'); adv.className = 'card';
+          adv.innerHTML = `<div class="card-title"><span>Penyetelan Mekanik</span><span class="card-badge adv">Mode Tuner</span></div>`;
+          adv.append(
+            makeSlider('Panjang Conrod', 'Mempengaruhi rasio rod/stroke & deck height', state.rod_mm, 'mm', 80, 170, 1, v => state.rod_mm = v),
+            makeSlider('Berat Flywheel', 'Ringan = respon blip gas lebih liar', state.flywheel_kg, 'kg', 0.8, 12.0, 0.1, v => state.flywheel_kg = v)
+          );
+          body.appendChild(adv);
+        }
+      }
+
+      else if (activeTab === 'intake') {
+        title.textContent = '2. Intake, Karburator & BBM';
+        sub.textContent = 'Atur jenis bahan bakar, boost, ukuran plenum, dan panjang runner';
+        ftag.textContent = 'parts/intake & fuel';
+        const ind = state.induction;
+
+        const fuelCard = document.createElement('div'); fuelCard.className = 'card';
+        fuelCard.innerHTML = `<div class="card-title"><span>Jenis Bahan Bakar</span></div>`;
+        const fg = document.createElement('div'); fg.className = 'preset-card-grid';
+        Object.entries(FUEL_LIB).forEach(([k, f]) => {
+          const b = document.createElement('button');
+          b.className = `preset-card ${state.fuel_id === k ? 'active-mint' : ''}`;
+          b.innerHTML = `<span class="pc-t">${f.name}</span><span class="pc-d">${f.desc}</span>`;
+          b.addEventListener('click', () => { state.fuel_id = k; ind.afr = f.afr; updateReadouts(); renderInspector(); });
+          fg.appendChild(b);
+        });
+        fuelCard.appendChild(fg);
+        body.appendChild(fuelCard);
+
+        const boostCard = document.createElement('div'); boostCard.className = 'card';
+        boostCard.innerHTML = `<div class="card-title"><span>Induksi Udara (NA / Turbo / SC)</span></div>`;
+        const bg = document.createElement('div'); bg.className = 'choice-grid-2';
+        [{ id: 'na', l: 'NA (Standar)' }, { id: 'turbo', l: 'Single Turbo' }, { id: 'twin_turbo', l: 'Twin-Turbo' }, { id: 'supercharger', l: 'Supercharger' }].forEach(o => {
+          const b = document.createElement('button');
+          b.className = `choice-btn ${ind.type === o.id ? 'active-sky' : ''}`; b.textContent = o.l;
+          b.addEventListener('click', () => {
+            ind.type = o.id; ind.boost_psi = o.id === 'na' ? 0 : (ind.boost_psi || 12);
+            state.intake_nodes = createIntakeNodes(o.id);
+            updateReadouts(); renderInspector();
+          });
+          bg.appendChild(b);
+        });
+        boostCard.appendChild(bg);
+        if (ind.type !== 'na') {
+          boostCard.appendChild(makeSlider('Tekanan Boost', 'Makin tinggi = tenaga naik drastis', ind.boost_psi, 'PSI', 3, 32, 0.5, v => ind.boost_psi = v));
+        }
+        body.appendChild(boostCard);
+
+        const plCard = document.createElement('div'); plCard.className = 'card';
+        plCard.innerHTML = `<div class="card-title"><span>Plenum, Runner &amp; Karburator</span></div>`;
+        plCard.append(
+          makeSlider('Volume Plenum', 'Panjang plenum otomatis dihitung dari volume & diameter', ind.plenum_vol_l, 'L', 0.3, 4.0, 0.05, v => ind.plenum_vol_l = v),
+          makeSlider('Panjang Runner Intake', 'Panjang = torsi bawah; Pendek = tenaga RPM atas', ind.runner_len_mm, 'mm', 90, 420, 5, v => ind.runner_len_mm = v),
+          makeSlider('Kapasitas Carb / TB', 'Aliran udara maksimum (k_carb)', ind.carb_cfm, 'CFM', 100, 1200, 10, v => ind.carb_cfm = v)
+        );
+        if (uiMode === 'tuner') {
+          plCard.append(
+            makeSlider('Diameter Plenum', 'Ubah panjang efektif plenum', ind.plenum_dia_mm, 'mm', 26, 85, 1, v => ind.plenum_dia_mm = v),
+            makeSlider('Diameter Runner', 'Luas penampang otomatis = πr²', ind.runner_dia_mm, 'mm', 22, 58, 0.5, v => ind.runner_dia_mm = v),
+            makeSlider('Campuran AFR (molecular_afr)', 'Lebih kecil = lebih kaya (rich)', ind.afr, ':1', 1.7, 16.0, 0.1, v => ind.afr = v),
+            makeSlider('Celah Throttle Idle', 'Bukaan pelat gas saat 0% TPS', ind.idle_plate_pct, '%', 0.5, 3.0, 0.1, v => ind.idle_plate_pct = v)
+          );
+        }
+        body.appendChild(plCard);
+      }
+
+      else if (activeTab === 'exhaust') {
+        title.textContent = '3. Knalpot 3D (Fisika 1D Murni)';
+        sub.textContent = 'Tarik titik pipa di layar 3D — suara 100% dari geometri pipa tanpa sampel';
+        ftag.textContent = 'parts/exhaust.json';
+
+        const tCard = document.createElement('div'); tCard.className = 'card';
+        tCard.innerHTML = `<div class="card-title"><span>Model Header &amp; Jalur Knalpot</span></div>`;
+        const hg = document.createElement('div'); hg.className = 'preset-card-grid';
+        [
+          { id: 'equal', t: 'Equal-Length (EL)', d: 'Suara bersih, rata & melengking' },
+          { id: 'uel',   t: 'Unequal (UEL)',     d: 'Rumble berat khas Subaru Boxer' }
+        ].forEach(h => {
+          const b = document.createElement('button');
+          b.className = `preset-card ${state.header_style === h.id ? 'active-amber' : ''}`;
+          b.innerHTML = `<span class="pc-t">${h.t}</span><span class="pc-d">${h.d}</span>`;
+          b.addEventListener('click', () => { state.header_style = h.id; updateReadouts(); renderInspector(); });
+          hg.appendChild(b);
+        });
+        const tg = document.createElement('div'); tg.className = 'choice-grid-3';
+        [{ id: 'single_merge', l: 'Single N-ke-1' }, { id: 'x_pipe', l: 'Dual X-Pipe' }, { id: 'none', l: 'Open Port' }].forEach(tp => {
+          const b = document.createElement('button');
+          b.className = `choice-btn ${state.exhaust_topology === tp.id ? 'active-amber' : ''}`; b.textContent = tp.l;
+          b.addEventListener('click', () => { state.exhaust_topology = tp.id; updateReadouts(); renderInspector(); });
+          tg.appendChild(b);
+        });
+        tCard.append(hg, tg);
+        body.appendChild(tCard);
+
+        if (state.exhaust_topology !== 'none') {
+          const pCard = document.createElement('div'); pCard.className = 'card';
+          pCard.innerHTML = `<div class="card-title"><span>Ukuran Pipa &amp; Muffler</span></div>`;
+          const muf = state.exhaust_nodes.find(n => n.type === 'muffler') || state.exhaust_nodes[1];
+          if (muf) {
+            pCard.append(
+              makeSlider('Diameter Pipa Utama', 'Kecil = torsi bawah; Besar = bass & nafas atas', muf.diameter_mm, 'mm', 24, 95, 1, v => { state.exhaust_nodes.forEach(n => n.diameter_mm = v); }),
+              makeSlider('Peredaman Muffler', 'Kecil = lantang racing; Besar = hangat OEM', muf.damping_db || 10, 'dB', 0, 24, 0.5, v => muf.damping_db = v)
+            );
+          }
+          body.appendChild(pCard);
+        }
+      }
+
+      else if (activeTab === 'cam') {
+        title.textContent = '4. Head & Camshaft';
+        sub.textContent = 'Pilih SOHC / DOHC dan karakter bukaan katup';
+        ftag.textContent = 'parts/camshaft.json';
+
+        const vtCard = document.createElement('div'); vtCard.className = 'card';
+        vtCard.innerHTML = `<div class="card-title"><span>Tipe Valvetrain</span></div>`;
+        const vg = document.createElement('div'); vg.className = 'choice-grid-2';
+        [
+          { id: 'SOHC_2V', l: 'SOHC 2-Katup' },
+          { id: 'SOHC_4V_VVA', l: 'SOHC 4V (VVA)' },
+          { id: 'DOHC_4V_VVT', l: 'DOHC 4V (VVT/VTEC)' },
+          { id: 'ROTARY_PORT', l: 'Rotary Porting' }
+        ].forEach(vt => {
+          const b = document.createElement('button');
+          b.className = `choice-btn ${state.cam.valvetrain === vt.id ? 'active-sky' : ''}`; b.textContent = vt.l;
+          b.addEventListener('click', () => { state.cam.valvetrain = vt.id; updateReadouts(); renderInspector(); });
+          vg.appendChild(b);
+        });
+        vtCard.appendChild(vg);
+        body.appendChild(vtCard);
+
+        const cCard = document.createElement('div'); cCard.className = 'card';
+        cCard.innerHTML = `<div class="card-title"><span>Profil Camshaft</span></div>`;
+        const pg = document.createElement('div'); pg.className = 'choice-grid-2';
+        [{ id: 'single', l: 'Samakan In & Ex' }, { id: 'split', l: 'Split (Terpisah)' }].forEach(p => {
+          const b = document.createElement('button');
+          b.className = `choice-btn ${state.cam.pattern === p.id ? 'active-mint' : ''}`; b.textContent = p.l;
+          b.addEventListener('click', () => { state.cam.pattern = p.id; renderInspector(); });
+          pg.appendChild(b);
+        });
+        cCard.append(pg,
+          makeSlider('Durasi Intake', 'Makin besar = tenaga RPM tinggi & idle makin galak', state.cam.in_dur, '°', 190, 285, 2, v => state.cam.in_dur = v)
+        );
+        if (state.cam.pattern === 'split') {
+          cCard.appendChild(makeSlider('Durasi Exhaust', '', state.cam.ex_dur, '°', 190, 285, 2, v => state.cam.ex_dur = v));
+        }
+        cCard.append(
+          makeSlider('Tinggi Bukaan (Lift)', '', state.cam.lift_mm, 'mm', 6.0, 14.0, 0.1, v => state.cam.lift_mm = v),
+          makeSlider('Lobe Separation (LSA)', 'Sempit (104°–108°) = overlap besar & idle pincang', state.cam.lsa, '°', 102, 120, 1, v => state.cam.lsa = v)
+        );
+        if (uiMode === 'tuner') {
+          cCard.appendChild(makeSlider('Porting Flow Multiplier', 'Simulasi porting-polish head', state.cam.flow_atten, 'x', 0.8, 1.35, 0.02, v => state.cam.flow_atten = v));
+        }
+        body.appendChild(cCard);
+      }
+
+      else if (activeTab === 'idle') {
+        title.textContent = '5. Karakter Idle & Pengapian';
+        sub.textContent = 'Buat idle halus standar pabrik atau pincang (choppy) khas balap';
+        ftag.textContent = 'ignition & fuel';
+
+        const pCard = document.createElement('div'); pCard.className = 'card';
+        pCard.innerHTML = `<div class="card-title"><span>Pilih Karakter Idle (1-Klik)</span></div>`;
+        const pg = document.createElement('div'); pg.className = 'preset-card-grid';
+        Object.entries(IDLE_PROFILES).forEach(([k, ip]) => {
+          const b = document.createElement('button');
+          b.className = `preset-card ${state.idle.profile === k ? 'active-amber' : ''}`;
+          b.innerHTML = `<span class="pc-t">${ip.name}</span><span class="pc-d">${ip.desc}</span>`;
+          b.addEventListener('click', () => {
+            state.idle.profile = k;
+            state.cam.lsa = ip.lsa;
+            state.idle.dilution = ip.dilution;
+            state.idle.rand = ip.rand;
+            state.idle.blowby = ip.blowby;
+            state.idle.limiter_ms = ip.limiterMs;
+            updateReadouts(); renderInspector();
+            showToast(`Karakter idle: ${ip.name}`);
+          });
+          pg.appendChild(b);
+        });
+        pCard.appendChild(pg);
+
+        const tc = document.createElement('div'); tc.className = 'tradeoff-box';
+        tc.innerHTML = `<div class="sfx-item"><strong>♪</strong><span class="txt">Idle pincang (<em>choppy</em>) dihasilkan murni oleh kombinasi <strong>LSA sempit</strong> + <strong>sensitivitas overlap (dilution)</strong> — tanpa sampel audio palsu.</span></div>`;
+        pCard.appendChild(tc);
+        body.appendChild(pCard);
+
+        const iCard = document.createElement('div'); iCard.className = 'card';
+        iCard.innerHTML = `<div class="card-title"><span>Rev Limiter &amp; Kontrol Idle</span></div>`;
+        const gg = document.createElement('div'); gg.className = 'choice-grid-2';
+        [{ id: 'idle_stabilizer', l: 'Idle Stabilizer (IAC)' }, { id: 'off', l: 'Manual (Bisa Stall)' }].forEach(o => {
+          const b = document.createElement('button');
+          b.className = `choice-btn ${state.idle.governor === o.id ? 'active-mint' : ''}`; b.textContent = o.l;
+          b.addEventListener('click', () => { state.idle.governor = o.id; renderInspector(); });
+          gg.appendChild(b);
+        });
+        iCard.append(gg,
+          makeSlider('Ritme Rev Limiter', 'Kecil = bap-bap cepat; Besar = tembakan berat', state.idle.limiter_ms, 'ms', 30, 130, 5, v => state.idle.limiter_ms = v)
+        );
+        if (uiMode === 'tuner') {
+          iCard.append(
+            makeSlider('Dilution Effect (Overlap)', 'Makin tinggi = idle makin pincang', state.idle.dilution, '', 4, 16, 0.5, v => state.idle.dilution = v),
+            makeSlider('Keacakan Pembakaran', 'Rendah = injeksi; Tinggi = karburator klasik', state.idle.rand, '', 0.05, 0.65, 0.02, v => state.idle.rand = v),
+            makeSlider('Variasi Blowby Silinder', 'Membuat ketukan antar silinder lebih organik', state.idle.blowby, '', 0, 0.008, 0.0005, v => state.idle.blowby = v),
+            makeSlider('Timing Pengapian Idle', '', state.idle.timing_idle, '°BTDC', 8, 28, 1, v => state.idle.timing_idle = v)
+          );
+        }
+        body.appendChild(iCard);
+      }
+
+      else if (activeTab === 'drive') {
+        title.textContent = '6. Kendaraan & Transmisi';
+        sub.textContent = 'Pilih mode Motor (Rantai/CVT) atau Mobil (RWD/FWD/AWD)';
+        ftag.textContent = 'vehicle.json';
+        const v = state.vehicle;
+
+        const c = document.createElement('div'); c.className = 'card';
+        c.innerHTML = `<div class="card-title"><span>Jenis Kendaraan</span></div>`;
+        const tg = document.createElement('div'); tg.className = 'choice-grid-2';
+        [{ id: 'motor', l: 'Motor (Motorcycle)', cls: 'active-sky' }, { id: 'mobil', l: 'Mobil (Car)', cls: 'active-mint' }].forEach(o => {
+          const b = document.createElement('button');
+          b.className = `choice-btn ${v.type === o.id ? o.cls : ''}`; b.textContent = o.l;
+          b.addEventListener('click', () => {
+            v.type = o.id;
+            v.mass_kg = o.id === 'motor' ? 145 : 1320;
+            v.drive = o.id === 'motor' ? 'chain' : 'rwd';
+            syncBanksFromArch(); updateReadouts(); renderInspector();
+          });
+          tg.appendChild(b);
+        });
+        c.appendChild(tg);
+        c.append(
+          makeSlider(v.type === 'motor' ? 'Berat Motor' : 'Berat Mobil', 'Mempengaruhi akselerasi & power-to-weight', v.mass_kg, 'kg', v.type === 'motor' ? 80 : 600, v.type === 'motor' ? 350 : 2800, 10, val => v.mass_kg = val),
+          makeSlider('Final Drive / Rasio Gir', 'Makin besar = tarikan bawah makin enteng', v.diff_ratio, ':1', 2.2, 5.5, 0.05, val => v.diff_ratio = val)
+        );
+        body.appendChild(c);
+      }
+    }
+
+    // =========================================================================
+    // 3D CAD PIPE & 2D ENGINE CUTAWAY RENDERER
+    // =========================================================================
+    const canvas = document.getElementById('mainCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      const r = canvas.getBoundingClientRect();
+      canvas.width = Math.max(300, Math.floor(r.width * dpr));
+      canvas.height = Math.max(240, Math.floor(r.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    function project3D(wx, wy, wz, w, h) {
+      const dx = wx - cam.targetX, dy = wy - cam.targetY, dz = wz - cam.targetZ;
+      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+      const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      const x1 = dx * cy - dz * sy, z1 = dx * sy + dz * cy;
+      const y2 = dy * cp - z1 * sp, z2 = dy * sp + z1 * cp + cam.dist;
+      const scale = (Math.min(w, h) * 1.12) / Math.max(0.5, z2);
+      return { sx: w * 0.5 + x1 * scale, sy: h * 0.52 - y2 * scale, depth: z2, scale };
+    }
+
+    function pushBox(list, cx, cy, cz, sx, sy, sz, cTop, cSide, cEdge, w, h) {
+      const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+      const pts = [
+        [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz], [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
+        [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz], [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz]
+      ].map(p => project3D(p[0], p[1], p[2], w, h));
+      const quads = [[3,7,6,2,cTop],[0,1,5,4,cSide],[4,5,6,7,cSide],[1,0,3,2,cSide],[5,1,2,6,cSide],[0,4,7,3,cSide]];
+      quads.forEach(f => {
+        const p0 = pts[f[0]], p1 = pts[f[1]], p2 = pts[f[2]], p3 = pts[f[3]];
+        if ((p1.sx - p0.sx) * (p2.sy - p0.sy) - (p1.sy - p0.sy) * (p2.sx - p0.sx) >= 0) return;
+        list.push({
+          depth: (p0.depth + p1.depth + p2.depth + p3.depth) / 4,
+          draw: () => {
+            ctx.fillStyle = f[4]; ctx.strokeStyle = cEdge; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.lineTo(p3.sx, p3.sy);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+          }
+        });
+      });
+    }
+
+    function drawPipe3D(list, a, b, col, pulseCol, diaMm, w, h, phaseOff = 0) {
+      const pa = project3D(a.x, a.y, a.z, w, h), pb = project3D(b.x, b.y, b.z, w, h);
+      const pw = Math.max(4.5, Math.min(15, diaMm * 0.14 * (pa.scale / 140)));
+      list.push({
+        depth: (pa.depth + pb.depth) / 2,
+        draw: () => {
+          ctx.strokeStyle = col; ctx.lineWidth = pw + 2.5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(pa.sx, pa.sy); ctx.lineTo(pb.sx, pb.sy); ctx.stroke();
+          ctx.strokeStyle = '#1B2029'; ctx.lineWidth = Math.max(2, pw - 2);
+          ctx.beginPath(); ctx.moveTo(pa.sx, pa.sy); ctx.lineTo(pb.sx, pb.sy); ctx.stroke();
+          const t = (pulsePhase + phaseOff) % 1;
+          ctx.fillStyle = pulseCol;
+          ctx.beginPath(); ctx.arc(pa.sx + (pb.sx - pa.sx) * t, pa.sy + (pb.sy - pa.sy) * t, 3.0, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+    }
+
+    function drawCurvePipe3D(list, p0, pCtrl, p1, col, pulseCol, widthPx, w, h, phaseOff = 0) {
+      const a = project3D(p0.x, p0.y, p0.z, w, h), c = project3D(pCtrl.x, pCtrl.y, pCtrl.z, w, h), b = project3D(p1.x, p1.y, p1.z, w, h);
+      list.push({
+        depth: (a.depth + c.depth + b.depth) / 3,
+        draw: () => {
+          ctx.strokeStyle = col; ctx.lineWidth = widthPx + 2.5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.quadraticCurveTo(c.sx, c.sy, b.sx, b.sy); ctx.stroke();
+          ctx.strokeStyle = '#1A1F28'; ctx.lineWidth = Math.max(2, widthPx - 1.5);
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.quadraticCurveTo(c.sx, c.sy, b.sx, b.sy); ctx.stroke();
+          const t = (pulsePhase + phaseOff) % 1;
+          const px = (1 - t) * (1 - t) * a.sx + 2 * (1 - t) * t * c.sx + t * t * b.sx;
+          const py = (1 - t) * (1 - t) * a.sy + 2 * (1 - t) * t * c.sy + t * t * b.sy;
+          ctx.fillStyle = pulseCol; ctx.beginPath(); ctx.arc(px, py, 2.8, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+    }
+
+    function draw3D() {
+      const r = canvas.getBoundingClientRect();
+      const w = r.width, h = r.height;
+      ctx.fillStyle = '#161920'; ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = '#1F242F'; ctx.lineWidth = 1;
+      for (let g = -3.5; g <= 3.5; g += 0.7) {
+        const a = project3D(g, -0.85, -2.1, w, h), b = project3D(g, -0.85, 2.1, w, h);
+        ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+      }
+      for (let g = -2.1; g <= 2.1; g += 0.7) {
+        const a = project3D(-3.5, -0.85, g, w, h), b = project3D(3.5, -0.85, g, w, h);
+        ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+      }
+
+      const list = [], labelsQueue = [];
+      lastHits = []; lastGizmoHits = [];
+
+      const queueHandle = (side, id, node, label, col, rad) => {
+        const p = project3D(node.x, node.y, node.z, w, h);
+        const isSel = selectedNode.side === side && selectedNode.id === id;
+        lastHits.push({ side, id, node, sx: p.sx, sy: p.sy });
+        list.push({
+          depth: p.depth - 0.14,
+          draw: () => {
+            ctx.fillStyle = isSel ? col : '#1E232D'; ctx.strokeStyle = isSel ? '#E5E9F0' : col;
+            ctx.lineWidth = isSel ? 2.4 : 1.7;
+            ctx.beginPath(); ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+        });
+        if (showLabels) labelsQueue.push({ x: p.sx, y: p.sy - rad - 10, text: label, col: isSel ? '#E5E9F0' : col, priority: isSel ? 10 : 1 });
+      };
+
+      // Engine Block & Banks
+      pushBox(list, 0, -0.12, 0, 0.72, 0.60, 0.90, '#2C3240', '#232833', '#3E4659', w, h);
+      state.banks.forEach(b => {
+        const rad = (num(b.angle_deg, 0) * Math.PI) / 180;
+        pushBox(list, Math.sin(rad) * 0.42, Math.cos(rad) * 0.42 + 0.05, 0, 0.34, 0.32, 0.84, '#A85778', '#83425D', '#C96D93', w, h);
+      });
+
+      // Intake
+      const inNodes = state.intake_nodes;
+      const plNode = inNodes[inNodes.length - 1];
+      pushBox(list, plNode.x, plNode.y, plNode.z, 0.34, 0.22, 0.74, '#2B485E', '#1F3445', '#6EB5E5', w, h);
+      const totalC = Math.max(1, Math.min(6, state.cyls));
+      for (let ci = 0; ci < totalC; ci++) {
+        const zOff = totalC === 1 ? 0 : -0.32 + (ci / (totalC - 1)) * 0.64;
+        drawCurvePipe3D(list, { x: plNode.x, y: plNode.y - 0.08, z: zOff * 0.8 }, { x: state.induction.runner_arch.x, y: state.induction.runner_arch.y, z: zOff }, { x: -0.1, y: 0.36, z: zOff }, '#6EB5E5', '#BEE3FA', 4.2, w, h, ci * 0.22);
+      }
+      for (let i = 0; i < inNodes.length - 1; i++) drawPipe3D(list, inNodes[i], inNodes[i + 1], '#6EB5E5', '#BEE3FA', inNodes[i].diameter_mm, w, h, i * 0.25);
+      inNodes.forEach(n => {
+        if (n.type === 'intercooler') pushBox(list, n.x, n.y, n.z, 0.22, 0.40, 0.68, '#345873', '#254054', '#6EB5E5', w, h);
+        queueHandle('intake', n.id, n, n.label, '#6EB5E5', 8);
+      });
+
+      // Exhaust
+      const exCol = '#D99B52';
+      if (state.exhaust_topology !== 'none') {
+        const exNodes = state.exhaust_nodes;
+        for (let ci = 0; ci < totalC; ci++) {
+          const zOff = totalC === 1 ? 0 : -0.30 + (ci / (totalC - 1)) * 0.60;
+          const asym = state.header_style === 'uel' ? (ci % 2 === 0 ? 0.32 : -0.1) : 0;
+          drawCurvePipe3D(list, { x: 0.30, y: -0.22, z: zOff }, { x: state.header_arch.x + asym * 0.28, y: state.header_arch.y - asym * 0.35, z: state.header_arch.z + zOff * 0.6 }, exNodes[0], exCol, '#F5CFA0', 4.2, w, h, ci * 0.25);
+        }
+        for (let i = 0; i < exNodes.length - 1; i++) drawPipe3D(list, exNodes[i], exNodes[i + 1], exCol, '#F5CFA0', exNodes[i].diameter_mm, w, h, 0.2 + i * 0.2);
+        exNodes.forEach(n => {
+          if (n.type === 'muffler') pushBox(list, n.x, n.y, n.z, 0.44, 0.26, 0.32, '#4A3924', '#362A1B', '#D99B52', w, h);
+          if (n.type === 'cat') pushBox(list, n.x, n.y, n.z, 0.28, 0.18, 0.22, '#244A39', '#1B382B', '#58B88A', w, h);
+          queueHandle('exhaust', n.id, n, n.label, exCol, 8.5);
+        });
+      }
+
+      list.sort((a, b) => b.depth - a.depth);
+      list.forEach(it => it.draw());
+
+      // Non-overlapping labels
+      labelsQueue.sort((a, b) => b.priority - a.priority);
+      const placed = [];
+      ctx.font = '600 10px Inter';
+      labelsQueue.forEach(lb => {
+        const tw = ctx.measureText(lb.text).width + 10, th = 16;
+        const lx = lb.x - tw / 2, ly = lb.y - th / 2;
+        if (placed.some(b => !(lx + tw < b.x || lx > b.x + b.w || ly + th < b.y || ly > b.y + b.h))) return;
+        placed.push({ x: lx - 2, y: ly - 2, w: tw + 4, h: th + 4 });
+        ctx.fillStyle = 'rgba(22,25,32,0.88)'; ctx.strokeStyle = '#323848'; ctx.lineWidth = 1;
+        ctx.fillRect(lx, ly, tw, th); ctx.strokeRect(lx, ly, tw, th);
+        ctx.fillStyle = lb.col; ctx.textAlign = 'center'; ctx.fillText(lb.text, lb.x, ly + 11.5);
+      });
+    }
+
+    function draw2D() {
+      const r = canvas.getBoundingClientRect();
+      const w = r.width, h = r.height;
+      ctx.fillStyle = '#161920'; ctx.fillRect(0, 0, w, h);
+      const cx = w * 0.5, cy = h * 0.54;
+
+      if (state.arch === 'rotary') {
+        const rad = Math.min(w, h) * 0.24;
+        ctx.save(); ctx.translate(cx, cy);
+        ctx.strokeStyle = '#A85778'; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.ellipse(0, 0, rad * 1.18, rad * 0.90, 0, 0, Math.PI * 2); ctx.stroke();
+        const a = (crankDeg * Math.PI) / 180;
+        const ex = Math.cos(a) * rad * 0.16, ey = Math.sin(a) * rad * 0.16;
+        ctx.translate(ex, ey); ctx.rotate(a / 3);
+        ctx.fillStyle = '#D8DEE9'; ctx.strokeStyle = '#6EB5E5'; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let i = 0; i < 3; i++) {
+          const ang = (i * 2 * Math.PI) / 3;
+          const x = Math.cos(ang) * rad * 0.78, y = Math.sin(ang) * rad * 0.78;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
+        return;
+      }
+
+      const stroke = Math.min(130, Math.max(40, num(state.stroke_mm, 79)));
+      const rod = Math.max(85, num(state.rod_mm, 130));
+      const sc = (Math.min(w, h) * 0.34) / Math.max(120, stroke / 2 + rod + 45);
+      const throwPx = (stroke / 2) * sc, rodPx = rod * sc;
+
+      state.banks.forEach((b, bi) => {
+        const ang = (num(b.angle_deg, 0) * Math.PI) / 180;
+        const borePx = Math.min(125, Math.max(38, num(b.bore_mm, 85))) * sc;
+        const deck = throwPx + rodPx + 20 * sc;
+        const topY = -deck - 10 * sc, botY = -(deck - stroke * sc - 28 * sc);
+        const rel = ((crankDeg + bi * 180) * Math.PI) / 180 - ang;
+        const px = Math.sin(rel) * throwPx, py = -Math.cos(rel) * throwPx;
+        const wy = py - Math.sqrt(Math.max(1, rodPx * rodPx - px * px));
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+        // Combustion glow inside chamber
+        const burn = Math.max(0, Math.sin(rel));
+        if (burn > 0.15) {
+          ctx.fillStyle = `rgba(255, 138, 60, ${(burn * 0.45).toFixed(2)})`;
+          ctx.fillRect(-borePx / 2, topY, borePx, Math.max(6, wy - 14 * sc - topY));
+        }
+        ctx.fillStyle = '#A85778';
+        ctx.fillRect(-borePx / 2 - 6, topY, 6, botY - topY);
+        ctx.fillRect(borePx / 2, topY, 6, botY - topY);
+        ctx.fillRect(-borePx / 2 - 6, topY - 10, borePx + 12, 10);
+        ctx.strokeStyle = '#9AA3B4'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(0, wy); ctx.stroke();
+        ctx.fillStyle = '#D8DEE9'; ctx.fillRect(-borePx / 2 + 2, wy - 14 * sc, borePx - 4, 28 * sc);
+        ctx.restore();
+      });
+      ctx.save(); ctx.translate(cx, cy);
+      ctx.fillStyle = '#9AA3B4'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#161920'; ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+
+    canvas.addEventListener('pointerdown', ev => {
+      if (viewportMode !== '3d') return;
+      const r = canvas.getBoundingClientRect();
+      const px = ev.clientX - r.left, py = ev.clientY - r.top;
+      let hit = null, best = 24;
+      lastHits.forEach(it => { const d = Math.hypot(px - it.sx, py - it.sy); if (d < best) { best = d; hit = it; } });
+      if (hit) {
+        pointer = { mode: 'node', node: hit.node, lastX: px, lastY: py };
+        selectedNode = { side: hit.side, id: hit.id };
+        canvas.setPointerCapture(ev.pointerId);
+      } else {
+        pointer = { mode: 'orbit', node: null, lastX: px, lastY: py };
+        canvas.setPointerCapture(ev.pointerId);
+      }
+    });
+    canvas.addEventListener('pointermove', ev => {
+      if (viewportMode !== '3d' || !pointer.mode) return;
+      const r = canvas.getBoundingClientRect();
+      const px = ev.clientX - r.left, py = ev.clientY - r.top;
+      const dx = px - pointer.lastX, dy = py - pointer.lastY;
+      if (pointer.mode === 'node' && pointer.node) {
+        pointer.node.x = Math.max(-3.2, Math.min(3.6, pointer.node.x + dx * 0.01));
+        pointer.node.y = Math.max(-1.2, Math.min(2.0, pointer.node.y - dy * 0.01));
+        updateReadouts();
+      } else if (pointer.mode === 'orbit') {
+        cam.yaw += dx * 0.0085;
+        cam.pitch = Math.max(-0.35, Math.min(1.5, cam.pitch + dy * 0.008));
+      }
+      pointer.lastX = px; pointer.lastY = py;
+    });
+    canvas.addEventListener('pointerup', ev => {
+      pointer.mode = null;
+      try { canvas.releasePointerCapture(ev.pointerId); } catch (_) {}
+    });
+    canvas.addEventListener('wheel', ev => {
+      if (viewportMode !== '3d') return;
+      ev.preventDefault();
+      cam.dist = Math.max(3.5, Math.min(13, cam.dist + ev.deltaY * 0.004));
+    }, { passive: false });
+
+    let lastTs = 0;
+    function tick(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      if (!isPaused) { crankDeg = (crankDeg + dt * 200 * previewSpeed) % 720; pulsePhase = (pulsePhase + dt * 0.55 * previewSpeed) % 10; }
+      if (viewportMode === '3d') draw3D(); else draw2D();
+      requestAnimationFrame(tick);
+    }
+
+    function setViewportMode(m) {
+      viewportMode = m;
+      document.getElementById('btnMode3D').classList.toggle('active', m === '3d');
+      document.getElementById('btnMode2D').classList.toggle('active', m === '2d');
+      document.getElementById('camPills').style.display = m === '3d' ? 'flex' : 'none';
+      document.getElementById('canvasHint').style.display = m === '3d' ? 'flex' : 'none';
+      document.getElementById('pipeDimPill').style.display = m === '3d' ? 'flex' : 'none';
+    }
+
+    function openBundleModal() {
+      const files = buildBundle();
+      const keys = Object.keys(files);
+      if (!files[activeBundleFile]) activeBundleFile = keys[0];
+      document.getElementById('modalPath').textContent = `assets/engines/${state.slug}/`;
+      const tree = document.getElementById('bundleTree');
+      const code = document.getElementById('bundleCode');
+      tree.innerHTML = keys.map(k => `<button type="button" data-f="${k}" class="tree-btn ${k === activeBundleFile ? 'active' : ''}">${k.includes('/') ? '└ ' + k : '📄 ' + k}</button>`).join('');
+      code.value = JSON.stringify(files[activeBundleFile], null, 2);
+      tree.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeBundleFile = btn.dataset.f;
+          tree.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          code.value = JSON.stringify(files[activeBundleFile], null, 2);
+        });
+      });
+      document.getElementById('bundleModal').classList.add('open');
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+        if (activeTab === 'basics') setViewportMode('2d');
+        else if (activeTab === 'intake' || activeTab === 'exhaust') setViewportMode('3d');
+        renderInspector();
+      });
+    });
+
+    document.getElementById('btnModePemula').addEventListener('click', () => {
+      uiMode = 'pemula';
+      document.getElementById('btnModePemula').className = 'mode-opt active-pemula';
+      document.getElementById('btnModeTuner').className = 'mode-opt';
+      renderInspector();
+    });
+    document.getElementById('btnModeTuner').addEventListener('click', () => {
+      uiMode = 'tuner';
+      document.getElementById('btnModePemula').className = 'mode-opt';
+      document.getElementById('btnModeTuner').className = 'mode-opt active-tuner';
+      renderInspector();
+    });
+
+    document.getElementById('btnMode3D').addEventListener('click', () => setViewportMode('3d'));
+    document.getElementById('btnMode2D').addEventListener('click', () => setViewportMode('2d'));
+    document.querySelectorAll('[data-cam]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const c = btn.getAttribute('data-cam');
+        document.querySelectorAll('[data-cam]').forEach(x => x.classList.toggle('active', x === btn));
+        if (c === 'top') { cam.yaw = 0; cam.pitch = 1.50; cam.dist = 8.4; }
+        else if (c === 'side') { cam.yaw = 0; cam.pitch = 0.04; cam.dist = 8.0; }
+        else if (c === 'front') { cam.yaw = Math.PI / 2; cam.pitch = 0.08; cam.dist = 7.0; }
+        else { cam.yaw = -0.52; cam.pitch = 0.38; cam.dist = 8.2; }
+      });
+    });
+
+    document.getElementById('presetSelect').addEventListener('change', e => {
+      currentPreset = e.target.value; state = createPreset(currentPreset);
+      updateReadouts(); renderInspector(); showToast(`Memuat ${state.name}`);
+    });
+    document.getElementById('btnReset').addEventListener('click', () => { state = createPreset(currentPreset); updateReadouts(); renderInspector(); showToast('Reset ke awal'); });
+    document.getElementById('btnSaveRun').addEventListener('click', () => showToast(`Tersimpan di assets/engines/${state.slug}/`));
+    document.getElementById('btnPause').addEventListener('click', e => { isPaused = !isPaused; e.target.textContent = isPaused ? 'Lanjut Animasi' : 'Jeda Animasi'; });
+    document.getElementById('btnLabels').addEventListener('click', e => { showLabels = !showLabels; e.target.textContent = `Label: ${showLabels ? 'Nyala' : 'Mati'}`; });
+    document.getElementById('previewSpeed').addEventListener('input', e => { previewSpeed = parseFloat(e.target.value); });
+
+    document.getElementById('btnOpenBundle').addEventListener('click', openBundleModal);
+    document.getElementById('btnCloseModal').addEventListener('click', () => document.getElementById('bundleModal').classList.remove('open'));
+    document.getElementById('bundleModal').addEventListener('click', e => { if (e.target.id === 'bundleModal') e.target.classList.remove('open'); });
+    document.getElementById('btnCopyBundle').addEventListener('click', () => {
+      const code = document.getElementById('bundleCode'); code.select();
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code.value); else document.execCommand('copy'); showToast(`Disalin: ${activeBundleFile}`); } catch (_) {}
+    });
+
+    window.addEventListener('load', () => { resizeCanvas(); setViewportMode('3d'); updateReadouts(); renderInspector(); requestAnimationFrame(tick); });
+  </script>
+</body>
+</html>

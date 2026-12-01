@@ -1,0 +1,61 @@
+{
+  "induction_type": "na",
+  "boost_psi": 0.0,
+  "turbo_ar": 0.45,
+  "sc_boost_psi": 0.0,
+  "sc_type": "twin_screw",
+  "intercooler": false,
+  "plenum_shape": "itb",
+  "plenum_volume_l": 0.4,
+  "plenum_diameter_mm": 38.0,
+  "auto_plenum_length_cm": 35.269793482968495,
+  "runner_length_mm": 60.0,
+  "runner_diameter_mm": 32.0,
+  "carb_flow_cfm": 750.0,
+  "molecular_afr": 1.5,
+  "runner_arch": {
+    "x": -0.2,
+    "y": 0.65,
+    "z": 0.0
+  },
+  "turbo_pos": {
+    "x": 0.9,
+    "y": -0.1,
+    "z": -0.4
+  },
+  "nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Filter Airbox",
+      "x": -1.55,
+      "y": 0.72,
+      "z": 0.3,
+      "diameter_mm": 52.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "in_b1",
+      "type": "bend",
+      "label": "Pipa Intake",
+      "x": -0.82,
+      "y": 0.88,
+      "z": 0.12,
+      "diameter_mm": 44.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "Throttle Body",
+      "x": -0.1,
+      "y": 0.82,
+      "z": 0.0,
+      "diameter_mm": 38.0,
+      "muffler_style": null,
+      "damping_db": null
+    }
+  ]
+}

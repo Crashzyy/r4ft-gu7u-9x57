@@ -1,0 +1,63 @@
+{
+  "induction_type": "twincharged",
+  "boost_psi": 45.0,
+  "turbo_ar": 0.92,
+  "sc_boost_psi": 26.5,
+  "sc_type": "twin_screw",
+  "intercooler": true,
+  "plenum_shape": "itb_plenum",
+  "plenum_volume_l": 12.5,
+  "plenum_diameter_mm": 115.0,
+  "auto_plenum_length_cm": 120.34400233791709,
+  "runner_length_mm": 190.0,
+  "runner_diameter_mm": 68.0,
+  "carb_flow_cfm": 2600.0,
+  "molecular_afr": 1.7,
+  "idle_throttle_plate_pct": 0.24,
+  "idle_throttle_plate": 0.0024,
+  "runner_arch": {
+    "x": -0.22,
+    "y": 0.74,
+    "z": 0.0
+  },
+  "turbo_pos": {
+    "x": 1.05,
+    "y": 0.05,
+    "z": -0.52
+  },
+  "nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Twin Billet Turbo Inlets",
+      "x": -1.85,
+      "y": 0.72,
+      "z": 0.42,
+      "diameter_mm": 118.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "in_ic",
+      "type": "intercooler",
+      "label": "Air-to-Water Drag Intercooler",
+      "x": -1.02,
+      "y": 0.88,
+      "z": 0.16,
+      "diameter_mm": 112.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "Billet Sheetmetal Plenum",
+      "x": -0.1,
+      "y": 0.88,
+      "z": 0.0,
+      "diameter_mm": 115.0,
+      "muffler_style": null,
+      "damping_db": null
+    }
+  ]
+}

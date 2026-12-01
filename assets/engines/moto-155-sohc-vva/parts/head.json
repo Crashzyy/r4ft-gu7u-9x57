@@ -1,0 +1,7 @@
+{
+  "valvetrain_type": "sohc4_v",
+  "chamber_volume_cc": 14.6,
+  "flow_attenuation": 1.6400000000000001,
+  "block_temperature_c": 90.0,
+  "heat_transfer_coefficient": 175.0
+}

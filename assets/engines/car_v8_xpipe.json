@@ -1,0 +1,147 @@
+{
+  "name": "Mobil V8 5.0L Cross-Plane X-Pipe",
+  "layout": "piston",
+  "stroke_mm": 92.5,
+  "chamber_cc": 57.1,
+  "redline_rpm": 7500.0,
+  "idle_rpm": 750.0,
+  "banks": [
+    {
+      "id": "b0",
+      "angle_deg": -45.0,
+      "bore_mm": 93.0,
+      "cyls": 4,
+      "rod_journal_offset_deg": null
+    },
+    {
+      "id": "b1",
+      "angle_deg": 45.0,
+      "bore_mm": 93.0,
+      "cyls": 4,
+      "rod_journal_offset_deg": null
+    }
+  ],
+  "firing_order": [0, 4, 3, 7, 5, 2, 6, 1],
+  "crank_plane": "cross_plane",
+  "rotary": null,
+  "radial": null,
+  "valvetrain": {
+    "architecture": "dohc4_v",
+    "mode": "standard",
+    "vtec_rpm": 5500.0,
+    "link_intake_exhaust": false,
+    "intake_duration_deg": 248.0,
+    "intake_lift_mm": 11.2,
+    "intake_base_radius_mm": 16.0,
+    "exhaust_duration_deg": 244.0,
+    "exhaust_lift_mm": 10.8,
+    "exhaust_base_radius_mm": 16.0,
+    "lsa_deg": 110.0,
+    "dual_vvt_enabled": true,
+    "intake_cam_advance_deg": 6.0,
+    "exhaust_cam_retard_deg": 4.0,
+    "spark_advance_base_deg": 12.0,
+    "spark_advance_max_deg": 34.0,
+    "block_temperature_c": 92.0,
+    "heat_transfer_coefficient": 185.0
+  },
+  "induction": {
+    "type": "na",
+    "turbo_boost_psi": 0.0,
+    "turbo_ar": 0.75,
+    "sc_boost_psi": 0.0,
+    "sc_type": "roots",
+    "intercooler": false,
+    "plenum_shape": "dual_plane",
+    "runner_len_mm": 285.0,
+    "runner_arch": { "x": -0.22, "y": 0.68, "z": 0.0 }
+  },
+  "turbo_pos": { "x": 0.96, "y": -0.06, "z": -0.48 },
+  "intake_nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Cold Air Filter",
+      "x": -1.78,
+      "y": 0.72,
+      "z": 0.45,
+      "diameter_mm": 88.0
+    },
+    {
+      "id": "in_b1",
+      "type": "bend",
+      "label": "Pipa Intake",
+      "x": -0.98,
+      "y": 0.96,
+      "z": 0.18,
+      "diameter_mm": 84.0
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "Plenum V8",
+      "x": -0.10,
+      "y": 0.85,
+      "z": 0.0,
+      "diameter_mm": 80.0
+    }
+  ],
+  "exhaust_topology": "x_pipe",
+  "header_style": "equal",
+  "header_arch": { "x": 0.55, "y": -0.46, "z": 0.38 },
+  "exhaust_material": "stainless",
+  "exhaust_nodes": [
+    {
+      "id": "ex_col",
+      "type": "collector",
+      "label": "Collector Dual",
+      "x": 0.86,
+      "y": -0.42,
+      "z": 0.0,
+      "diameter_mm": 64.0
+    },
+    {
+      "id": "ex_cat",
+      "type": "cat",
+      "label": "High-Flow Cat",
+      "x": 1.62,
+      "y": -0.44,
+      "z": 0.0,
+      "diameter_mm": 68.0,
+      "damping_db": 4.0
+    },
+    {
+      "id": "ex_muf",
+      "type": "muffler",
+      "label": "Chambered Muffler",
+      "x": 2.52,
+      "y": -0.32,
+      "z": 0.0,
+      "diameter_mm": 68.0,
+      "muffler_style": "chambered",
+      "damping_db": 11.0
+    },
+    {
+      "id": "ex_tip",
+      "type": "tip",
+      "label": "Quad Tip",
+      "x": 3.18,
+      "y": -0.32,
+      "z": 0.0,
+      "diameter_mm": 88.0
+    }
+  ],
+  "vehicle": {
+    "type": "mobil",
+    "mass_kg": 1680.0,
+    "rider_kg": 75.0,
+    "drive": "rwd",
+    "trans_type": "manual",
+    "front_sprocket": 16,
+    "rear_sprocket": 42,
+    "wheel_in": 19.0,
+    "diff_ratio": 3.73,
+    "gears": [2.97, 2.07, 1.43, 1.00, 0.84, 0.56]
+  },
+  "overrides": null
+}

@@ -1,0 +1,58 @@
+{
+  "synthesis": "PURE_1D_FVM_MONOPOLE",
+  "topology": "single_merge",
+  "header_style": "tri_y",
+  "header_arch": {
+    "x": 0.55,
+    "y": -0.42,
+    "z": 0.3
+  },
+  "material": "titanium",
+  "auto_total_length_mm": 1086.918949642061,
+  "nodes": [
+    {
+      "id": "ex_col",
+      "type": "collector",
+      "label": "4-2-1 Collector",
+      "x": 0.464997053535917,
+      "y": -0.8174287468311376,
+      "z": 0.06488922837888822,
+      "diameter_mm": 54.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "ex_b1",
+      "type": "bend",
+      "label": "Titanium Midpipe",
+      "x": 0.29346210461226296,
+      "y": -0.8485179028939456,
+      "z": -0.11958522081840783,
+      "diameter_mm": 56.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "ex_muf",
+      "type": "muffler",
+      "label": "Titanium Slip-On",
+      "x": -1.3546763171907514,
+      "y": -0.06290076638571918,
+      "z": -1.169042807923397,
+      "diameter_mm": 58.0,
+      "muffler_style": "straight",
+      "damping_db": 7.5
+    },
+    {
+      "id": "ex_tip",
+      "type": "tip",
+      "label": "Ujung Knalpot",
+      "x": -1.6543793856701812,
+      "y": 0.07649186348542569,
+      "z": -1.305411506392993,
+      "diameter_mm": 62.0,
+      "muffler_style": null,
+      "damping_db": null
+    }
+  ]
+}

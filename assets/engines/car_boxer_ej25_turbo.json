@@ -1,0 +1,152 @@
+{
+  "name": "Mobil Boxer-4 2.5L EJ25 Turbo",
+  "layout": "piston",
+  "stroke_mm": 79.0,
+  "chamber_cc": 83.0,
+  "redline_rpm": 7000.0,
+  "idle_rpm": 750.0,
+  "banks": [
+    {
+      "id": "b0",
+      "angle_deg": 90.0,
+      "bore_mm": 99.5,
+      "cyls": 2,
+      "rod_journal_offset_deg": 0.0
+    },
+    {
+      "id": "b1",
+      "angle_deg": -90.0,
+      "bore_mm": 99.5,
+      "cyls": 2,
+      "rod_journal_offset_deg": 180.0
+    }
+  ],
+  "firing_order": [0, 1, 2, 3],
+  "crank_plane": "even_fire",
+  "rotary": null,
+  "radial": null,
+  "valvetrain": {
+    "architecture": "dohc4_v",
+    "mode": "standard",
+    "vtec_rpm": 5500.0,
+    "link_intake_exhaust": false,
+    "intake_duration_deg": 234.0,
+    "intake_lift_mm": 9.7,
+    "intake_base_radius_mm": 15.5,
+    "exhaust_duration_deg": 244.0,
+    "exhaust_lift_mm": 9.9,
+    "exhaust_base_radius_mm": 15.5,
+    "lsa_deg": 114.0,
+    "dual_vvt_enabled": true,
+    "intake_cam_advance_deg": 4.0,
+    "exhaust_cam_retard_deg": 3.0,
+    "spark_advance_base_deg": 11.0,
+    "spark_advance_max_deg": 28.0,
+    "block_temperature_c": 93.0,
+    "heat_transfer_coefficient": 190.0
+  },
+  "induction": {
+    "type": "turbo",
+    "turbo_boost_psi": 15.5,
+    "turbo_ar": 0.72,
+    "sc_boost_psi": 0.0,
+    "sc_type": "centrifugal",
+    "intercooler": true,
+    "plenum_shape": "single_plane",
+    "runner_len_mm": 265.0,
+    "runner_arch": { "x": -0.22, "y": 0.66, "z": 0.0 }
+  },
+  "turbo_pos": { "x": 0.96, "y": -0.06, "z": -0.48 },
+  "intake_nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Filter Udara",
+      "x": 0.25,
+      "y": 0.42,
+      "z": -1.35,
+      "diameter_mm": 74.0
+    },
+    {
+      "id": "in_ic",
+      "type": "intercooler",
+      "label": "Top-Mount Intercooler",
+      "x": -1.25,
+      "y": 0.08,
+      "z": 0.58,
+      "diameter_mm": 64.0
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "Plenum Boxer",
+      "x": -0.12,
+      "y": 0.88,
+      "z": 0.0,
+      "diameter_mm": 68.0
+    }
+  ],
+  "exhaust_topology": "single_merge",
+  "header_style": "uel",
+  "header_arch": { "x": 0.58, "y": -0.48, "z": 0.35 },
+  "exhaust_material": "stainless",
+  "exhaust_nodes": [
+    {
+      "id": "ex_col",
+      "type": "collector",
+      "label": "UEL Up-Pipe Collector",
+      "x": 0.86,
+      "y": -0.42,
+      "z": 0.0,
+      "diameter_mm": 64.0
+    },
+    {
+      "id": "ex_cat",
+      "type": "cat",
+      "label": "Downpipe Cat",
+      "x": 1.62,
+      "y": -0.44,
+      "z": 0.0,
+      "diameter_mm": 76.0,
+      "damping_db": 4.0
+    },
+    {
+      "id": "ex_muf",
+      "type": "muffler",
+      "label": "Straight Muffler",
+      "x": 2.52,
+      "y": -0.32,
+      "z": 0.0,
+      "diameter_mm": 76.0,
+      "muffler_style": "s_flow",
+      "damping_db": 10.0
+    },
+    {
+      "id": "ex_tip",
+      "type": "tip",
+      "label": "Ujung Knalpot",
+      "x": 3.18,
+      "y": -0.32,
+      "z": 0.0,
+      "diameter_mm": 96.0
+    }
+  ],
+  "vehicle": {
+    "type": "mobil",
+    "mass_kg": 1470.0,
+    "rider_kg": 75.0,
+    "drive": "awd",
+    "trans_type": "manual",
+    "front_sprocket": 16,
+    "rear_sprocket": 42,
+    "wheel_in": 18.0,
+    "diff_ratio": 3.90,
+    "gears": [3.636, 2.375, 1.761, 1.346, 0.971, 0.756]
+  },
+  "target_idle_rpm": 850.0,
+  "exhaust_acoustics": {
+    "muffler_volume_cc": 7800.0,
+    "chamber_damping": 0.78
+  },
+  "overrides": null
+}

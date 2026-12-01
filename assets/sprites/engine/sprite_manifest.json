@@ -1,0 +1,166 @@
+{
+  "theme": {
+    "name": "CAD Metallic Silhouette (Matched to Reference)",
+    "fill_hex": "#B8C0CA",
+    "stroke_hex": "#74787E",
+    "background": "transparent"
+  },
+  "sprites": {
+    "piston": {
+      "file": "piston.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.58
+      ]
+    },
+    "conrod_big_end": {
+      "file": "conrod_big_end.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.36
+      ],
+      "note": "Pair with procedural vector beam to wrist pin"
+    },
+    "crank_counterweight": {
+      "file": "crank_counterweight.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.42,
+        0.5
+      ]
+    },
+    "crank_hub": {
+      "file": "crank_hub.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "crank_trigger_wheel": {
+      "file": "crank_trigger_wheel.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "cylinder_head": {
+      "file": "cylinder_head.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.72
+      ]
+    },
+    "intake_valve": {
+      "file": "intake_valve.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.92
+      ]
+    },
+    "exhaust_valve": {
+      "file": "exhaust_valve.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.92
+      ]
+    },
+    "block_frame": {
+      "file": "block_frame.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "cam_lobe": {
+      "file": "cam_lobe.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.58
+      ]
+    },
+    "spark_plug": {
+      "file": "spark_plug.png",
+      "size": [
+        256,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.94
+      ]
+    },
+    "rotary_rotor": {
+      "file": "rotary_rotor.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "rotary_housing": {
+      "file": "rotary_housing.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    "rocker_arm": {
+      "file": "rocker_arm.png",
+      "size": [
+        512,
+        512
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "note": "SOHC rocker arm (normal for Intake side, horizontally mirrored for Exhaust side); fulcrum at center bore [0.5, 0.5]"
+    }
+  }
+}

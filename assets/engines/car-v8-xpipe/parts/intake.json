@@ -1,0 +1,56 @@
+{
+  "induction_type": "na",
+  "boost_psi": 0.0,
+  "turbo_ar": 0.75,
+  "sc_boost_psi": 0.0,
+  "sc_type": "roots",
+  "intercooler": false,
+  "plenum_shape": "dual_plane",
+  "auto_plenum_length_cm": 65.002640625,
+  "runner_length_mm": 285.0,
+  "runner_arch": {
+    "x": -0.22,
+    "y": 0.68,
+    "z": 0.0
+  },
+  "turbo_pos": {
+    "x": 0.96,
+    "y": -0.06,
+    "z": -0.48
+  },
+  "nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Cold Air Filter",
+      "x": -1.78,
+      "y": 0.72,
+      "z": 0.45,
+      "diameter_mm": 88.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "in_b1",
+      "type": "bend",
+      "label": "Pipa Intake",
+      "x": -0.98,
+      "y": 0.96,
+      "z": 0.18,
+      "diameter_mm": 84.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "Plenum V8",
+      "x": -0.1,
+      "y": 0.85,
+      "z": 0.0,
+      "diameter_mm": 80.0,
+      "muffler_style": null,
+      "damping_db": null
+    }
+  ]
+}

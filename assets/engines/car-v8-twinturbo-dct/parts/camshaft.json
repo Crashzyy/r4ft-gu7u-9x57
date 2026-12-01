@@ -1,0 +1,17 @@
+{
+  "mode": "standard",
+  "cam_pattern": "split",
+  "link_intake_exhaust": false,
+  "intake_duration_deg": 246.0,
+  "exhaust_duration_deg": 258.0,
+  "lift_mm": 10.6,
+  "intake_lift_mm": 10.6,
+  "exhaust_lift_mm": 10.9,
+  "intake_base_radius_mm": 16.0,
+  "exhaust_base_radius_mm": 16.0,
+  "lobe_separation_deg": 113.0,
+  "vva_vtec_rpm": 6200.0,
+  "dual_vvt_enabled": true,
+  "intake_cam_advance_deg": 5.0,
+  "exhaust_cam_retard_deg": 4.0
+}

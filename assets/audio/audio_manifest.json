@@ -1,0 +1,92 @@
+{
+  "format": "PCM_16",
+  "sample_rate_hz": 48000,
+  "note": "Suara pembakaran & knalpot 100% prosedural dari solver pipa 1D sim-core; paket ini menyediakan IR lingkungan + SFX mekanis & forced induction.",
+  "assets": {
+    "env_dyno_room": {
+      "category": "env_ir",
+      "channels": 2,
+      "loopable": false,
+      "recommended_wet_mix": 0.28,
+      "description": "Impulse Response ruangan dyno beton/logam (RT60 ~0.72 s @ 1 kHz) untuk konvolusi rustfft.",
+      "path": "assets/audio/env/env_dyno_room.wav",
+      "duration_sec": 1.15
+    },
+    "env_open_air": {
+      "category": "env_ir",
+      "channels": 2,
+      "loopable": false,
+      "recommended_wet_mix": 0.18,
+      "description": "Impulse Response luar ruang aspal/sirkuit (pantulan tanah 3.8 ms, RT60 ~0.18 s) untuk konvolusi rustfft.",
+      "path": "assets/audio/env/env_open_air.wav",
+      "duration_sec": 0.36
+    },
+    "starter_crank_loop": {
+      "category": "sfx",
+      "channels": 1,
+      "loopable": true,
+      "base_crank_rpm": 240.0,
+      "recommended_gain_db": -4.0,
+      "description": "Loop seamless motor starter reduksi 12V + gear flywheel bermodulasi beban kompresi silinder 4 Hz.",
+      "path": "assets/audio/sfx/starter_crank_loop.wav",
+      "duration_sec": 2.0
+    },
+    "ignition_click": {
+      "category": "sfx",
+      "channels": 1,
+      "loopable": false,
+      "recommended_gain_db": -3.0,
+      "description": "Klik mekanis sakelar/kunci kontak logam tajam + clack relay 12V.",
+      "path": "assets/audio/sfx/ignition_click.wav",
+      "duration_sec": 0.2
+    },
+    "shift_clunk_mt": {
+      "category": "sfx",
+      "channels": 1,
+      "loopable": false,
+      "recommended_gain_db": -2.5,
+      "description": "Clunk mekanis 2-tahap perpindahan gigi transmisi manual/sequential dog-box.",
+      "path": "assets/audio/sfx/shift_clunk_mt.wav",
+      "duration_sec": 0.26
+    },
+    "gear_whine_loop": {
+      "category": "sfx",
+      "channels": 1,
+      "loopable": true,
+      "base_pitch_hz": 960.0,
+      "recommended_gain_db": -12.0,
+      "description": "Loop seamless straight-cut gear whine dengan sideband poros & tekstur kontak gigi baja.",
+      "path": "assets/audio/sfx/gear_whine_loop.wav",
+      "duration_sec": 2.0
+    },
+    "turbo_spool_loop": {
+      "category": "sfx",
+      "channels": 1,
+      "loopable": true,
+      "base_pitch_hz": 3200.0,
+      "recommended_gain_db": -9.0,
+      "description": "Loop seamless desingan kompresor turbo (blade-pass 3.2 kHz) + aerodinamika whoosh 0.8-2.2 kHz.",
+      "path": "assets/audio/sfx/turbo_spool_loop.wav",
+      "duration_sec": 2.0
+    },
+    "turbo_bov_flutter": {
+      "category": "sfx",
+      "channels": 1,
+      "loopable": false,
+      "recommended_gain_db": -5.0,
+      "description": "Suara compressor surge / Blow-Off Valve flutter (~15 Hz stutututu) saat lepas gas.",
+      "path": "assets/audio/sfx/turbo_bov_flutter.wav",
+      "duration_sec": 0.78
+    },
+    "supercharger_whine_loop": {
+      "category": "sfx",
+      "channels": 1,
+      "loopable": true,
+      "base_pitch_hz": 1350.0,
+      "recommended_gain_db": -10.0,
+      "description": "Loop seamless Roots/Twin-Screw supercharger scream (1.35 & 2.7 kHz + tekstur kompresi rotor).",
+      "path": "assets/audio/sfx/supercharger_whine_loop.wav",
+      "duration_sec": 2.0
+    }
+  }
+}

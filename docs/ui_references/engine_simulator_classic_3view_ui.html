@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engine Simulator — Classic 3-View Telemetry UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --fg: #ffffff;
+      --fg-dim: #8a8a8a;
+      --border: #ffffff;
+      --border-soft: #3a3a3a;
+      --needle: #e53935;
+      --cyan: #4fc3f7;
+      --orange: #ff9800;
+      --green: #66bb6a;
+      --red: #e53935;
+      --pink: #eb7ab0;
+      --font-px: 'Silkscreen', 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    body.theme-slate {
+      --bg: #161920;
+      --fg: #e5e9f0;
+      --fg-dim: #8b95a8;
+      --border: #3a4254;
+      --border-soft: #2a303d;
+      --needle: #d96b6b;
+      --cyan: #6eb5e5;
+      --orange: #d99b52;
+      --green: #58b88a;
+      --red: #d96b6b;
+    }
+
+    body.theme-amber {
+      --bg: #0d0a06;
+      --fg: #f7e6c4;
+      --fg-dim: #9e8358;
+      --border: #d99b52;
+      --border-soft: #3d2e1b;
+      --needle: #ff5722;
+      --cyan: #ffd54f;
+      --orange: #ff9800;
+      --green: #aed581;
+      --red: #ff5722;
+    }
+
+    body.theme-emerald {
+      --bg: #070e0a;
+      --fg: #d9f5e6;
+      --fg-dim: #5e8f75;
+      --border: #58b88a;
+      --border-soft: #1d382a;
+      --needle: #ef5350;
+      --cyan: #4dd0e1;
+      --orange: #ffca28;
+      --green: #58b88a;
+      --red: #ef5350;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-px);
+      overflow: hidden;
+      -webkit-font-smoothing: none;
+    }
+
+    /* ==================== MASTER 3-COLUMN CLASSIC GRID ==================== */
+    .shell {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      grid-template-columns: 33.33% 33.34% 33.33%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    body.view-engine-only .col-left,
+    body.view-engine-only .col-right,
+    body.view-engine-only .center-header,
+    body.view-engine-only .waveform-area {
+      display: none !important;
+    }
+    body.view-engine-only .shell {
+      grid-template-columns: 1fr;
+      border: none;
+    }
+    body.view-engine-only .col-center {
+      border: none;
+    }
+    body.view-engine-only .viz-area {
+      height: 100vh;
+      border: none;
+    }
+
+    body.view-split .col-left,
+    body.view-split .waveform-area {
+      display: none !important;
+    }
+    body.view-split .shell {
+      grid-template-columns: 66.67% 33.33%;
+    }
+    body.view-split .viz-area {
+      flex: 1 1 100%;
+      border-bottom: none;
+    }
+
+    .floating-tab-btn {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 40;
+      display: none;
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      font-family: var(--font-px);
+      font-size: 10px;
+      padding: 4px 8px;
+      cursor: pointer;
+      opacity: 0.45;
+    }
+    .floating-tab-btn:hover { opacity: 1; }
+    body.view-engine-only .floating-tab-btn { display: block; }
+
+    /* ==================== LEFT COLUMN ==================== */
+    .col-left {
+      display: grid;
+      grid-template-rows: 11% 5.5% 5.5% 11.5% 16.5% 16.5% 16.5% 17%;
+      border-right: 1px solid var(--border);
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .brand-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      border-bottom: 1px solid var(--border);
+      min-height: 0;
+    }
+
+    .brand-logo-box {
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .brand-logo-box svg {
+      width: 36px;
+      height: 44px;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .brand-top {
+      padding: 4px 8px 2px;
+      line-height: 1.15;
+    }
+    .brand-title {
+      font-size: clamp(10px, 1.05vw, 15px);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .brand-sub {
+      font-size: clamp(7px, 0.62vw, 9px);
+      color: var(--fg);
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px;
+      border-top: 1px solid var(--border);
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    .px-btn {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      font-family: var(--font-px);
+      font-size: clamp(7px, 0.65vw, 9.5px);
+      padding: 2px 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+    }
+    .px-btn:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    .banner-row {
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      font-size: clamp(9px, 1.05vw, 15px);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-dials-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      border-bottom: 1px solid var(--border);
+      min-height: 0;
+    }
+
+    .tri-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--border);
+      min-height: 0;
+    }
+    .tri-row:last-child { border-bottom: none; }
+
+    .cell {
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 2px 2px;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cell:last-child { border-right: none; }
+    .cell.clickable { cursor: pointer; }
+    .cell.clickable:hover { background: rgba(255, 255, 255, 0.06); }
+
+    .cell-lbl {
+      font-size: clamp(7.5px, 0.85vw, 13px);
+      letter-spacing: 0.04em;
+      text-align: center;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+    .cell-lbl.sm {
+      font-size: clamp(7px, 0.72vw, 11px);
+    }
+
+    .dial-wrap {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dial-wrap svg {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      display: block;
+    }
+
+    /* Switch Stack (IGNITION / STARTER / DYNO. / HOLD) */
+    .switch-stack {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 2px 6px;
+    }
+
+    .sw-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+    .sw-item:hover .sw-lbl { color: var(--cyan); }
+    .sw-lbl {
+      font-size: clamp(8px, 0.82vw, 12px);
+      letter-spacing: 0.05em;
+    }
+    .sw-led {
+      width: 24px;
+      height: 5px;
+      background: #241010;
+      border: 1px solid #442020;
+      flex-shrink: 0;
+    }
+    .sw-item.on .sw-led {
+      background: var(--red);
+      border-color: var(--red);
+    }
+    .sw-item.green.on .sw-led {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .gear-display {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(24px, 3.4vw, 52px);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    /* ==================== CENTER COLUMN ==================== */
+    .col-center {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .viz-area {
+      flex: 0 0 50%;
+      display: flex;
+      flex-direction: column;
+      border-bottom: 1px solid var(--border);
+      min-height: 0;
+      position: relative;
+    }
+
+    .center-header {
+      height: 30px;
+      flex: 0 0 30px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+    }
+
+    .center-title {
+      font-size: clamp(9px, 1vw, 14px);
+      letter-spacing: 0.07em;
+      white-space: nowrap;
+    }
+
+    .canvas-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      position: relative;
+      width: 100%;
+    }
+    #engineCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .console-overlay {
+      position: absolute;
+      inset: 8px;
+      background: rgba(0, 0, 0, 0.94);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 20;
+    }
+    .console-overlay.open { display: flex; }
+    .console-log { flex: 1; overflow-y: auto; color: var(--cyan); line-height: 1.5; }
+    .console-hint { border-top: 1px solid var(--border-soft); padding-top: 6px; font-size: 10px; color: var(--fg-dim); }
+
+    /* WAVEFORM + 3x2 SUB-OSCILLOSCOPE GRID */
+    .waveform-area {
+      flex: 1 1 50%;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .wave-title-bar {
+      height: 28px;
+      flex: 0 0 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      font-size: clamp(9px, 0.95vw, 13px);
+      letter-spacing: 0.07em;
+    }
+
+    .wave-main-box {
+      flex: 0 0 42%;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      min-height: 0;
+    }
+    .wave-main-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .wave-sub-grid {
+      flex: 1 1 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      min-height: 0;
+    }
+
+    .sub-scope {
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      min-height: 0;
+    }
+    .sub-scope:nth-child(3n) { border-right: none; }
+    .sub-scope:nth-child(n+4) { border-bottom: none; }
+    .sub-scope canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ==================== RIGHT COLUMN (2 SUB-COLUMNS) ==================== */
+    .col-right {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .right-sub-a {
+      display: grid;
+      grid-template-rows: 25% 25% 25% 25%;
+      border-right: 1px solid var(--border);
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .right-sub-b {
+      display: grid;
+      grid-template-rows: 50% 16.67% 16.67% 16.66%;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .r-cell {
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 2px;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .r-cell:last-child { border-bottom: none; }
+
+    /* IGNITION RINGS PANEL (TOP RIGHT) */
+    .ignition-panel {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 6px;
+    }
+
+    .ign-rings-wrap {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-content: center;
+      overflow-y: auto;
+      padding: 4px;
+    }
+
+    .ign-ring {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-soft);
+      background: transparent;
+      transition: background 0.04s, border-color 0.04s;
+    }
+    .ign-ring.sz-sm { width: 32px; height: 32px; }
+    .ign-ring.sz-xs { width: 16px; height: 16px; border-width: 1.2px; }
+    .ign-ring.firing {
+      border-color: var(--orange);
+      background: var(--orange);
+    }
+
+    /* THROTTLE BUTTERFLY VALVE */
+    .throttle-box {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: ns-resize;
+      padding: 4px;
+    }
+    .throttle-svg-wrap {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .throttle-svg-wrap svg {
+      width: 82%;
+      height: 82%;
+      max-height: 120px;
+    }
+    .throttle-bar {
+      width: 48%;
+      height: 3px;
+      background: #2b1414;
+      margin-bottom: 4px;
+    }
+    .throttle-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--red);
+    }
+
+    /* BOTTOM-LEFT RIGHT-SUB-A: AFR/O2 + FUEL */
+    .afr-fuel-cell {
+      display: grid;
+      grid-template-columns: 48% 52%;
+      padding: 0 !important;
+      align-items: stretch !important;
+    }
+
+    .afr-o2-stack {
+      display: grid;
+      grid-template-rows: 50% 50%;
+      border-right: 1px solid var(--border);
+      min-height: 0;
+    }
+
+    .afr-o2-stack .r-cell {
+      padding: 2px;
+    }
+
+    .fuel-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4px 6px;
+      min-width: 0;
+    }
+    .fuel-big {
+      font-size: clamp(11px, 1.25vw, 18px);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .fuel-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(7.5px, 0.68vw, 10.5px);
+      line-height: 1.35;
+      color: var(--fg);
+      white-space: nowrap;
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: min(460px, 92vw);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      font-size: 12px;
+    }
+    .preset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .preset-btn {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--border-soft);
+      font-family: var(--font-px);
+      font-size: 10px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--fg);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 900px) {
+      html, body { overflow-y: auto; height: auto; }
+      .shell { grid-template-columns: 1fr; height: auto; }
+      .col-left, .col-center { border-right: none; border-bottom: 1px solid var(--border); }
+      .col-left { grid-template-rows: auto; }
+      .viz-area { height: 340px; }
+      .waveform-area { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="floating-tab-btn" id="btnFloatTab" type="button">SWITCH VIEW [TAB]</button>
+
+  <div class="shell">
+    <!-- ==================== LEFT COLUMN (33%) ==================== -->
+    <section class="col-left">
+      <div class="brand-row">
+        <div class="brand-logo-box">
+          <svg viewBox="0 0 46 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 4 L34 4 L40 54 L29 54 L27.5 41 L16 41 L11 54 L1 54 L22 4 Z M26.5 31 L24.5 14 L18.5 31 L26.5 31 Z" fill="var(--fg)" />
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-top">
+            <div class="brand-title">ENGINE SIMULATOR</div>
+            <div class="brand-sub">RUST 1D-FVM // LINUX VULKAN</div>
+          </div>
+          <div class="action-bar">
+            <button class="px-btn" id="btnLoadEngine" type="button">LOAD ENGINE</button>
+            <button class="px-btn" id="btnReload" type="button">RELOAD</button>
+            <button class="px-btn" id="btnTheme" type="button">LOAD THEME</button>
+            <button class="px-btn" id="btnViewCycle" type="button">VIEW [TAB]</button>
+            <button class="px-btn" id="btnExit" type="button">EXIT</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner-row" id="engineBanner">KOHLER CH750 &nbsp; 747 CC -- 46 CI</div>
+      <div class="banner-row" id="statusBanner">READY // [A] IGNITION + [S] STARTER</div>
+
+      <!-- Row 1: 6 Mini Audio/DSP Dials -->
+      <div class="mini-dials-row">
+        <div class="cell clickable" id="cell-vol" title="Click to adjust Volume"><span class="cell-lbl sm">VOL.</span><div class="dial-wrap" id="dial-vol"></div></div>
+        <div class="cell clickable" id="cell-conv" title="Click to adjust IR Convolution"><span class="cell-lbl sm">CONV.</span><div class="dial-wrap" id="dial-conv"></div></div>
+        <div class="cell clickable" id="cell-hf" title="Click to adjust +HF"><span class="cell-lbl sm">+HF</span><div class="dial-wrap" id="dial-hf"></div></div>
+        <div class="cell clickable" id="cell-lf" title="Click to adjust ~LF"><span class="cell-lbl sm">~ LF</span><div class="dial-wrap" id="dial-lf"></div></div>
+        <div class="cell clickable" id="cell-nhf" title="Click to adjust ~HF"><span class="cell-lbl sm">~ HF</span><div class="dial-wrap" id="dial-nhf"></div></div>
+        <div class="cell clickable" id="cell-lvl" title="Master Level"><span class="cell-lbl sm">LVL.</span><div class="dial-wrap" id="dial-lvl"></div></div>
+      </div>
+
+      <!-- Row 2: FPS / RT-DT / 1-SPEED -->
+      <div class="tri-row">
+        <div class="cell"><span class="cell-lbl">FPS</span><div class="dial-wrap" id="dial-fps"></div></div>
+        <div class="cell"><span class="cell-lbl">RT/DT</span><div class="dial-wrap" id="dial-rtdt"></div></div>
+        <div class="cell clickable" id="cell-speed" title="Click to cycle Time-Warp"><span class="cell-lbl">1 / SPEED</span><div class="dial-wrap" id="dial-speed"></div></div>
+      </div>
+
+      <!-- Row 3: LATENCY / IN. BUFFER / FREQUENCY -->
+      <div class="tri-row">
+        <div class="cell"><span class="cell-lbl">LATENCY</span><div class="dial-wrap" id="dial-lat"></div></div>
+        <div class="cell"><span class="cell-lbl">IN. BUFFER</span><div class="dial-wrap" id="dial-buf"></div></div>
+        <div class="cell clickable" id="cell-freq" title="Click to cycle Sim Hz"><span class="cell-lbl">FREQUENCY</span><div class="dial-wrap" id="dial-freq"></div></div>
+      </div>
+
+      <!-- Row 4: Switch Stack / CLUTCH / GEAR -->
+      <div class="tri-row">
+        <div class="cell" style="padding: 0;">
+          <div class="switch-stack">
+            <div class="sw-item" id="sw-ignition"><span class="sw-lbl">IGNITION</span><span class="sw-led"></span></div>
+            <div class="sw-item" id="sw-starter"><span class="sw-lbl">STARTER</span><span class="sw-led"></span></div>
+            <div class="sw-item green" id="sw-dyno"><span class="sw-lbl">DYNO.</span><span class="sw-led"></span></div>
+            <div class="sw-item green" id="sw-hold"><span class="sw-lbl">HOLD</span><span class="sw-led"></span></div>
+          </div>
+        </div>
+        <div class="cell clickable" id="cell-clutch" title="Click to toggle Clutch"><span class="cell-lbl">CLUTCH</span><div class="dial-wrap" id="dial-clutch"></div></div>
+        <div class="cell clickable" id="cell-gear" title="Click to shift up (Right-click or ArrowDown to shift down)"><span class="cell-lbl">GEAR</span><div class="gear-display" id="gearDisplay">N</div></div>
+      </div>
+
+      <!-- Row 5: DYNO. SPEED / TORQUE / POWER -->
+      <div class="tri-row">
+        <div class="cell clickable" id="cell-dyno-spd" title="Click to cycle Dyno Hold RPM"><span class="cell-lbl">DYNO. SPEED</span><div class="dial-wrap" id="dial-dyno-spd"></div></div>
+        <div class="cell"><span class="cell-lbl">TORQUE</span><div class="dial-wrap" id="dial-torque"></div></div>
+        <div class="cell"><span class="cell-lbl">POWER</span><div class="dial-wrap" id="dial-power"></div></div>
+      </div>
+    </section>
+
+    <!-- ==================== CENTER COLUMN (34%) ==================== -->
+    <section class="col-center">
+      <div class="viz-area">
+        <div class="center-header">
+          <span class="center-title">ENGINE VISUALIZATION</span>
+          <button class="px-btn" id="btnConsole" type="button">CONSOLE [F5]</button>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="engineCanvas"></canvas>
+          <div class="console-overlay" id="consoleOverlay">
+            <div class="console-log" id="consoleLog"></div>
+            <div class="console-hint">KEYS: [TAB] 3 VIEWS | [A] IGNITION | [S] STARTER | [Q/W/E/R] THROTTLE | [UP/DOWN] GEAR | [D] DYNO | [H] HOLD | [F5] CONSOLE</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="waveform-area">
+        <div class="wave-title-bar">
+          <span>WAVEFORM</span>
+          <span style="font-size: 9px; color: var(--fg-dim);" id="waveInfo">48 KHZ 1D MONOPOLE</span>
+        </div>
+        <div class="wave-main-box">
+          <canvas id="mainWave"></canvas>
+        </div>
+        <div class="wave-sub-grid">
+          <div class="sub-scope"><canvas class="sub-wave" data-idx="0"></canvas></div>
+          <div class="sub-scope"><canvas class="sub-wave" data-idx="1"></canvas></div>
+          <div class="sub-scope"><canvas class="sub-wave" data-idx="2"></canvas></div>
+          <div class="sub-scope"><canvas class="sub-wave" data-idx="3"></canvas></div>
+          <div class="sub-scope"><canvas class="sub-wave" data-idx="4"></canvas></div>
+          <div class="sub-scope"><canvas class="sub-wave" data-idx="5"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT COLUMN (33%) ==================== -->
+    <section class="col-right">
+      <!-- Right Sub-Column A -->
+      <div class="right-sub-a">
+        <div class="r-cell"><span class="cell-lbl">ENGINE SPEED</span><div class="dial-wrap" id="dial-rpm"></div></div>
+        <div class="r-cell"><span class="cell-lbl">VEHICLE SPEED</span><div class="dial-wrap" id="dial-mph"></div></div>
+        <div class="r-cell" style="padding: 0;">
+          <div class="throttle-box" id="throttleBox" title="Drag up/down or press Q/W/E/R for Throttle">
+            <span class="cell-lbl">THROTTLE</span>
+            <div class="throttle-svg-wrap">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <line x1="30" y1="12" x2="30" y2="88" stroke="var(--fg)" stroke-width="2" />
+                <line x1="70" y1="12" x2="70" y2="88" stroke="var(--fg)" stroke-width="2" />
+                <g id="throttleBlade" transform="rotate(0 50 50)">
+                  <line x1="34" y1="50" x2="66" y2="50" stroke="var(--fg)" stroke-width="2.4" />
+                  <circle cx="50" cy="50" r="2.2" fill="var(--bg)" stroke="var(--fg)" stroke-width="1.4" />
+                </g>
+              </svg>
+            </div>
+            <div class="throttle-bar"><div class="throttle-bar-fill" id="throttleBarFill"></div></div>
+          </div>
+        </div>
+        <div class="r-cell afr-fuel-cell">
+          <div class="afr-o2-stack">
+            <div class="r-cell"><span class="cell-lbl sm">IN. AFR</span><div class="dial-wrap" id="dial-afr"></div></div>
+            <div class="r-cell"><span class="cell-lbl sm">EX. O2</span><div class="dial-wrap" id="dial-o2"></div></div>
+          </div>
+          <div class="fuel-box">
+            <span class="cell-lbl sm" style="text-align:left;">FUEL</span>
+            <div class="fuel-big" id="fuelLiters">0.000 L</div>
+            <div class="fuel-sub">
+              <div id="fuelGal">0.000 GAL</div>
+              <div id="fuelUsd">$0.00 USD</div>
+            </div>
+            <div class="fuel-sub">
+              <div id="fuelMpg">0.00 MPG</div>
+              <div id="fuelL100">0.00 L/100 KM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sub-Column B -->
+      <div class="right-sub-b">
+        <div class="r-cell" style="padding: 0;">
+          <div class="ignition-panel">
+            <span class="cell-lbl">IGNITION</span>
+            <div class="ign-rings-wrap" id="ignRings"></div>
+          </div>
+        </div>
+        <div class="r-cell"><span class="cell-lbl sm">MANIFOLD PRESSURE</span><div class="dial-wrap" id="dial-map"></div></div>
+        <div class="r-cell"><span class="cell-lbl sm">AIR SCFM</span><div class="dial-wrap" id="dial-scfm"></div></div>
+        <div class="r-cell"><span class="cell-lbl sm">VOLUMETRIC EFF.</span><div class="dial-wrap" id="dial-ve"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- LOAD ENGINE MODAL -->
+  <div class="modal-bg" id="engineModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>LOAD ENGINE PRESET</span>
+        <button class="px-btn" id="btnCloseEng" type="button">X</button>
+      </div>
+      <div class="preset-list" id="presetList"></div>
+    </div>
+  </div>
+
+  <!-- EXIT / RESET MODAL -->
+  <div class="modal-bg" id="exitModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>RESET SIMULATOR</span>
+        <button class="px-btn" id="btnCloseExit" type="button">X</button>
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 11px; line-height: 1.5;">
+        Reset RPM, bahan bakar, dan semua switch ke kondisi mati (idle)?
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="px-btn" id="btnCancelExit" type="button">CANCEL</button>
+        <button class="px-btn" id="btnDoReset" type="button" style="border-color:var(--red);color:var(--red);">RESET</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PRESETS = [
+        { id: 'ch750', layout: 'vtwin', cam: 'sohc', title: 'KOHLER CH750  747 CC -- 46 CI', cyls: 2, redline: 4500, maxRpm: 5500, maxTq: 45 },
+        { id: 'moto155', layout: 'inline', cam: 'sohc', title: 'MOTO 155CC SOHC VVA -- 9.5 CI', cyls: 1, redline: 10500, maxRpm: 12000, maxTq: 11 },
+        { id: 'i4', layout: 'inline', cam: 'dohc', title: 'GENERIC 2.0L I4 DOHC -- 122 CI', cyls: 4, redline: 7600, maxRpm: 9000, maxTq: 165 },
+        { id: 'v8', layout: 'v8', cam: 'dohc', title: 'V8 5.0L X-PIPE DOHC -- 305 CI', cyls: 8, redline: 7200, maxRpm: 8500, maxTq: 410 },
+        { id: 'v16', layout: 'v8', cam: 'dohc', title: 'HYPER V16 8.0L DOHC -- 488 CI', cyls: 16, redline: 8800, maxRpm: 10000, maxTq: 880 },
+        { id: 'c60', layout: 'v8', cam: 'dohc', title: 'EXTREME 60-CYLINDER -- 30.0L', cyls: 60, redline: 6000, maxRpm: 7200, maxTq: 2800 },
+        { id: 'rotary', layout: 'rotary', cam: 'rotary', title: 'WANKEL 2-ROTOR 13B -- 80 CI', cyls: 2, redline: 9200, maxRpm: 10500, maxTq: 185 }
+      ];
+
+      const THEMES = [
+        { cls: '', name: 'CLASSIC BLACK' },
+        { cls: 'theme-slate', name: 'FLAT DARK SLATE' },
+        { cls: 'theme-amber', name: 'FLAT AMBER' },
+        { cls: 'theme-emerald', name: 'FLAT EMERALD' }
+      ];
+
+      const VIEWS = [
+        { cls: '', name: 'FULL TELEMETRY' },
+        { cls: 'view-engine-only', name: 'ENTERED FULLSCREEN MODE' },
+        { cls: 'view-split', name: 'SPLIT TELEMETRY MODE' }
+      ];
+
+      const GEARS = ['R', 'N', '1', '2', '3', '4', '5', '6'];
+      const SPEED_STEPS = [1.0, 0.5, 0.25, 0.1];
+      const FREQ_STEPS = [15000, 30000, 48000];
+      const DYNO_STEPS = [1000, 2000, 3500, 5000, 7000];
+
+      const state = {
+        presetIdx: 0,
+        themeIdx: 0,
+        viewIdx: 0,
+        ignition: false,
+        starter: false,
+        dyno: false,
+        hold: false,
+        clutch: 100,
+        gearIdx: 1,
+        throttle: 0,
+        vol: 100, conv: 100, hf: 10, lf: 100, nhf: 50, lvl: 100,
+        speedIdx: 0,
+        freqIdx: 1,
+        dynoIdx: 0,
+        rpm: 0,
+        mph: 0,
+        torque: 0,
+        power: 0,
+        mapInhg: 0,
+        scfm: 0,
+        ve: 0,
+        afr: 13.3,
+        o2: 0,
+        fuelL: 0,
+        crankAngle: 0.52,
+        phase: 0,
+        fireIdx: -1,
+        fireTimer: 0,
+        logs: [
+          '[INIT] CLASSIC 3-VIEW ENGINE SIMULATOR READY',
+          '[INFO] PRESS [A] IGNITION + [S] STARTER, [Q/W/E/R] THROTTLE, [TAB] 3 VIEWS'
+        ]
+      };
+
+      function log(msg) {
+        const ts = new Date().toTimeString().slice(0, 8);
+        state.logs.push('[' + ts + '] ' + msg);
+        if (state.logs.length > 35) state.logs.shift();
+        document.getElementById('statusBanner').textContent = msg.toUpperCase();
+        const el = document.getElementById('consoleLog');
+        if (el) {
+          el.innerHTML = state.logs.map(l => '<div>' + l + '</div>').join('');
+          el.scrollTop = el.scrollHeight;
+        }
+      }
+
+      function applyClasses() {
+        const c = [];
+        if (THEMES[state.themeIdx].cls) c.push(THEMES[state.themeIdx].cls);
+        if (VIEWS[state.viewIdx].cls) c.push(VIEWS[state.viewIdx].cls);
+        document.body.className = c.join(' ');
+        requestAnimationFrame(resizeAllCanvases);
+      }
+
+      /* ==================== CLASSIC SVG ANALOG DIALS ==================== */
+      function polar(cx, cy, r, deg) {
+        const rad = (deg - 90) * Math.PI / 180;
+        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+      }
+
+      function arcPath(cx, cy, r, a1, a2) {
+        const p1 = polar(cx, cy, r, a2);
+        const p2 = polar(cx, cy, r, a1);
+        const large = (a2 - a1) <= 180 ? 0 : 1;
+        return 'M ' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' A ' + r + ' ' + r + ' 0 ' + large + ' 0 ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+      }
+
+      function makeDial(id, opts) {
+        const el = document.getElementById(id);
+        const startA = -135, endA = 135;
+        const cx = 60, cy = 58, r = opts.mini ? 40 : 42;
+        const nLen = opts.mini ? 30 : 34;
+        const ticks = opts.ticks || 24;
+        let svg = '<svg viewBox="0 0 120 105" xmlns="http://www.w3.org/2000/svg">';
+
+        if (opts.arcs) {
+          opts.arcs.forEach(a => {
+            svg += '<path d="' + arcPath(cx, cy, r + 5, a.from, a.to) + '" fill="none" stroke="' + a.color + '" stroke-width="2.4" />';
+          });
+        }
+
+        for (let i = 0; i <= ticks; i++) {
+          const ang = startA + (i / ticks) * (endA - startA);
+          const major = (i % (opts.majorEvery || 4) === 0);
+          const p1 = polar(cx, cy, major ? r - 8 : r - 4.5, ang);
+          const p2 = polar(cx, cy, r, ang);
+          svg += '<line x1="' + p1.x.toFixed(1) + '" y1="' + p1.y.toFixed(1) + '" x2="' + p2.x.toFixed(1) + '" y2="' + p2.y.toFixed(1) + '" stroke="var(--fg)" stroke-width="' + (major ? '1.8' : '1.1') + '" />';
+        }
+
+        const tip = polar(cx, cy, nLen, startA);
+        svg += '<line class="nd" x1="' + cx + '" y1="' + cy + '" x2="' + tip.x.toFixed(1) + '" y2="' + tip.y.toFixed(1) + '" stroke="var(--needle)" stroke-width="' + (opts.mini ? '3.0' : '2.8') + '" />';
+        svg += '<text class="vl" x="' + cx + '" y="98" text-anchor="middle" fill="var(--fg)" font-family="var(--font-px)" font-size="' + (opts.mini ? '11' : '10.5') + '">' + (opts.initText || '0') + '</text>';
+        svg += '</svg>';
+        el.innerHTML = svg;
+        const nd = el.querySelector('.nd');
+        const vl = el.querySelector('.vl');
+        return {
+          set(ratio, txt) {
+            const ang = startA + Math.max(0, Math.min(1, ratio)) * (endA - startA);
+            const t = polar(cx, cy, nLen, ang);
+            nd.setAttribute('x2', t.x.toFixed(1));
+            nd.setAttribute('y2', t.y.toFixed(1));
+            vl.textContent = txt;
+          }
+        };
+      }
+
+      const dVol = makeDial('dial-vol', { mini: true, ticks: 12, majorEvery: 3, initText: '100.0' });
+      const dConv = makeDial('dial-conv', { mini: true, ticks: 12, majorEvery: 3, initText: '100.0' });
+      const dHf = makeDial('dial-hf', { mini: true, ticks: 12, majorEvery: 3, initText: '10.00' });
+      const dLf = makeDial('dial-lf', { mini: true, ticks: 12, majorEvery: 3, initText: '100.0' });
+      const dNhf = makeDial('dial-nhf', { mini: true, ticks: 12, majorEvery: 3, initText: '50.0' });
+      const dLvl = makeDial('dial-lvl', { mini: true, ticks: 12, majorEvery: 3, initText: '100.0' });
+
+      const dFps = makeDial('dial-fps', { ticks: 24, arcs: [{ from: -135, to: -40, color: 'var(--red)' }, { from: -40, to: 35, color: 'var(--orange)' }, { from: 35, to: 135, color: 'var(--cyan)' }], initText: '60.0' });
+      const dRtdt = makeDial('dial-rtdt', { ticks: 24, arcs: [{ from: -135, to: -55, color: 'var(--cyan)' }, { from: -55, to: 40, color: 'var(--orange)' }, { from: 40, to: 135, color: 'var(--red)' }], initText: '77.7' });
+      const dSpeed = makeDial('dial-speed', { ticks: 16, initText: '1.0' });
+
+      const dLat = makeDial('dial-lat', { ticks: 20, arcs: [{ from: -90, to: 30, color: 'var(--orange)' }, { from: 30, to: 100, color: 'var(--red)' }], initText: '100.0' });
+      const dBuf = makeDial('dial-buf', { ticks: 20, arcs: [{ from: -135, to: -100, color: 'var(--red)' }, { from: 45, to: 125, color: 'var(--orange)' }], initText: '103.7' });
+      const dFreq = makeDial('dial-freq', { ticks: 24, initText: '30000 HZ' });
+
+      const dClutch = makeDial('dial-clutch', { ticks: 16, initText: '100' });
+      const dDynoSpd = makeDial('dial-dyno-spd', { ticks: 20, initText: '1000 RPM' });
+      const dTorque = makeDial('dial-torque', { ticks: 20, initText: '0 LB-FT' });
+      const dPower = makeDial('dial-power', { ticks: 20, initText: '0 HP' });
+
+      const dRpm = makeDial('dial-rpm', { ticks: 32, majorEvery: 4, arcs: [{ from: 35, to: 85, color: 'var(--orange)' }, { from: 85, to: 135, color: 'var(--red)' }], initText: '0 RPM' });
+      const dMph = makeDial('dial-mph', { ticks: 28, majorEvery: 4, initText: '0 MPH' });
+      const dMap = makeDial('dial-map', { ticks: 24, arcs: [{ from: -120, to: 20, color: 'var(--cyan)' }, { from: 20, to: 80, color: 'var(--orange)' }, { from: 80, to: 135, color: 'var(--red)' }], initText: '0 INHG' });
+      const dScfm = makeDial('dial-scfm', { ticks: 24, initText: '0.0' });
+      const dVe = makeDial('dial-ve', { ticks: 24, arcs: [{ from: -120, to: 25, color: 'var(--cyan)' }, { from: 25, to: 85, color: 'var(--green)' }, { from: 85, to: 135, color: 'var(--orange)' }], initText: '0.0%' });
+      const dAfr = makeDial('dial-afr', { mini: true, ticks: 16, initText: '13.3' });
+      const dO2 = makeDial('dial-o2', { mini: true, ticks: 16, initText: '0.0' });
+
+      /* ==================== IGNITION RINGS (1 TO 60 CYLINDERS) ==================== */
+      function buildIgnitionRings() {
+        const p = PRESETS[state.presetIdx];
+        const wrap = document.getElementById('ignRings');
+        wrap.innerHTML = '';
+        const sz = p.cyls <= 4 ? '' : (p.cyls <= 16 ? ' sz-sm' : ' sz-xs');
+        for (let i = 0; i < p.cyls; i++) {
+          const d = document.createElement('div');
+          d.className = 'ign-ring' + sz;
+          d.id = 'ring-' + i;
+          d.title = 'CYL ' + (i + 1);
+          wrap.appendChild(d);
+        }
+      }
+
+      /* ==================== CLASSIC 2D ENGINE CROSS-SECTION ==================== */
+      const engCanvas = document.getElementById('engineCanvas');
+      const mainWave = document.getElementById('mainWave');
+      const subWaves = Array.from(document.querySelectorAll('.sub-wave'));
+
+      function resizeAllCanvases() {
+        [engCanvas, mainWave, ...subWaves].forEach(c => {
+          if (!c || !c.parentElement) return;
+          const r = c.parentElement.getBoundingClientRect();
+          if (r.width > 4 && r.height > 4) {
+            c.width = Math.floor(r.width);
+            c.height = Math.floor(r.height);
+          }
+        });
+      }
+      window.addEventListener('resize', resizeAllCanvases);
+
+      function drawCamLobe(ctx, x, y, rBase, rNose, ang, col) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(ang);
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(0, 0, rBase, 0.35 * Math.PI, 1.65 * Math.PI, false);
+        ctx.quadraticCurveTo(rNose * 0.75, -rBase * 0.75, rNose, 0);
+        ctx.quadraticCurveTo(rNose * 0.75, rBase * 0.75, Math.cos(0.35 * Math.PI) * rBase, Math.sin(0.35 * Math.PI) * rBase);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#000';
+        ctx.beginPath();
+        ctx.arc(0, 0, rBase * 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawBank(ctx, bankDeg, crankRad, phaseOff, rightSide, fireGlow, isSohc) {
+        const bRad = bankDeg * Math.PI / 180;
+        const R = 28, L = 86, halfBore = 33, wallT = 6.5;
+        const theta = crankRad + phaseOff - bRad;
+        const pinX = Math.sin(theta) * R;
+        const pinY = -Math.cos(theta) * R;
+        const wristY = pinY - Math.sqrt(Math.max(1, L * L - pinX * pinX));
+
+        const camAng = (crankRad + phaseOff) * 0.5;
+        const cyc = ((camAng % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const inLift = (cyc > 0.2 && cyc < 1.6) ? Math.sin(((cyc - 0.2) / 1.4) * Math.PI) * 11 : 0;
+        const exLift = (cyc > 4.6 && cyc < 6.0) ? Math.sin(((cyc - 4.6) / 1.4) * Math.PI) * 11 : 0;
+
+        ctx.save();
+        ctx.rotate(bRad);
+        const headY = -(R + L + 34);
+
+        if (fireGlow > 0.05) {
+          ctx.fillStyle = 'rgba(255, 152, 0, ' + (fireGlow * 0.55).toFixed(2) + ')';
+          ctx.fillRect(-halfBore, headY, halfBore * 2, Math.max(4, (wristY - 22) - headY));
+        }
+
+        // Conrod
+        ctx.strokeStyle = '#cfd4dc';
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(pinX, pinY);
+        ctx.lineTo(0, wristY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#cfd4dc';
+        ctx.beginPath();
+        ctx.arc(pinX, pinY, 13, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Piston
+        const pTop = wristY - 22, pH = 38;
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(-halfBore + 1.5, pTop);
+        ctx.lineTo(halfBore - 1.5, pTop);
+        ctx.lineTo(halfBore - 1.5, pTop + pH);
+        ctx.lineTo(halfBore - 12, pTop + pH);
+        ctx.lineTo(halfBore - 18, pTop + pH - 8);
+        ctx.lineTo(-halfBore + 18, pTop + pH - 8);
+        ctx.lineTo(-halfBore + 12, pTop + pH);
+        ctx.lineTo(-halfBore + 1.5, pTop + pH);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#000';
+        for (let i = 0; i < 3; i++) {
+          ctx.fillRect(-halfBore + 1.5, pTop + 5 + i * 4.5, 5, 1.8);
+          ctx.fillRect(halfBore - 6.5, pTop + 5 + i * 4.5, 5, 1.8);
+        }
+        ctx.beginPath();
+        ctx.arc(0, wristY, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Pink cylinder walls & head (classic screenshot signature)
+        const cylBot = -(R + L - 52);
+        ctx.fillStyle = '#eb7ab0';
+        ctx.fillRect(-halfBore - wallT, headY, wallT, cylBot - headY);
+        ctx.fillRect(halfBore, headY, wallT, cylBot - headY);
+        ctx.fillRect(-halfBore - wallT - 6, headY - 6, 18, 12);
+        ctx.fillRect(halfBore - 6, headY - 6, 18, 12);
+
+        ctx.beginPath();
+        ctx.moveTo(-halfBore - 12, headY - 34);
+        ctx.lineTo(halfBore + 12, headY - 34);
+        ctx.lineTo(halfBore + 12, headY - 18);
+        ctx.lineTo(14, headY - 18);
+        ctx.lineTo(9, headY - 4);
+        ctx.lineTo(-9, headY - 4);
+        ctx.lineTo(-14, headY - 18);
+        ctx.lineTo(-halfBore - 12, headY - 18);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillRect(-20, headY - 52, 40, 22);
+
+        const inX = rightSide ? -14 : 14;
+        const exX = rightSide ? 14 : -14;
+
+        function drawValve(vx, lift, col) {
+          const seatY = headY + 2 + lift;
+          const topY = headY - 56 + lift;
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(vx, topY);
+          ctx.lineTo(vx, seatY);
+          ctx.stroke();
+
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.moveTo(vx - 11, seatY);
+          ctx.lineTo(vx + 11, seatY);
+          ctx.lineTo(vx + 2, seatY - 7);
+          ctx.lineTo(vx - 2, seatY - 7);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2.4;
+          ctx.fillStyle = '#000';
+          ctx.beginPath();
+          ctx.arc(vx, topY - 4, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        drawValve(inX, inLift, '#4fc3f7');
+        drawValve(exX, exLift, '#ff9800');
+
+        if (isSohc) {
+          // Single center cam + rocker arms to both valves
+          ctx.strokeStyle = '#cfd4dc';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, headY - 74);
+          ctx.lineTo(inX, headY - 60 + inLift);
+          ctx.moveTo(0, headY - 74);
+          ctx.lineTo(exX, headY - 60 + exLift);
+          ctx.stroke();
+          drawCamLobe(ctx, 0, headY - 74, 9.5, 17, camAng, '#ffffff');
+        } else {
+          drawCamLobe(ctx, inX, headY - 76, 9, 17, camAng + Math.PI * 0.5, '#4fc3f7');
+          drawCamLobe(ctx, exX, headY - 76, 9, 17, camAng - Math.PI * 0.5, '#ff9800');
+        }
+
+        ctx.restore();
+      }
+
+      function drawCrank(ctx, rad) {
+        ctx.save();
+        ctx.rotate(rad);
+        ctx.fillStyle = '#a6adb8';
+        ctx.beginPath();
+        ctx.arc(0, 0, 34, 0.25 * Math.PI, 1.35 * Math.PI, false);
+        ctx.lineTo(0, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#cfd4dc';
+        ctx.beginPath();
+        ctx.arc(0, -28, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(-14, -28, 28, 28);
+        ctx.fillStyle = '#e2e6ec';
+        ctx.beginPath();
+        ctx.arc(0, 0, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#555d6b';
+        ctx.beginPath();
+        ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawRotary(ctx, ang, glow) {
+        const R = 76, e = 14;
+        ctx.strokeStyle = '#eb7ab0';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        for (let i = 0; i <= 160; i++) {
+          const t = (i / 160) * Math.PI * 2;
+          const x = e * Math.cos(3 * t) + R * Math.cos(t);
+          const y = e * Math.sin(3 * t) + R * Math.sin(t);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+        if (glow > 0.05) {
+          ctx.fillStyle = 'rgba(255, 152, 0, ' + (glow * 0.45).toFixed(2) + ')';
+          ctx.beginPath();
+          ctx.arc(R * 0.55, 0, 30, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.save();
+        ctx.translate(e * Math.cos(ang), e * Math.sin(ang));
+        ctx.rotate(ang / 3);
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        for (let k = 0; k < 3; k++) {
+          const a1 = k * (Math.PI * 2 / 3), a2 = (k + 1) * (Math.PI * 2 / 3), am = (a1 + a2) / 2;
+          const x1 = R * 0.88 * Math.cos(a1), y1 = R * 0.88 * Math.sin(a1);
+          const x2 = R * 0.88 * Math.cos(a2), y2 = R * 0.88 * Math.sin(a2);
+          const cx = R * 0.62 * Math.cos(am), cy = R * 0.62 * Math.sin(am);
+          if (k === 0) ctx.moveTo(x1, y1);
+          ctx.quadraticCurveTo(cx, cy, x2, y2);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#000';
+        ctx.beginPath();
+        ctx.arc(0, 0, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function renderEngine() {
+        const ctx = engCanvas.getContext('2d');
+        const w = engCanvas.width, h = engCanvas.height;
+        if (w < 10 || h < 10) return;
+        ctx.clearRect(0, 0, w, h);
+        const p = PRESETS[state.presetIdx];
+        const sc = Math.min(w, h) / 315;
+        ctx.save();
+        if (p.layout === 'rotary') {
+          ctx.translate(w * 0.5, h * 0.52);
+          ctx.scale(sc * 1.12, sc * 1.12);
+          const g = (state.rpm > 120 && state.ignition) ? (0.4 + 0.6 * Math.abs(Math.sin(state.crankAngle * 1.5))) : 0;
+          drawRotary(ctx, state.crankAngle, g);
+        } else if (p.layout === 'inline') {
+          ctx.translate(w * 0.5, h * 0.72);
+          ctx.scale(sc, sc);
+          const g = (state.rpm > 120 && state.ignition && state.fireIdx === 0) ? 0.85 : 0;
+          drawBank(ctx, 0, state.crankAngle, 0, true, g, p.cam === 'sohc');
+          drawCrank(ctx, state.crankAngle);
+        } else {
+          ctx.translate(w * 0.5, h * 0.72);
+          ctx.scale(sc * 0.96, sc * 0.96);
+          const gL = (state.rpm > 120 && state.ignition && state.fireIdx % 2 === 0) ? 0.85 : 0;
+          const gR = (state.rpm > 120 && state.ignition && state.fireIdx % 2 === 1) ? 0.85 : 0;
+          drawBank(ctx, -45, state.crankAngle, 0, false, gL, p.cam === 'sohc');
+          drawBank(ctx, 45, state.crankAngle, 0, true, gR, p.cam === 'sohc');
+          drawCrank(ctx, state.crankAngle);
+        }
+        ctx.restore();
+      }
+
+      function drawOsc(canvas, amp, freq, phaseShift, color) {
+        const w = canvas.width, h = canvas.height;
+        if (w < 8 || h < 8) return;
+        const ctx = canvas.getContext('2d');
+        const mid = h * 0.5;
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#222222';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, mid);
+        ctx.lineTo(w, mid);
+        ctx.stroke();
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 2) {
+          const t = (x / w) * Math.PI * 2 * freq + state.phase + phaseShift;
+          const yv = amp > 0.005 ? (Math.sin(t) + 0.42 * Math.sin(t * 2.1 + phaseShift) + 0.18 * Math.sin(t * 4.8)) * amp : 0;
+          const py = mid - yv * (h * 0.36);
+          if (x === 0) ctx.moveTo(x, py); else ctx.lineTo(x, py);
+        }
+        ctx.stroke();
+      }
+
+      /* ==================== INTERACTIONS ==================== */
+      function syncSwitches() {
+        document.getElementById('sw-ignition').classList.toggle('on', state.ignition);
+        document.getElementById('sw-starter').classList.toggle('on', state.starter);
+        document.getElementById('sw-dyno').classList.toggle('on', state.dyno);
+        document.getElementById('sw-hold').classList.toggle('on', state.hold);
+        document.getElementById('gearDisplay').textContent = GEARS[state.gearIdx];
+        document.getElementById('throttleBlade').setAttribute('transform', 'rotate(' + ((state.throttle / 100) * 86).toFixed(1) + ' 50 50)');
+        document.getElementById('throttleBarFill').style.width = state.throttle + '%';
+      }
+
+      function cycleView() {
+        state.viewIdx = (state.viewIdx + 1) % VIEWS.length;
+        applyClasses();
+        log(VIEWS[state.viewIdx].name);
+      }
+
+      document.getElementById('btnViewCycle').addEventListener('click', cycleView);
+      document.getElementById('btnFloatTab').addEventListener('click', cycleView);
+      document.getElementById('btnConsole').addEventListener('click', () => document.getElementById('consoleOverlay').classList.toggle('open'));
+      document.getElementById('btnReload').addEventListener('click', () => { state.fuelL = 0; log('RELOADED ENGINE SCRIPT'); });
+      document.getElementById('btnTheme').addEventListener('click', () => {
+        state.themeIdx = (state.themeIdx + 1) % THEMES.length;
+        applyClasses();
+        log('THEME: ' + THEMES[state.themeIdx].name);
+      });
+
+      document.getElementById('btnLoadEngine').addEventListener('click', () => {
+        const list = document.getElementById('presetList');
+        list.innerHTML = '';
+        PRESETS.forEach((p, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'preset-btn' + (idx === state.presetIdx ? ' active' : '');
+          b.innerHTML = '<span>' + p.title + '</span><span>' + p.cyls + ' CYL</span>';
+          b.addEventListener('click', () => {
+            state.presetIdx = idx;
+            document.getElementById('engineBanner').textContent = p.title;
+            buildIgnitionRings();
+            document.getElementById('engineModal').classList.remove('open');
+            log('LOADED: ' + p.title);
+          });
+          list.appendChild(b);
+        });
+        document.getElementById('engineModal').classList.add('open');
+      });
+      document.getElementById('btnCloseEng').addEventListener('click', () => document.getElementById('engineModal').classList.remove('open'));
+
+      document.getElementById('btnExit').addEventListener('click', () => document.getElementById('exitModal').classList.add('open'));
+      document.getElementById('btnCloseExit').addEventListener('click', () => document.getElementById('exitModal').classList.remove('open'));
+      document.getElementById('btnCancelExit').addEventListener('click', () => document.getElementById('exitModal').classList.remove('open'));
+      document.getElementById('btnDoReset').addEventListener('click', () => {
+        state.ignition = false; state.starter = false; state.dyno = false; state.hold = false;
+        state.throttle = 0; state.gearIdx = 1; state.rpm = 0; state.mph = 0; state.fuelL = 0;
+        syncSwitches();
+        document.getElementById('exitModal').classList.remove('open');
+        log('SIMULATOR RESET');
+      });
+
+      document.getElementById('sw-ignition').addEventListener('click', () => { state.ignition = !state.ignition; syncSwitches(); log(state.ignition ? 'IGNITION ON' : 'IGNITION OFF'); });
+      document.getElementById('sw-starter').addEventListener('click', () => { state.starter = !state.starter; syncSwitches(); log(state.starter ? 'STARTER ENGAGED' : 'STARTER OFF'); });
+      document.getElementById('sw-dyno').addEventListener('click', () => { state.dyno = !state.dyno; syncSwitches(); log(state.dyno ? 'DYNO ON' : 'DYNO OFF'); });
+      document.getElementById('sw-hold').addEventListener('click', () => { state.hold = !state.hold; syncSwitches(); log(state.hold ? 'RPM HOLD ON' : 'RPM HOLD OFF'); });
+
+      document.getElementById('cell-clutch').addEventListener('click', () => { state.clutch = state.clutch > 0 ? 0 : 100; log('CLUTCH ' + state.clutch + '%'); });
+      document.getElementById('cell-gear').addEventListener('click', () => { state.gearIdx = (state.gearIdx + 1) % GEARS.length; syncSwitches(); log('GEAR ' + GEARS[state.gearIdx]); });
+      document.getElementById('cell-speed').addEventListener('click', () => { state.speedIdx = (state.speedIdx + 1) % SPEED_STEPS.length; log('TIME-WARP ' + SPEED_STEPS[state.speedIdx] + 'X'); });
+      document.getElementById('cell-freq').addEventListener('click', () => { state.freqIdx = (state.freqIdx + 1) % FREQ_STEPS.length; log('SIM FREQ ' + FREQ_STEPS[state.freqIdx] + ' HZ'); });
+      document.getElementById('cell-dyno-spd').addEventListener('click', () => { state.dynoIdx = (state.dynoIdx + 1) % DYNO_STEPS.length; log('DYNO HOLD ' + DYNO_STEPS[state.dynoIdx] + ' RPM'); });
+
+      [['cell-vol', 'vol', 25, 100], ['cell-conv', 'conv', 25, 100], ['cell-hf', 'hf', 5, 20], ['cell-lf', 'lf', 25, 100], ['cell-nhf', 'nhf', 25, 100], ['cell-lvl', 'lvl', 25, 100]].forEach(([id, key, step, max]) => {
+        document.getElementById(id).addEventListener('click', () => {
+          state[key] = state[key] >= max ? 0 : state[key] + step;
+          log(key.toUpperCase() + ': ' + state[key]);
+        });
+      });
+
+      // Drag throttle box up/down
+      const thBox = document.getElementById('throttleBox');
+      let draggingTh = false;
+      function setThFromEvent(e) {
+        const r = thBox.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(100, (1 - (e.clientY - r.top) / r.height) * 100));
+        state.throttle = Math.round(pct);
+        syncSwitches();
+      }
+      thBox.addEventListener('pointerdown', e => { draggingTh = true; setThFromEvent(e); thBox.setPointerCapture(e.pointerId); });
+      thBox.addEventListener('pointermove', e => { if (draggingTh) setThFromEvent(e); });
+      thBox.addEventListener('pointerup', () => { draggingTh = false; });
+
+      window.addEventListener('keydown', e => {
+        const k = e.key.toLowerCase();
+        if (e.key === 'Tab') { e.preventDefault(); cycleView(); }
+        else if (k === 'a') { state.ignition = !state.ignition; syncSwitches(); log(state.ignition ? 'IGNITION ON' : 'IGNITION OFF'); }
+        else if (k === 's') { state.starter = true; syncSwitches(); }
+        else if (k === 'd') { state.dyno = !state.dyno; syncSwitches(); log(state.dyno ? 'DYNO ON' : 'DYNO OFF'); }
+        else if (k === 'h') { state.hold = !state.hold; syncSwitches(); log(state.hold ? 'HOLD ON' : 'HOLD OFF'); }
+        else if (k === 'q') { state.throttle = 0; syncSwitches(); }
+        else if (k === 'w') { state.throttle = 30; syncSwitches(); }
+        else if (k === 'e') { state.throttle = 65; syncSwitches(); }
+        else if (k === 'r') { state.throttle = 100; syncSwitches(); }
+        else if (e.key === 'ArrowUp') { state.gearIdx = Math.min(GEARS.length - 1, state.gearIdx + 1); syncSwitches(); log('GEAR ' + GEARS[state.gearIdx]); }
+        else if (e.key === 'ArrowDown') { state.gearIdx = Math.max(0, state.gearIdx - 1); syncSwitches(); log('GEAR ' + GEARS[state.gearIdx]); }
+        else if (e.key === 'F5') { e.preventDefault(); document.getElementById('consoleOverlay').classList.toggle('open'); }
+      });
+      window.addEventListener('keyup', e => {
+        if (e.key.toLowerCase() === 's') { state.starter = false; syncSwitches(); }
+      });
+
+      /* ==================== MAIN LOOP ==================== */
+      let lastT = performance.now();
+      let rafId = null;
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastT) / 1000);
+        lastT = now;
+        const p = PRESETS[state.presetIdx];
+        const warp = SPEED_STEPS[state.speedIdx];
+        const holdRpm = DYNO_STEPS[state.dynoIdx];
+        const simHz = FREQ_STEPS[state.freqIdx];
+
+        let targetRpm = 0;
+        if (state.starter) targetRpm = Math.max(targetRpm, 320);
+        if (state.ignition && (state.rpm > 240 || state.starter)) {
+          targetRpm = 850 + (state.throttle / 100) * (p.redline - 850);
+          if (state.dyno && state.hold) targetRpm = Math.min(targetRpm, holdRpm);
+        }
+        state.rpm += (targetRpm - state.rpm) * Math.min(1, dt * (targetRpm > state.rpm ? 4.2 : 2.6));
+        if (state.rpm < 3) state.rpm = 0;
+
+        if (state.rpm > 0) {
+          state.crankAngle += Math.min(48, (state.rpm / 60) * Math.PI * 2 * 0.18) * warp * dt;
+        }
+
+        const run = state.rpm > 100;
+        const rpmRatio = state.rpm / p.maxRpm;
+        const load = run ? (0.15 + 0.85 * (state.throttle / 100)) : 0;
+        state.torque = run ? p.maxTq * load * Math.sin(Math.min(1, rpmRatio * 1.35) * Math.PI * 0.75) : 0;
+        state.power = (state.torque * state.rpm) / 5252;
+
+        const gNum = state.gearIdx >= 2 ? (state.gearIdx - 1) : 0;
+        if (gNum > 0 && state.clutch > 20) state.mph = (state.rpm / 1000) * (gNum * 8.5) * (state.clutch / 100);
+        else state.mph += (0 - state.mph) * Math.min(1, dt * 2.2);
+
+        state.mapInhg = run ? (-22 + (state.throttle / 100) * 22) : 0;
+        state.scfm = run ? (state.rpm / 1000) * (12 + state.throttle * 0.65) : 0;
+        state.ve = run ? Math.min(108, 22 + state.throttle * 0.65 + rpmRatio * 20) : 0;
+        state.afr = run ? (14.7 - (state.throttle / 100) * 2.1) : 13.3;
+        state.o2 = run ? (0.2 + (1 - state.throttle / 100) * 1.4) : 0;
+        if (run) state.fuelL += dt * (0.0004 + (state.rpm / 6000) * (state.throttle / 100) * 0.006);
+
+        // Ignition rings animation
+        if (run && state.ignition) {
+          state.fireTimer += dt * Math.min(120, (state.rpm / 60) * Math.max(1, p.cyls / 2));
+          if (state.fireTimer >= 1) {
+            state.fireTimer %= 1;
+            state.fireIdx = (state.fireIdx + 1) % p.cyls;
+          }
+        } else {
+          state.fireIdx = -1;
+        }
+        for (let i = 0; i < p.cyls; i++) {
+          const el = document.getElementById('ring-' + i);
+          if (el) el.classList.toggle('firing', i === state.fireIdx);
+        }
+
+        // Update all analog dials
+        dVol.set(state.vol / 100, state.vol.toFixed(1));
+        dConv.set(state.conv / 100, state.conv.toFixed(1));
+        dHf.set(state.hf / 20, state.hf.toFixed(2));
+        dLf.set(state.lf / 100, state.lf.toFixed(1));
+        dNhf.set(state.nhf / 100, state.nhf.toFixed(1));
+        dLvl.set(state.lvl / 100, state.lvl.toFixed(1));
+
+        dFps.set(0.68, '60.4');
+        dRtdt.set(0.45, '77.7');
+        dSpeed.set(1 - state.speedIdx * 0.25, warp.toFixed(1));
+
+        dLat.set(0.50, '100.0');
+        dBuf.set(0.52, '103.7');
+        dFreq.set((simHz - 10000) / 40000, simHz + ' HZ');
+
+        dClutch.set(state.clutch / 100, String(state.clutch));
+        dDynoSpd.set(holdRpm / 8000, holdRpm + ' RPM');
+        dTorque.set(state.torque / Math.max(50, p.maxTq), Math.round(state.torque) + ' LB-FT');
+        dPower.set(state.power / Math.max(40, (p.maxTq * p.redline) / 5252), Math.round(state.power) + ' HP');
+
+        dRpm.set(state.rpm / p.maxRpm, Math.round(state.rpm) + ' RPM');
+        dMph.set(state.mph / 160, Math.round(state.mph) + ' MPH');
+        dMap.set((state.mapInhg + 30) / 35, Math.round(state.mapInhg) + ' INHG');
+        dScfm.set(state.scfm / 250, state.scfm.toFixed(1));
+        dVe.set(state.ve / 115, state.ve.toFixed(1) + '%');
+        dAfr.set((state.afr - 10) / 8, state.afr.toFixed(1));
+        dO2.set(state.o2 / 5, state.o2.toFixed(1));
+
+        const gal = state.fuelL * 0.264172;
+        const mpg = (run && state.mph > 2) ? Math.min(99, state.mph / Math.max(0.2, (state.throttle / 100) * 4.5)) : 0;
+        const l100 = mpg > 0.1 ? (235.215 / mpg) : 0;
+        document.getElementById('fuelLiters').textContent = state.fuelL.toFixed(3) + ' L';
+        document.getElementById('fuelGal').textContent = gal.toFixed(3) + ' GAL';
+        document.getElementById('fuelUsd').textContent = '$' + (gal * 3.85).toFixed(2) + ' USD';
+        document.getElementById('fuelMpg').textContent = mpg.toFixed(2) + ' MPG';
+        document.getElementById('fuelL100').textContent = l100.toFixed(2) + ' L/100 KM';
+
+        renderEngine();
+
+        if (state.viewIdx === 0) {
+          const amp = run ? (0.22 + 0.72 * (state.throttle / 100)) * (state.vol / 100) : 0;
+          state.phase += dt * (4 + state.rpm / 450);
+          const cyCol = getComputedStyle(document.body).getPropertyValue('--cyan').trim() || '#4fc3f7';
+          const orCol = getComputedStyle(document.body).getPropertyValue('--orange').trim() || '#ff9800';
+          drawOsc(mainWave, amp, 2.5 + rpmRatio * 4.5, 0, cyCol);
+          subWaves.forEach((sw, i) => {
+            drawOsc(sw, amp * (i < 3 ? 0.85 : 0.65), 1.6 + i * 0.35, i * 1.1, i < 3 ? cyCol : orCol);
+          });
+        }
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      window.onload = function () {
+        buildIgnitionRings();
+        syncSwitches();
+        applyClasses();
+        resizeAllCanvases();
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(tick);
+      };
+    })();
+  </script>
+</body>
+</html>

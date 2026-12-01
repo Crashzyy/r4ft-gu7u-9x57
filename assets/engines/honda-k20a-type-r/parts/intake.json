@@ -1,0 +1,40 @@
+{
+  "induction_type": "na",
+  "boost_psi": 0.0,
+  "turbo_ar": 0.68,
+  "sc_boost_psi": 0.0,
+  "sc_type": "centrifugal",
+  "intercooler": false,
+  "plenum_shape": "single_plane",
+  "plenum_volume_l": 2.3,
+  "plenum_diameter_mm": 62.0,
+  "auto_plenum_length_cm": 76.18238691183335,
+  "runner_length_mm": 185.0,
+  "runner_diameter_mm": 45.0,
+  "molecular_afr": 14.2,
+  "idle_throttle_plate_pct": 0.295,
+  "idle_throttle_plate": 0.00295,
+  "runner_arch": {
+    "x": -0.22,
+    "y": 0.68,
+    "z": 0.0
+  },
+  "turbo_pos": {
+    "x": 0.96,
+    "y": -0.06,
+    "z": -0.48
+  },
+  "nodes": [
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "Plenum PRC (TB 62mm)",
+      "x": -0.1,
+      "y": 0.84,
+      "z": 0.0,
+      "diameter_mm": 62.0,
+      "muffler_style": null,
+      "damping_db": null
+    }
+  ]
+}

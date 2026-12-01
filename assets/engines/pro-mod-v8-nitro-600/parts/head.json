@@ -1,0 +1,7 @@
+{
+  "valvetrain_type": "dohc4_v",
+  "chamber_volume_cc": 104.47315698663607,
+  "flow_attenuation": 1.18,
+  "block_temperature_c": 92.0,
+  "heat_transfer_coefficient": 210.0
+}

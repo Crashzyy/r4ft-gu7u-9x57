@@ -1,0 +1,53 @@
+{
+  "synthesis": "PURE_1D_FVM_MONOPOLE",
+  "topology": "single_merge",
+  "header_style": "tri_y",
+  "header_arch": {
+    "x": 0.54,
+    "y": -0.44,
+    "z": 0.28
+  },
+  "material": "inconel",
+  "auto_total_length_mm": 887.239523071168,
+  "acoustics": {
+    "muffler_volume_cc": 5400.0,
+    "chamber_damping": 0.68,
+    "tailpipe_length_mm": null,
+    "tailpipe_diameter_mm": null
+  },
+  "nodes": [
+    {
+      "id": "ex_bnd_1",
+      "type": "bend",
+      "label": "Belokan (Bend)",
+      "x": 0.31267078787423097,
+      "y": -0.6247493229497195,
+      "z": -0.01817861883318983,
+      "diameter_mm": 58.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "ex_bnd_3",
+      "type": "bend",
+      "label": "Belokan (Bend)",
+      "x": -0.247357389528588,
+      "y": -0.6756234959646098,
+      "z": -0.06744265860470477,
+      "diameter_mm": 58.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "ex_muf_3",
+      "type": "muffler",
+      "label": "Muffler",
+      "x": -1.8985777514131768,
+      "y": -0.6016429596969828,
+      "z": -0.11670669837621972,
+      "diameter_mm": 74.0,
+      "muffler_style": null,
+      "damping_db": null
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "mobil",
+  "mass_kg": 1180.0,
+  "rider_kg": 75.0,
+  "drive": "fwd",
+  "trans_type": "manual",
+  "front_sprocket": 16,
+  "rear_sprocket": 42,
+  "wheel_in": 24.6,
+  "diff_ratio": 4.764,
+  "gears": [
+    3.266,
+    2.13,
+    1.517,
+    1.212,
+    0.972,
+    0.78
+  ],
+  "flex_stiffness_nm_rad": null,
+  "flex_damping": null
+}

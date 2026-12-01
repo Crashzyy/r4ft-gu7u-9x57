@@ -1,0 +1,21 @@
+{
+  "type": "mobil",
+  "mass_kg": 880.0,
+  "rider_kg": 75.0,
+  "drive": "rwd",
+  "trans_type": "sequential",
+  "front_sprocket": 16,
+  "rear_sprocket": 42,
+  "wheel_in": 26.0,
+  "diff_ratio": 2.55,
+  "gears": [
+    2.25,
+    1.62,
+    1.25,
+    1.0,
+    0.82,
+    0.7
+  ],
+  "flex_stiffness_nm_rad": 25000.0,
+  "flex_damping": 480.0
+}

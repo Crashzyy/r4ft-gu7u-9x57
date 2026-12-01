@@ -1,0 +1,22 @@
+{
+  "type": "mobil",
+  "mass_kg": 1520.0,
+  "rider_kg": 75.0,
+  "drive": "awd",
+  "trans_type": "dct",
+  "front_sprocket": 16,
+  "rear_sprocket": 42,
+  "wheel_in": 20.0,
+  "diff_ratio": 3.55,
+  "gears": [
+    3.33,
+    2.38,
+    1.8,
+    1.41,
+    1.13,
+    0.92,
+    0.75
+  ],
+  "flex_stiffness_nm_rad": null,
+  "flex_damping": null
+}

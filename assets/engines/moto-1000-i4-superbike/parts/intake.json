@@ -1,0 +1,56 @@
+{
+  "induction_type": "na",
+  "boost_psi": 0.0,
+  "turbo_ar": 0.58,
+  "sc_boost_psi": 0.0,
+  "sc_type": "centrifugal",
+  "intercooler": false,
+  "plenum_shape": "itb",
+  "auto_plenum_length_cm": 7.771237455658952,
+  "runner_length_mm": 140.0,
+  "runner_arch": {
+    "x": -0.2,
+    "y": 0.72,
+    "z": 0.0
+  },
+  "turbo_pos": {
+    "x": 0.92,
+    "y": -0.1,
+    "z": -0.45
+  },
+  "nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Ram Air Velocity Stack",
+      "x": -1.52,
+      "y": 0.86,
+      "z": 0.25,
+      "diameter_mm": 74.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "in_b1",
+      "type": "bend",
+      "label": "Airbox Funnel",
+      "x": -0.82,
+      "y": 0.98,
+      "z": 0.1,
+      "diameter_mm": 68.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "ITB Stacks",
+      "x": -0.1,
+      "y": 0.86,
+      "z": 0.0,
+      "diameter_mm": 64.0,
+      "muffler_style": null,
+      "damping_db": null
+    }
+  ]
+}

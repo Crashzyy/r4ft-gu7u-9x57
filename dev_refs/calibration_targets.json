@@ -1,0 +1,103 @@
+{
+  "synthesis_policy": "PURE_1D_FVM_PHYSICS_ONLY (zero engine audio samples, zero exhaust IR convolution; CONV. reserved solely for optional room IR)",
+  "primary_test_suite": [
+    "car_4cyl",
+    "moto_1cyl_150cc",
+    "moto_1cyl_250cc",
+    "car_rotary_2rotor"
+  ],
+  "zero_rpm_requirements": {
+    "max_rms_dbfs": -90.0,
+    "turbo_rpm": 0.0,
+    "boost_psi": 0.0,
+    "turbo_spool_gain": 0.0,
+    "air_scfm": 0.0,
+    "audio_underruns": 0
+  },
+  "presets": {
+    "car_4cyl": {
+      "label": "4-Cyl (Inline-4 DOHC VTEC / Boxer-4)",
+      "idle_rpm_range": [
+        750,
+        1050
+      ],
+      "redline_rpm": 8500,
+      "fires_per_rev": 2.0,
+      "idle_firing_hz_range": [
+        25.0,
+        35.0
+      ],
+      "min_low_pct_idle": 22.0,
+      "max_hi_pct_idle": 30.0,
+      "min_low_pct_rev": 12.0,
+      "max_hi_pct_rev": 45.0,
+      "real_ref_files": [
+        "dev_refs/real_recordings/real_4cyl_honda_s2000.wav",
+        "dev_refs/real_recordings/real_4cyl_honda_brio_hks.wav",
+        "dev_refs/real_recordings/real_4cyl_subaru_wrx_sti.wav"
+      ]
+    },
+    "moto_1cyl_150cc": {
+      "label": "1-Cyl 150cc (4-Tak SOHC/VVA)",
+      "idle_rpm_range": [
+        1200,
+        1800
+      ],
+      "redline_rpm": 10500,
+      "fires_per_rev": 0.5,
+      "idle_firing_hz_range": [
+        10.0,
+        15.0
+      ],
+      "min_low_pct_idle": 20.0,
+      "max_hi_pct_idle": 30.0,
+      "min_low_pct_rev": 10.0,
+      "max_hi_pct_rev": 45.0,
+      "real_ref_files": [
+        "dev_refs/real_recordings/real_1cyl_150cc_gixxer.wav"
+      ]
+    },
+    "moto_1cyl_250cc": {
+      "label": "1-Cyl 250cc (4-Tak SOHC/DOHC)",
+      "idle_rpm_range": [
+        1200,
+        1700
+      ],
+      "redline_rpm": 10000,
+      "fires_per_rev": 0.5,
+      "idle_firing_hz_range": [
+        10.0,
+        14.2
+      ],
+      "min_low_pct_idle": 24.0,
+      "max_hi_pct_idle": 28.0,
+      "min_low_pct_rev": 12.0,
+      "max_hi_pct_rev": 42.0,
+      "real_ref_files": [
+        "dev_refs/real_recordings/real_1cyl_250cc_tenere.wav",
+        "dev_refs/real_recordings/real_1cyl_250cc_5000rpm.wav"
+      ]
+    },
+    "car_rotary_2rotor": {
+      "label": "Rotary 2-Rotor (13B Wankel)",
+      "idle_rpm_range": [
+        900,
+        1500
+      ],
+      "redline_rpm": 9500,
+      "fires_per_rev": 2.0,
+      "idle_firing_hz_range": [
+        30.0,
+        50.0
+      ],
+      "min_low_pct_idle": 15.0,
+      "max_hi_pct_idle": 40.0,
+      "min_low_pct_rev": 8.0,
+      "max_hi_pct_rev": 55.0,
+      "real_ref_files": [
+        "dev_refs/real_recordings/real_rotary_rx7_13b.wav",
+        "dev_refs/real_recordings/real_rotary_rx8_13b.wav"
+      ]
+    }
+  }
+}

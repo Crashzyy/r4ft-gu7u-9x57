@@ -1,0 +1,58 @@
+{
+  "synthesis": "PURE_1D_FVM_MONOPOLE",
+  "topology": "single_merge",
+  "header_style": "equal",
+  "header_arch": {
+    "x": 0.52,
+    "y": -0.34,
+    "z": 0.24
+  },
+  "material": "titanium",
+  "auto_total_length_mm": 697.3874095251398,
+  "nodes": [
+    {
+      "id": "ex_col",
+      "type": "collector",
+      "label": "Header Collector",
+      "x": -0.002343646100343877,
+      "y": -0.6270567523874342,
+      "z": 0.03020059904883965,
+      "diameter_mm": 62.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "ex_b1",
+      "type": "bend",
+      "label": "Midpipe",
+      "x": -0.8244184861882968,
+      "y": -0.5251014113344719,
+      "z": -0.28148136640200394,
+      "diameter_mm": 62.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "ex_muf_4",
+      "type": "muffler",
+      "label": "Muffler",
+      "x": -1.2525699194158733,
+      "y": -0.4606630342436257,
+      "z": -0.5110554064376629,
+      "diameter_mm": 62.0,
+      "muffler_style": "chambered",
+      "damping_db": 0.0
+    },
+    {
+      "id": "ex_tip",
+      "type": "tip",
+      "label": "Ujung Knalpot",
+      "x": -1.594846178965672,
+      "y": -0.43261843345593665,
+      "z": -0.6441933806097222,
+      "diameter_mm": 62.0,
+      "muffler_style": null,
+      "damping_db": null
+    }
+  ]
+}

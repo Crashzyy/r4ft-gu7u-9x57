@@ -1,0 +1,152 @@
+[
+  {
+    "id": "sohc2v_daily_street",
+    "name": "SOHC 2V Daily Street (Torquey)",
+    "architecture": "sohc2_v",
+    "intake_duration_deg": 218.0,
+    "intake_lift_mm": 7.4,
+    "exhaust_duration_deg": 214.0,
+    "exhaust_lift_mm": 7.1,
+    "lsa_deg": 109.0
+  },
+  {
+    "id": "sohc2v_sport_street",
+    "name": "SOHC 2V Mild Sport / Touring",
+    "architecture": "sohc2_v",
+    "intake_duration_deg": 238.0,
+    "intake_lift_mm": 8.5,
+    "exhaust_duration_deg": 234.0,
+    "exhaust_lift_mm": 8.2,
+    "lsa_deg": 107.0
+  },
+  {
+    "id": "sohc2v_turbo_split",
+    "name": "SOHC 2V Turbo Split-Pattern",
+    "architecture": "sohc2_v",
+    "intake_duration_deg": 226.0,
+    "intake_lift_mm": 8.1,
+    "exhaust_duration_deg": 238.0,
+    "exhaust_lift_mm": 8.4,
+    "lsa_deg": 114.0
+  },
+  {
+    "id": "sohc2v_race_high_lift",
+    "name": "SOHC 2V High-RPM Track",
+    "architecture": "sohc2_v",
+    "intake_duration_deg": 266.0,
+    "intake_lift_mm": 9.8,
+    "exhaust_duration_deg": 262.0,
+    "exhaust_lift_mm": 9.4,
+    "lsa_deg": 104.0
+  },
+  {
+    "id": "sohc4v_daily_street",
+    "name": "SOHC 4V Daily Street / Low-Cam",
+    "architecture": "sohc4_v",
+    "intake_duration_deg": 224.0,
+    "intake_lift_mm": 7.2,
+    "exhaust_duration_deg": 220.0,
+    "exhaust_lift_mm": 6.9,
+    "lsa_deg": 110.0
+  },
+  {
+    "id": "sohc4v_vva_high_cam",
+    "name": "SOHC 4V VVA / VTEC High-Cam (155cc)",
+    "architecture": "sohc4_v",
+    "intake_duration_deg": 256.0,
+    "intake_lift_mm": 8.9,
+    "exhaust_duration_deg": 250.0,
+    "exhaust_lift_mm": 8.5,
+    "lsa_deg": 106.0
+  },
+  {
+    "id": "sohc4v_turbo_split",
+    "name": "SOHC 4V Turbo Split-Pattern",
+    "architecture": "sohc4_v",
+    "intake_duration_deg": 232.0,
+    "intake_lift_mm": 8.4,
+    "exhaust_duration_deg": 244.0,
+    "exhaust_lift_mm": 8.6,
+    "lsa_deg": 113.5
+  },
+  {
+    "id": "sohc4v_race_cam",
+    "name": "SOHC 4V Supermoto / Road Race",
+    "architecture": "sohc4_v",
+    "intake_duration_deg": 270.0,
+    "intake_lift_mm": 9.6,
+    "exhaust_duration_deg": 264.0,
+    "exhaust_lift_mm": 9.2,
+    "lsa_deg": 104.5
+  },
+  {
+    "id": "dohc4v_daily_street",
+    "name": "DOHC 4V Daily Street",
+    "architecture": "dohc4_v",
+    "intake_duration_deg": 236.0,
+    "intake_lift_mm": 9.4,
+    "exhaust_duration_deg": 232.0,
+    "exhaust_lift_mm": 9.0,
+    "lsa_deg": 111.0
+  },
+  {
+    "id": "dohc4v_v8_na_street",
+    "name": "DOHC 4V V8 Performance Street",
+    "architecture": "dohc4_v",
+    "intake_duration_deg": 248.0,
+    "intake_lift_mm": 11.2,
+    "exhaust_duration_deg": 244.0,
+    "exhaust_lift_mm": 10.8,
+    "lsa_deg": 110.0
+  },
+  {
+    "id": "dohc4v_vtec_high_cam",
+    "name": "DOHC 4V VTEC / High-Cam Spec",
+    "architecture": "dohc4_v",
+    "intake_duration_deg": 268.0,
+    "intake_lift_mm": 11.8,
+    "exhaust_duration_deg": 262.0,
+    "exhaust_lift_mm": 11.2,
+    "lsa_deg": 106.0
+  },
+  {
+    "id": "dohc4v_turbo_split",
+    "name": "DOHC 4V Turbo Split-Pattern",
+    "architecture": "dohc4_v",
+    "intake_duration_deg": 240.0,
+    "intake_lift_mm": 9.8,
+    "exhaust_duration_deg": 252.0,
+    "exhaust_lift_mm": 10.1,
+    "lsa_deg": 114.0
+  },
+  {
+    "id": "dohc4v_twinturbo_exotic",
+    "name": "DOHC 4V Twin-Turbo Exotic Split",
+    "architecture": "dohc4_v",
+    "intake_duration_deg": 246.0,
+    "intake_lift_mm": 10.6,
+    "exhaust_duration_deg": 258.0,
+    "exhaust_lift_mm": 10.9,
+    "lsa_deg": 113.0
+  },
+  {
+    "id": "dohc4v_single250_sport",
+    "name": "DOHC 4V 250cc Single High-Rev",
+    "architecture": "dohc4_v",
+    "intake_duration_deg": 252.0,
+    "intake_lift_mm": 8.8,
+    "exhaust_duration_deg": 248.0,
+    "exhaust_lift_mm": 8.4,
+    "lsa_deg": 106.5
+  },
+  {
+    "id": "dohc4v_superbike_race",
+    "name": "DOHC 4V Superbike Race (15000+ RPM)",
+    "architecture": "dohc4_v",
+    "intake_duration_deg": 282.0,
+    "intake_lift_mm": 10.6,
+    "exhaust_duration_deg": 274.0,
+    "exhaust_lift_mm": 10.0,
+    "lsa_deg": 103.5
+  }
+]

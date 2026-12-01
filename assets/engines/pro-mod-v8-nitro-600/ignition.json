@@ -1,0 +1,11 @@
+{
+  "redline_rpm": 22000.0,
+  "target_idle_rpm": 1350.0,
+  "idle_profile": "choppy",
+  "limiter_duration_s": 0.35,
+  "idle_timing_btdc": 16.0,
+  "spark_advance_base_deg": 16.0,
+  "spark_advance_max_deg": 42.0,
+  "governor_mode": "SparkCut",
+  "per_cyl_blowby_var": 0.05
+}

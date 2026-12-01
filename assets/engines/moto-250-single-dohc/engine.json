@@ -1,0 +1,54 @@
+{
+  "name": "Motor 250cc Single DOHC 4V",
+  "layout": "piston",
+  "architecture": "inline",
+  "cylinders_or_rotors": 1,
+  "bore_mm": 81.0,
+  "stroke_mm": 48.0,
+  "chamber_cc": 15.957669213060104,
+  "rod_length_mm": 86.0,
+  "compression_ratio": 16.5,
+  "idle_rpm": 3500.0,
+  "banks": [
+    {
+      "id": "b0",
+      "angle_deg": 10.0,
+      "bore_mm": 81.0,
+      "cyls": 1,
+      "rod_journal_offset_deg": null
+    }
+  ],
+  "firing_order": [
+    0
+  ],
+  "crank_plane": "even_fire",
+  "rotary": null,
+  "radial": null,
+  "overrides": {
+    "crank_inertia_kg_m2": null,
+    "flywheel_inertia_kg_m2": null,
+    "rod_length_mm": 86.0,
+    "simulation_freq_hz": null,
+    "fluid_substeps": null,
+    "max_sle_solver_steps": null
+  },
+  "friction_scale": 1.16,
+  "auto_derived": {
+    "displacement_cc": 247.3438728024316,
+    "throw_mm": 24.0,
+    "chamber_volume_cc": 15.957669213060104,
+    "total_inertia_kg_m2": 0.0282307552,
+    "estimated_hp": 1355.0609690208646,
+    "power_to_weight_hp_per_ton": 14263.799673903839,
+    "rod_journal_angles_deg": [
+      0.0
+    ],
+    "cam_lobe_angles_deg": [
+      111.0
+    ],
+    "ignition_wire_angles_deg": [
+      10.0
+    ]
+  },
+  "parts_dir": "parts/"
+}

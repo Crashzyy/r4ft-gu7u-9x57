@@ -1,0 +1,53 @@
+{
+  "synthesis": "PURE_1D_FVM_MONOPOLE",
+  "topology": "x_pipe",
+  "header_style": "equal",
+  "header_arch": {
+    "x": 0.62,
+    "y": -0.48,
+    "z": 0.42
+  },
+  "material": "inconel",
+  "auto_total_length_mm": 781.5114504455053,
+  "acoustics": {
+    "muffler_volume_cc": 14000.0,
+    "chamber_damping": 0.55,
+    "tailpipe_length_mm": null,
+    "tailpipe_diameter_mm": null
+  },
+  "nodes": [
+    {
+      "id": "ex_col",
+      "type": "collector",
+      "label": "Twin Turbo Bullhorn Collectors",
+      "x": 0.9,
+      "y": -0.42,
+      "z": 0.0,
+      "diameter_mm": 89.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "ex_muf",
+      "type": "muffler",
+      "label": "Open Drag Straight Pipes",
+      "x": 2.05,
+      "y": -0.34,
+      "z": 0.0,
+      "diameter_mm": 96.0,
+      "muffler_style": "straight",
+      "damping_db": 4.5
+    },
+    {
+      "id": "ex_tip",
+      "type": "tip",
+      "label": "Twin Titanium Bullhorns",
+      "x": 2.85,
+      "y": -0.3,
+      "z": 0.0,
+      "diameter_mm": 108.0,
+      "muffler_style": null,
+      "damping_db": null
+    }
+  ]
+}

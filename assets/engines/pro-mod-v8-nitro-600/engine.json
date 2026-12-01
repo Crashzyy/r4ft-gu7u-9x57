@@ -1,0 +1,89 @@
+{
+  "name": "Pro-Mod V8 12.9L Twin-Turbo Nitro (600+ km/h)",
+  "layout": "piston",
+  "architecture": "v",
+  "cylinders_or_rotors": 8,
+  "bore_mm": 130.0,
+  "stroke_mm": 122.0,
+  "chamber_cc": 104.47315698663607,
+  "rod_length_mm": 200.0,
+  "compression_ratio": 16.5,
+  "idle_rpm": 1350.0,
+  "banks": [
+    {
+      "id": "b0",
+      "angle_deg": -45.0,
+      "bore_mm": 130.0,
+      "cyls": 4,
+      "rod_journal_offset_deg": null
+    },
+    {
+      "id": "b1",
+      "angle_deg": 45.0,
+      "bore_mm": 130.0,
+      "cyls": 4,
+      "rod_journal_offset_deg": null
+    }
+  ],
+  "firing_order": [
+    0,
+    4,
+    3,
+    7,
+    5,
+    2,
+    6,
+    1
+  ],
+  "crank_plane": "cross_plane",
+  "rotary": null,
+  "radial": null,
+  "overrides": {
+    "crank_inertia_kg_m2": null,
+    "flywheel_inertia_kg_m2": null,
+    "rod_length_mm": 200.0,
+    "simulation_freq_hz": null,
+    "fluid_substeps": null,
+    "max_sle_solver_steps": null
+  },
+  "friction_scale": 0.95,
+  "auto_derived": {
+    "displacement_cc": 12954.671466342872,
+    "throw_mm": 61.0,
+    "chamber_volume_cc": 104.47315698663607,
+    "total_inertia_kg_m2": 0.57901726509501,
+    "estimated_hp": 70971.51617962756,
+    "power_to_weight_hp_per_ton": 74315.72374830111,
+    "rod_journal_angles_deg": [
+      0.0,
+      90.0,
+      270.0,
+      180.0,
+      0.0,
+      90.0,
+      270.0,
+      180.0
+    ],
+    "cam_lobe_angles_deg": [
+      263.5,
+      218.5,
+      128.5,
+      353.5,
+      308.5,
+      83.5,
+      173.5,
+      38.5
+    ],
+    "ignition_wire_angles_deg": [
+      315.0,
+      225.0,
+      45.0,
+      495.0,
+      405.0,
+      675.0,
+      135.0,
+      585.0
+    ]
+  },
+  "parts_dir": "parts/"
+}

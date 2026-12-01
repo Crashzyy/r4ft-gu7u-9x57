@@ -1,0 +1,9 @@
+{
+  "preset_id": "nitro",
+  "label": "Nitromethane",
+  "energy_density_kj_g": 11.3,
+  "stoich_afr": 1.7,
+  "max_burning_efficiency": 0.93,
+  "burning_efficiency_randomness": 0.3,
+  "max_dilution_effect": 12.0
+}

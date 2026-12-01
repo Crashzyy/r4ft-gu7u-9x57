@@ -1,0 +1,42 @@
+{
+  "synthesis": "PURE_1D_FVM_MONOPOLE",
+  "topology": "true_dual",
+  "header_style": "equal",
+  "header_arch": {
+    "x": 0.55,
+    "y": -0.46,
+    "z": 0.38
+  },
+  "material": "titanium",
+  "auto_total_length_mm": 1032.139446361914,
+  "acoustics": {
+    "muffler_volume_cc": 4300.0,
+    "chamber_damping": null,
+    "tailpipe_length_mm": null,
+    "tailpipe_diameter_mm": null
+  },
+  "nodes": [
+    {
+      "id": "ex_col_1",
+      "type": "collector",
+      "label": "Collector",
+      "x": 0.85,
+      "y": -0.4,
+      "z": 0.0,
+      "diameter_mm": 42.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "ex_bnd_2",
+      "type": "bend",
+      "label": "Belokan (Bend)",
+      "x": 3.409227876541263,
+      "y": -0.42056029171217235,
+      "z": 0.32882963665178977,
+      "diameter_mm": 46.0,
+      "muffler_style": null,
+      "damping_db": null
+    }
+  ]
+}

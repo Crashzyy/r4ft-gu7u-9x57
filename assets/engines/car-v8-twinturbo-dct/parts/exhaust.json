@@ -1,0 +1,58 @@
+{
+  "synthesis": "PURE_1D_FVM_MONOPOLE",
+  "topology": "x_pipe",
+  "header_style": "equal",
+  "header_arch": {
+    "x": 0.55,
+    "y": -0.46,
+    "z": 0.38
+  },
+  "material": "titanium",
+  "auto_total_length_mm": 1898.5758808787402,
+  "nodes": [
+    {
+      "id": "ex_col",
+      "type": "collector",
+      "label": "Twin Turbine Collector",
+      "x": 0.86,
+      "y": -0.42,
+      "z": 0.0,
+      "diameter_mm": 70.0,
+      "muffler_style": null,
+      "damping_db": null
+    },
+    {
+      "id": "ex_cat",
+      "type": "cat",
+      "label": "200-Cell Sport Cat",
+      "x": -0.3192515135696157,
+      "y": -0.8426594622991979,
+      "z": 0.16335697020986117,
+      "diameter_mm": 74.0,
+      "muffler_style": null,
+      "damping_db": 3.5
+    },
+    {
+      "id": "ex_muf",
+      "type": "muffler",
+      "label": "Titanium X-Pipe Muffler",
+      "x": -1.6027937162839225,
+      "y": -0.6888884905492887,
+      "z": 0.126427291193977,
+      "diameter_mm": 74.0,
+      "muffler_style": "straight",
+      "damping_db": 8.5
+    },
+    {
+      "id": "ex_tip",
+      "type": "tip",
+      "label": "Titanium Tip",
+      "x": -3.791088286427839,
+      "y": -0.716979066724889,
+      "z": 0.048032362341473345,
+      "diameter_mm": 94.0,
+      "muffler_style": null,
+      "damping_db": null
+    }
+  ]
+}

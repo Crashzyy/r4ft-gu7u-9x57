@@ -1,0 +1,9 @@
+{
+  "preset_id": "ron92",
+  "label": "Bensin RON 92",
+  "energy_density_kj_g": 46.4,
+  "stoich_afr": 14.7,
+  "max_burning_efficiency": 0.76,
+  "burning_efficiency_randomness": 0.14,
+  "max_dilution_effect": 7.0
+}

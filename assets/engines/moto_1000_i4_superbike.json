@@ -1,0 +1,139 @@
+{
+  "name": "Motor 1000cc I4 Superbike DOHC",
+  "layout": "piston",
+  "stroke_mm": 48.5,
+  "chamber_cc": 20.5,
+  "redline_rpm": 15200.0,
+  "idle_rpm": 1350.0,
+  "banks": [
+    {
+      "id": "b0",
+      "angle_deg": 15.0,
+      "bore_mm": 81.0,
+      "cyls": 4,
+      "rod_journal_offset_deg": null
+    }
+  ],
+  "firing_order": [0, 1, 3, 2],
+  "crank_plane": "even_fire",
+  "rotary": null,
+  "radial": null,
+  "valvetrain": {
+    "architecture": "dohc4_v",
+    "mode": "standard",
+    "vtec_rpm": 9500.0,
+    "link_intake_exhaust": false,
+    "intake_duration_deg": 280.0,
+    "intake_lift_mm": 10.4,
+    "intake_base_radius_mm": 14.5,
+    "exhaust_duration_deg": 272.0,
+    "exhaust_lift_mm": 9.8,
+    "exhaust_base_radius_mm": 14.5,
+    "lsa_deg": 103.5,
+    "dual_vvt_enabled": false,
+    "intake_cam_advance_deg": 0.0,
+    "exhaust_cam_retard_deg": 0.0,
+    "spark_advance_base_deg": 13.0,
+    "spark_advance_max_deg": 40.0,
+    "block_temperature_c": 94.0,
+    "heat_transfer_coefficient": 195.0
+  },
+  "induction": {
+    "type": "na",
+    "turbo_boost_psi": 0.0,
+    "turbo_ar": 0.58,
+    "sc_boost_psi": 0.0,
+    "sc_type": "centrifugal",
+    "intercooler": false,
+    "plenum_shape": "itb",
+    "runner_len_mm": 140.0,
+    "runner_arch": { "x": -0.20, "y": 0.72, "z": 0.0 }
+  },
+  "turbo_pos": { "x": 0.92, "y": -0.10, "z": -0.45 },
+  "intake_nodes": [
+    {
+      "id": "in_flt",
+      "type": "filter",
+      "label": "Ram Air Velocity Stack",
+      "x": -1.52,
+      "y": 0.86,
+      "z": 0.25,
+      "diameter_mm": 74.0
+    },
+    {
+      "id": "in_b1",
+      "type": "bend",
+      "label": "Airbox Funnel",
+      "x": -0.82,
+      "y": 0.98,
+      "z": 0.10,
+      "diameter_mm": 68.0
+    },
+    {
+      "id": "in_pln",
+      "type": "plenum",
+      "label": "ITB Stacks",
+      "x": -0.10,
+      "y": 0.86,
+      "z": 0.0,
+      "diameter_mm": 64.0
+    }
+  ],
+  "exhaust_topology": "single_merge",
+  "header_style": "tri_y",
+  "header_arch": { "x": 0.55, "y": -0.42, "z": 0.30 },
+  "exhaust_material": "titanium",
+  "exhaust_nodes": [
+    {
+      "id": "ex_col",
+      "type": "collector",
+      "label": "4-2-1 Collector",
+      "x": 0.82,
+      "y": -0.45,
+      "z": 0.0,
+      "diameter_mm": 54.0
+    },
+    {
+      "id": "ex_b1",
+      "type": "bend",
+      "label": "Titanium Midpipe",
+      "x": 1.55,
+      "y": -0.35,
+      "z": 0.25,
+      "diameter_mm": 56.0
+    },
+    {
+      "id": "ex_muf",
+      "type": "muffler",
+      "label": "Titanium Slip-On",
+      "x": 2.25,
+      "y": -0.12,
+      "z": 0.32,
+      "diameter_mm": 58.0,
+      "muffler_style": "straight",
+      "damping_db": 7.5
+    },
+    {
+      "id": "ex_tip",
+      "type": "tip",
+      "label": "Ujung Knalpot",
+      "x": 2.72,
+      "y": -0.02,
+      "z": 0.32,
+      "diameter_mm": 62.0
+    }
+  ],
+  "vehicle": {
+    "type": "motor",
+    "mass_kg": 196.0,
+    "rider_kg": 70.0,
+    "drive": "chain",
+    "trans_type": "quickshifter",
+    "front_sprocket": 16,
+    "rear_sprocket": 43,
+    "wheel_in": 17.0,
+    "diff_ratio": 2.69,
+    "gears": [2.58, 2.00, 1.66, 1.44, 1.29, 1.17]
+  },
+  "overrides": null
+}

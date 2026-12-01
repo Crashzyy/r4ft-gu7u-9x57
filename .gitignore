@@ -1,0 +1,19 @@
+# Rust build artifacts and release staging
+/target/
+/dist/
+**/*.rs.bk
+*.pdb
+
+# Python / dev calibration downloaded external recordings
+dev_refs/__pycache__/
+dev_refs/real_recordings/
+*.py[cod]
+
+# OS / Editor / Environment files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.env
+.env.*

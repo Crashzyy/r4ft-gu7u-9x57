@@ -1,0 +1,118 @@
+{
+  "target_test_engines": [
+    "4-cyl",
+    "1-cyl 150cc",
+    "1-cyl 250cc",
+    "rotary 2-rotor"
+  ],
+  "policy": "Rekaman kendaraan ASLI dari internet untuk pembanding spektrogram & kalibrasi fisika 1D FVM murni (bukan sampel suara untuk playback di simulator).",
+  "samples": [
+    {
+      "group": "4-cyl",
+      "id": "real_4cyl_honda_s2000",
+      "vehicle": "Honda S2000",
+      "engine_spec": "2.0L Inline-4 DOHC VTEC (F20C), NA, high-rev ~9000 RPM",
+      "exhaust": "Sport / Stock S2000 Exhaust (start-up, revving, acceleration)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Honda_S2000_-_engine_and_exhaust_sound_(YouTube_aTd8viYxxnU).opus",
+      "direct_download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Honda_S2000_-_engine_and_exhaust_sound_(YouTube_aTd8viYxxnU).opus",
+      "auto_download": true
+    },
+    {
+      "group": "4-cyl",
+      "id": "real_4cyl_honda_brio_hks",
+      "vehicle": "Honda Brio",
+      "engine_spec": "1.2L Inline-4 SOHC i-VTEC, NA",
+      "exhaust": "Aftermarket HKS Exhaust (start-up, revving)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Honda_Brio_with_HKS_exhaust_-_engine_and_exhaust_sound_(YouTube_wvLSAIZfZnI).opus",
+      "direct_download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Honda_Brio_with_HKS_exhaust_-_engine_and_exhaust_sound_(YouTube_wvLSAIZfZnI).opus",
+      "auto_download": true
+    },
+    {
+      "group": "4-cyl",
+      "id": "real_4cyl_subaru_wrx_sti",
+      "vehicle": "Subaru WRX STI",
+      "engine_spec": "2.5L Boxer-4 DOHC Turbo (EJ25), UEL Header",
+      "exhaust": "Boxer Turbo Exhaust (start-up, revving, acceleration)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Subaru_WRX_STI_-_engine_and_exhaust_sound_(YouTube--bynUdphkbc).opus",
+      "direct_download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Subaru_WRX_STI_-_engine_and_exhaust_sound_(YouTube--bynUdphkbc).opus",
+      "auto_download": true
+    },
+    {
+      "group": "4-cyl",
+      "id": "real_4cyl_subaru_liberty_oem",
+      "vehicle": "1991 Subaru Liberty",
+      "engine_spec": "2.2L Boxer-4 SOHC NA (EJ22)",
+      "exhaust": "Stock OEM Muffler (40 cm dari ujung knalpot)",
+      "source_url": "https://freesound.org/s/21764/",
+      "auto_download": false
+    },
+    {
+      "group": "1-cyl 150cc",
+      "id": "real_1cyl_150cc_gixxer",
+      "vehicle": "Suzuki Gixxer 150cc",
+      "engine_spec": "155cc 1-Silinder 4-Tak SOHC (kelas 150cc)",
+      "exhaust": "Knalpot standar (close perspective: idle, start/off, akselerasi; Sound Devices MixPre-3)",
+      "source_url": "https://freesound.org/people/Singular_Estudio/",
+      "file_hint": "Suzuki_Gixxer_150cc Engine_Close_Idle_Turn On_Off_acceleration.wav",
+      "auto_download": false
+    },
+    {
+      "group": "1-cyl 150cc",
+      "id": "real_1cyl_125cc_honda",
+      "vehicle": "Honda 125cc Motorcycle (pembanding cc kecil)",
+      "engine_spec": "125cc 1-Silinder 4-Tak SOHC",
+      "exhaust": "Stock OEM Muffler (slow follow & ride off)",
+      "source_url": "https://freesound.org/people/3bagbrew/sounds/574325/",
+      "auto_download": false
+    },
+    {
+      "group": "1-cyl 250cc",
+      "id": "real_1cyl_250cc_tenere",
+      "vehicle": "Yamaha Tenere 250cc",
+      "engine_spec": "249cc 1-Silinder 4-Tak SOHC",
+      "exhaust": "Knalpot Enduro (close exhaust & idle; Sound Devices MixPre-3 96 kHz + RODE NTG2)",
+      "source_url": "https://freesound.org/people/Singular_Estudio/",
+      "file_hint": "Exhaust of a Motorcycle_Yamaha_Tenere_250CC / Motorcycle_Yamaha_Tenere_250CC_Enduro_Idle.wav",
+      "auto_download": false
+    },
+    {
+      "group": "1-cyl 250cc",
+      "id": "real_1cyl_250cc_5000rpm",
+      "vehicle": "On/Off-Road 250cc Motorcycle (OWSFX Pack)",
+      "engine_spec": "250cc 1-Silinder 4-Tak",
+      "exhaust": "On/Off-Road Exhaust (Start & Idle, Revving, dan konstan 5000 RPM)",
+      "source_url": "https://freesound.org/people/A.Warner/packs/42105/",
+      "file_hint": "Bike 250cc Start And Idle / Bike 250cc Revving at 5000 RPM",
+      "auto_download": false
+    },
+    {
+      "group": "rotary 2-rotor",
+      "id": "real_rotary_rx7_13b",
+      "vehicle": "Mazda RX-7",
+      "engine_spec": "1.3L 2-Rotor Wankel (13B)",
+      "exhaust": "Sport Rotary Exhaust (start-up, revving, acceleration)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mazda_RX-7_-_engine_and_exhaust_sound_(YouTube_4z0y1H2REvE).opus",
+      "direct_download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mazda_RX-7_-_engine_and_exhaust_sound_(YouTube_4z0y1H2REvE).opus",
+      "auto_download": true
+    },
+    {
+      "group": "rotary 2-rotor",
+      "id": "real_rotary_rx8_13b",
+      "vehicle": "Mazda RX-8",
+      "engine_spec": "1.3L 2-Rotor Wankel NA (13B-MSP Renesis, 9000 RPM)",
+      "exhaust": "Sport Exhaust (full gas pure sound)",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mazda_RX-8_-_engine_and_exhaust_sound_(YouTube_u-Lc2Nt3OR8).opus",
+      "direct_download_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Mazda_RX-8_-_engine_and_exhaust_sound_(YouTube_u-Lc2Nt3OR8).opus",
+      "auto_download": true
+    },
+    {
+      "group": "rotary 2-rotor",
+      "id": "real_rotary_fuser10",
+      "vehicle": "Rotary Engine (Freesound)",
+      "engine_spec": "Wankel Rotary",
+      "exhaust": "Exhaust recording (rotary engine.wav)",
+      "source_url": "https://freesound.org/people/Fuser10/sounds/100791/",
+      "auto_download": false
+    }
+  ]
+}
